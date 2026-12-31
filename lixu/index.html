@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ePJxRgEiQgw/qMKaRNnD4eJlPo8vq5PZSDu8wS3Lu18='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>里序 · 一人房仲工作台</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dm53Jn2LwZqF+TIgagJ4IWSMCqZCw4eGKcVzJdaVhhU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>里序 · 一人房仲工作台</title>
 <meta name="theme-color" content="#094b40"><style>*{box-sizing:border-box} :root{--ink:#1a302e;--teal:#096151;--deep:#0c453d;--fog:#e7f3ed;--rust:#bc4b25;--line:#dfe6e2;--grey:#536764;--shadow:0 5px 18px #18333222;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:#b0c4be transparent;scrollbar-width:thin;accent-color:var(--teal);caret-color:var(--teal)}::selection{background:#b6e5d8;color:#0f322c}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:#f4f6f3}
 h1,h2,h3,p,dl{margin:0}h1{font-size:24px;line-height:1.4;letter-spacing:.015em}h2{font-size:21px}h3{font-size:17px}p{color:var(--grey);line-height:1.78;margin:9px 0 16px;overflow-wrap:anywhere}strong{font-size:16px}small,.small{font-size:13px;color:var(--grey)}a{color:var(--teal);text-underline-offset:3px}a svg{vertical-align:middle}svg{flex-shrink:0}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #cdd8d4;border-radius:8px;min-width:0;padding:9px 11px}button,select,summary{cursor:pointer}input::placeholder{color:#637572}button{border:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.45;font-size:14px;font-weight:600;transition:background .14s,color .14s,box-shadow .15s}button:hover{background:#f0f5f3;color:var(--teal)}button:active{opacity:.82}button:disabled,input:disabled{opacity:.55;cursor:default} :focus-visible{outline:3px solid #4798ba;outline-offset:2px}input:focus,textarea:focus,select:focus{border-color:var(--teal)}input:user-invalid,#fin input:invalid{border-color:#ad4020;background:#fff3ec}
 .primary{background:var(--teal);color:white;padding:11px 16px}.primary:hover{background:#08463d;color:white}.outline{border:1px solid #cbd8d4}.plain{color:#465c58;background:transparent}.square{width:40px;height:40px;padding:0;flex:none}.row,.infoLine,.toolbar,.actions,.logo,header,nav,.entry,.search>div,.buyer,.pick,.signals,.chips,.mapTop,.tick,.switch,.intro,.panelTop,.sort{display:flex;align-items:center;gap:10px}.row,.panelTop{justify-content:space-between}.wrap,.toolbar{flex-wrap:wrap}.grow{flex:1;min-width:0}.end{justify-content:flex-end}
@@ -140,7 +140,8 @@ input,select,textarea,.field,.grid>*{min-width:0;max-width:100%}
 <script>
 'use strict';
 // 成交時認列收入並支付單件支出，延後入帳只影響現金。期初不含應收款。
-function simulate(o) {
+function simulate(o) {return simulateCashflow(o)}
+function simulateCashflow(o, splitFee = null) {
   const positive = (x, max = Infinity) => {
     const v = Number(x);
     return Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : 0;
@@ -155,7 +156,7 @@ function simulate(o) {
   const deals = Math.floor(positive(o.deals, 36));
 
   // 萬元轉元的 10,000 與兩次百分比換算抵消。每件自留收入取整至元。
-  const fee = Math.round(price * rate * share);
+  const fee = Number.isSafeInteger(splitFee) && splitFee >= 0 ? splitFee : Math.round(price * rate * share);
   const net = fee - variable;
   const needed = cost => cost === 0 ? 0 : net > 0 ? Math.ceil(cost / net) : null;
   const breakeven = needed(fixed * 12);
@@ -466,7 +467,7 @@ function workspaceLink(path){
 }
 let panelEdited=false
 panel.addEventListener('input',e=>{
- if(e.target?.closest?.('form')&&!e.target?.readOnly&&e.target?.type!=='search')panelEdited=true
+ if((e.target?.closest?.('form')||['mediaCopy','cardText'].includes(e.target?.id))&&!e.target?.readOnly&&e.target?.type!=='search')panelEdited=true
 })
 function show(title,html,wide=false){
  panelEdited=false
@@ -677,6 +678,7 @@ function tasksPage(){
 const finFields=[['price','成交總價（萬元）',999999,1],['deals','年成交件數',36,1],['rate','全案實收率（%）',6,.01],['share','公司自留分潤（%）',100,.01],['fixed','原每月固定支出（元）',99999999,1],['tools','額外資料與 AI 費／月（元）',99999999,1],['ads','額外廣告費／月（元）',99999999,1],['conversion','有效需求成交率假設（%）',100,0.01],['variable','每件變動成本（元）',99999999,1],['salary','每月業主提領（元）',99999999,1],['cash','期初可用現金（元）',999999999,1],['lag','收款延遲（月）',12,1]]
 function calcPage(){
  main.innerHTML='<article>'+pageTop('一人公司的營運試算','調整成交、分潤和收款時間，檢查一年內的現金缺口。以下為假設情境，並非平台報價或獲利承諾。')+
+ '<div class="toolbar">'+btt('soloPlan','影片預算與分潤','outline')+'</div>'+
  '<div class="split finance"><section class="box"><div class="row"><h3>試算條件</h3>'+btt('defaultFin','還原範例','plain','reset')+'</div><form id="fin" class="grid">'+finFields.map(([k,l,max,step])=>field(l,number(k,store.fin[k]??seedFin[k],max,0,step))).join('')+'</form><p class="small">固定支出已含資料或廣告時，額外欄位填 0。有效需求成交率為假設，可修改，填 0 時不推估。可用現金已扣除保證金與開辦費。買賣雙方合計報酬上限 6%，實收依契約。</p></section><section id="finout" class="box"></section></div><section class="box" id="month"></section></article>'
  let f=$('#fin');f.onsubmit=e=>e.preventDefault()
  f.oninput=()=>{
@@ -709,6 +711,9 @@ function returnHome(){
 function handle(a,id,el){
  const n=+id,p=prop(n)
  switch(a){
+ case 'seminar':seminarPanel(id);break
+ case 'newSeminar':campaignSetup('','','講座');break
+ case 'soloPlan':soloPanel();break
  case 'hardPick':criteriaPanel(n,Number(el?.dataset?.prop||0));break
  case 'geoCity':case 'geoMetric':case 'areaMarket':case 'areaRadar':case 'areaProps':case 'inventory':case 'atlas':case 'sketch':atlasAction(a,id);break
  case 'run':case 'export':case 'prompt':runWork(a,id);break
@@ -2739,23 +2744,27 @@ function campaignStats(c){
   next:!entries.length?'先確認入口可用，再檢查內容是否符合社區需求。':!confirmed?'有進件，先確認聯絡依據和需求。':!visits?'有確認需求，核對庫存、缺件和可約時段。':!count(r=>r.stage>=4)?'有帶看，整理未出價的顧慮。':!won.length?'有出價，釐清資金和交屋條件。':'已成交，核對實收和售後回訪。'}
 }
 function campaignCosts(channel){return (store.campaigns||[]).filter(c=>c.channel===channel).reduce((s,c)=>s+c.cost,0)}
-function campaignSetup(zone,kind=''){
+function campaignSetup(zone,kind='',channel='LINE'){
+ const choices=side=>[['','一般選屋'],...audiencePaths[side].map(a=>a[0])]
  const selected=districts.includes(zone)?zone:(rZone||pool()[0]?.district||'大安區')
  show('建立獲客活動','<form id="campaignForm"><p>一則內容配一個入口。系統保留第一來源，按實際匯入的卡片計算成效。請勿在標題放入客戶資料。</p>'+
  '<div class="grid">'+field('內部活動名稱',input('topic',fullZone(selected)+' 選屋比較'),'full')+
  field('商圈',select('zone',districts,selected))+field('住宅類型',select('kind',[['','全部住宅'],...twMarket.kinds],kind))+
- field('招募對象',select('side',['買方','屋主']))+field('發布來源',select('channel',sources,'LINE'))+
+ field('招募對象',select('side',['買方','屋主']))+field('發布來源',select('channel',sources,channel))+
+ field('內容對象與主題',select('audience',choices('買方'),''),'full')+
  field('本活動累計投入（元）',number('cost',0,99999999))+field('檢討日',input('day',dt(7),'date','required min="'+dt()+'"'))+
  '</div><p class="small">金額分開記在這裡，其餘支出才填「來源成效」。每個活動另排一筆檢討待辦。尚未發送或刊登。</p><button class="primary">建立活動及入口</button></form>')
+ const f=$('#campaignForm').elements
+ f.side.onchange=()=>{f.audience.innerHTML=opts(choices(f.side.value),'')}
  $('#campaignForm').onsubmit=e=>{
   e.preventDefault()
   const v=Object.fromEntries(new FormData(e.target))
-  if(!v.topic.trim()||/[<>]/.test(v.topic)||!closingDate(v.day)||v.day<dt()||!districts.includes(v.zone)||!sources.includes(v.channel))return toast('請檢查活動名稱與檢討日期')
+  if(!safeKey(v.topic)||!['買方','屋主'].includes(v.side)||v.audience&&!editorialAngle(v)||v.kind&&!twMarket.kinds.includes(v.kind)||!Number.isSafeInteger(+v.cost)||+v.cost<0||+v.cost>99999999||!closingDate(v.day)||v.day<dt()||!districts.includes(v.zone)||!sources.includes(v.channel))return toast('請檢查活動名稱、對象、費用及日期，不要填寫聯絡資料')
   const c={...v,topic:v.topic.trim(),code:newCampaignCode(),cost:+v.cost,created:dt()}
   store.campaigns??=[]
   store.campaigns.unshift(c)
   store.tasks.unshift({id:now(),owner:'羅盈',campaign:c.code,name:'羅盈 · 檢討 '+c.topic+'（'+c.channel+'）',date:c.day,done:false,pid:0,bid:0})
-  save('建立獲客活動 '+c.code);officeTab='growth';go('office');campaignPanel(c.code)
+  save('建立獲客活動 '+c.code);officeTab='growth';go('office');if(channel==='講座')seminarPanel(c.code);else campaignPanel(c.code)
  }
 }
 function campaignBrief(c){
@@ -2769,18 +2778,19 @@ function campaignBrief(c){
  }
  const first=[...top].filter(([,v])=>v.length>=3).sort((a,b)=>b[1].length-a[1].length)[0]
  const evidence=first?'可先查 '+first[0]+'，'+first[1].length+' 筆，單價中位數 '+num(marketQuantile(first[1].sort((a,b)=>a-b),.5),2)+' 萬／坪。未控制屋齡和坪數。':'同路段同類型樣本不足，避免引用單價。'
- const hook=buy?'如果總價不變，你願意用少一點坪數換電梯，還是多留一間房？':'想換屋，該先出售還是先找下一間？'
- const body=buy?'先把車位、裝修與交屋前要準備的現金分開看。選出最重要的條件，再比較同一區的不同選擇。':'先列出預計搬家日、還款與交屋後需要留下的現金。比較交屋條件，也要比較實際淨收。'
+ const angle=editorialAngle(c)
+ const hook=angle?angle[1]:buy?'如果總價不變，你願意用少一點坪數換電梯，還是多留一間房？':'想換屋，該先出售還是先找下一間？'
+ const body=angle?angle[2]:buy?'先把車位、裝修與交屋前要準備的現金分開看。選出最重要的條件，再比較同一區的不同選擇。':'先列出預計搬家日、還款與交屋後需要留下的現金。比較交屋條件，也要比較實際淨收。'
  const draft=(c.channel==='YouTube'?'影片說明｜':'')+key+'｜'+hook+'\n'+body+'\n用這張匿名需求卡整理你的選擇。需要討論時，請自行將完成的卡片私下傳回，勿在公開留言留下個資。\n'+entryURL(c)
  return {draft,evidence}
 }
 function campaignsView(){
  const rows=store.campaigns||[]
- return '<section class="box"><div class="row wrap"><h2>獲客活動</h2>'+btt('campaignNew','建立獲客活動','primary','plus')+'</div><p>從 LINE、Facebook 或其他來源追到實收。只計本人匯入並保留活動代碼的案件。可手動補登平台觸及與詢問，本頁不追蹤點擊。</p>'+
+ return '<section class="box"><div class="row wrap"><h2>獲客活動</h2><div class="toolbar">'+btt('newSeminar','建立講座','outline')+btt('campaignNew','建立獲客活動','primary','plus')+'</div></div><p>從 LINE、Facebook 或其他來源追到實收。只計本人匯入並保留活動代碼的案件。可手動補登平台觸及與詢問，本頁不追蹤點擊。</p>'+
  (rows.length?table(['活動','來源','進件','確認','帶看','出價','成交','投入元','每組確認元','淨貢獻元'],rows.map(c=>{
   const s=campaignStats(c)
   return [btt('campaignOpen',E(c.topic),'link','',c.code),E(c.channel),s.count,s.confirmed,s.visits,s.offered,s.won,num(c.cost),s.unit==null?'—':num(s.unit),num(s.balance)]
- })):'<p class="small">先挑一個商圈和一種客群。活動建立後即可產生帶來源的專屬需求卡連結。</p>')+'</section>'
+ })):'<p class="small">先挑一個商圈和一種客群。活動建立後即可產生帶來源的專屬需求卡連結。</p>')+sessionBoard()+compareContent(rows)+'</section>'
 }
 function copyOutput(el,done){
  if(!navigator.clipboard?.writeText){el.focus();el.select();toast('請使用裝置複製功能');return}
@@ -2790,9 +2800,9 @@ function campaignPanel(code){
  const c=campaignBy(code)
  if(!c)return toast('找不到指定活動')
  const s=campaignStats(c),brief=campaignBrief(c)
- show('何映 · '+c.topic,'<p>'+E(c.channel)+'　'+E(c.side)+'　'+c.code+'　檢討日 '+c.day+'</p>'+
+ show('何映 · '+c.topic,'<p>'+E(c.channel)+'　'+E(c.audience||c.side)+'　'+c.code+'　檢討日 '+c.day+'</p>'+
   stats([['進件／確認',s.count+' ／ '+s.confirmed],['帶看／出價',s.visits+' ／ '+s.offered],['成交',s.won+' 件'],['扣活動費後實收貢獻',num(s.balance)+' 元']])+
-  '<p class="priority">'+s.next+'</p><h3>商圈選題依據</h3><p>'+E(brief.evidence)+'<br>'+E(source(c.zone))+' · 近一年。僅供內部選題。</p>'+
+  '<p class="priority">'+s.next+'</p><div class="row wrap"><h3>講座服務</h3>'+btt('seminar','講座邀約與回訪','outline','',code)+'</div>'+meetingStatsCard(c)+'<h3>商圈選題依據</h3><p>'+E(brief.evidence)+'<br>'+E(source(c.zone))+' · 近一年。僅供內部選題。</p>'+
   '<div class="row wrap"><h3>社群內容底稿</h3>'+btt('studio','短影音與講座腳本','primary','file',code)+'</div><p>這份底稿不含客戶或個案資料。發布前請自行查核與編輯。</p><textarea rows="7" id="campaignDraft" aria-label="活動文案" readonly>'+E(brief.draft)+'</textarea>'+
   field('公開入口連結','<input id="campaignUrl" readonly value="'+E(entryURL(c))+'">')+
   '<div class="toolbar"><button class="primary" id="copyCampaign">複製入口</button><button class="outline" id="copyCampaignDraft">複製底稿</button><a class="portal" target="_blank" rel="noopener noreferrer" href="'+E(workspaceLink(entryURL(c)))+'">預覽入口</a>'+btt('intake','匯入回傳卡片','outline')+'</div>'+
@@ -3067,6 +3077,7 @@ function dailyWork(){
   const date=expires?w.expires:w.due
   add(problem?1:expires?2:3,'合作',owner,problem&&date>day?day:date,w.name,problem||(expires?'合約將到期，確認停止或續約。':type+' · '+w.scope),'partnerOpen','核對合作',w.id,'partner-'+w.id)
  }
+ seminarTasks(add)
  if(store.watches?.length)for(const x of watchList())if(x.changed)add(3,'商機','方晴',day,x.w.name,watchSummary(x),'watchOpen','查看異動',x.w.id,'watch-'+x.w.id)
  for(const t of store.tasks){
   if(t.done)continue
@@ -3697,8 +3708,11 @@ function playbook(){
  ['1:39:10','把查詢結果交給承辦人','周衡','同案整理六項工作，逐項核對資料、文件及下一步。派工結果會進入交付覆核。',r?jump('caseDesk','看案件總覽',r.id):jump('intake','匯入需求卡')],
  ['1:59:30','接住社群回覆','沈安','對應 Facebook、LINE、講座與短影音活動。收到文字或 JSON 先預覽再查重，另核聯絡依據。',jump('intake','預覽需求卡')],
  ['2:08:35','國內外新案轉介','葉庭','核對所在地、幣別、風險及銷售授權，與台灣成屋試算分開處理。',jump('partnerStart','建立新案合作',1)],
+ ['2:17:14','投放與一人服務量','羅盈、沈安','輸入工具、主投放及其他預算，按每組所需分鐘核對能接多少組，超量先排時段。',jump('soloPlan','比較影片預算')],
  ['2:18:46','算出公司能撐多久','羅盈','輸入實際分潤、額外工具／廣告成本和收款延遲，反推有效需求。報價由合約決定。',jump('nav','營運試算','calc')],
- ['2:24:56','追蹤內容是否帶來成交','何映、羅盈','比較內容主題、詢問、需求確認、帶看、出價與實收，再決定下一輪預算。',jump('officeTab','來源成效','growth')]
+ ['2:19:02','從講座報名追到回訪','沈安、何映','每場一個代碼。另核參加依據，按實況記到場、未出席及下一次諮詢，保留原始來源。',jump('newSeminar','建立講座')],
+ ['2:24:56','追蹤內容是否帶來成交','何映、羅盈','比較內容主題、詢問、需求確認、帶看、出價與實收，再決定下一輪預算。',jump('officeTab','來源成效','growth')],
+ ['2:26:35','拆解全單與配案','羅盈','按合約試算公司先分多少，剩餘部分怎麼與合作方分，再比較實際到手及打平件數。',jump('soloPlan','比較分潤')]
  ]
  const paths=steps.map(([time,title,person,action,link])=>{
   const seconds=time.split(':').reduce((n,k)=>n*60+Number(k),0)
@@ -3717,15 +3731,19 @@ function demoLaunch(){
  if(s.get('sheet')==='plots')return queryPanel(queryExamples[1],true)
  if(s.get('sheet')==='homes')return queryPanel(queryExamples[0],true)
  if(s.get('case')==='1'&&deal(1)?.demo)return caseDesk(1)
+ if(s.get('lesson')==='solo')return soloPanel()
+ if(s.get('lesson')==='seminar')return campaignSetup('','','講座')
+ if(s.get('lesson')==='content')return campaignSetup('','','YouTube')
 }
 function studioDraft(c){
  const {draft,evidence}=campaignBrief(c)
  const who=c.side==='買方',where=fullZone(c.zone)+(c.kind||'住宅')
- const headline=who?'買房先看月付，還是先算交屋日要付的錢？':'換屋先賣還是先買，哪個日期最容易漏算？'
- const question=who?'比較兩間同價的房子，一間要裝修，一間只能晚兩個月交屋。哪個更適合你？':'房子有買方願意談，但交屋前還沒找到下一間，先比兩種搬家安排。'
- const detail=who?'把銀行可貸額和自備款分開，另外列出稅費、修繕和等待交屋的住處成本。':'把貸款清償、稅費、搬遷和短租分開，對到實際收款日，再核對下一間的交屋日。'
+ const angle=editorialAngle(c)
+ const headline=angle?angle[1]:who?'買房先看月付，還是先算交屋日要付的錢？':'換屋先賣還是先買，哪個日期最容易漏算？'
+ const question=angle?'請用自己熟悉的兩個選項，選出最難妥協的一項條件。':who?'比較兩間同價的房子，一間要裝修，一間只能晚兩個月交屋。哪個更適合你？':'房子有買方願意談，但交屋前還沒找到下一間，先比兩種搬家安排。'
+ const detail=angle?angle[2]:who?'把銀行可貸額和自備款分開，另外列出稅費、修繕和等待交屋的住處成本。':'把貸款清償、稅費、搬遷和短租分開，對到實際收款日，再核對下一間的交屋日。'
  const cta='想比較自己的情況，請用下方需求卡。完成後由你決定是否私下回傳，留言不必留電話。'
- const short='【'+where+'】'+headline+'\n0–5 秒　出鏡提問：'+headline+'\n5–15 秒　用兩張日期卡示意。'+question+'\n15–35 秒　鏡頭帶到空白試算表。'+detail+'\n35–45 秒　'+cta+'\n說明欄　'+entryURL(c)
+ const short='【'+where+'】'+headline+'\n0–5 秒　出鏡提問：'+headline+'\n5–15 秒　用兩張方案卡示意。'+question+'\n15–35 秒　鏡頭帶到空白試算表。'+detail+'\n35–45 秒　'+cta+'\n說明欄　'+entryURL(c)
  const live=where+'｜'+headline+'\n前 3 分鐘　請參加者匿名選 A 或 B。'+question+'\n第 4–10 分鐘　'+detail+'\n第 11–15 分鐘　請用自己能核實的條件試算，保留未知欄位。'+cta+'\n'+entryURL(c)
  const line=where+'，'+headline+'\n'+detail+'\n'+cta+'\n'+entryURL(c)+'\n如不希望再收到介紹，請免費回覆「停止」。'
  const types=[['社群貼文',draft],['45 秒短影音',short],['15 分鐘講座',live],['LINE 回覆',line]]
@@ -3749,12 +3767,13 @@ function studioPanel(code){
   for(const btn of $$('#formats button')){
    const on=Number(btn.dataset.fmt)===current;btn.className=on?'primary':'outline';btn.setAttribute('aria-pressed',String(on))
   }
+  panelEdited=false
   $('#mediaSchedule').elements.proof.value=''
   box.value=latest()?.copy||types[current][1]
   versionsArea.innerHTML='<h3>最近版本</h3>'+(versions().slice(0,12).map((x,i)=>'<details class="watchFolder"><summary>'+x.at+' · '+types[x.fmt][0]+' · '+(x.proof?'已登記發布':x.due?'待審 '+x.due:'內部草稿')+'</summary><p class="small">'+E(x.proof||'')+'</p><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+E(x.copy)+'</p></details>').join('')||'<p>尚未留存版本。</p>')
  }
  for(const btn of $$('#formats button'))btn.onclick=()=>{
-  if(box.value!==(latest()?.copy||types[current][1])&&!confirm('尚有未儲存的編輯。要直接切換嗎？'))return
+  if((panelEdited||box.value!==(latest()?.copy||types[current][1]))&&!confirm('尚有未儲存的編輯。要直接切換嗎？'))return
   current=Number(btn.dataset.fmt);redraw()
  }
  $('#mediaCopyBtn').onclick=()=>copyOutput(box,'已複製內部底稿，未發文')
@@ -3911,6 +3930,216 @@ function stressPanel(o){
 }
 
 ;
+// 一個活動先解決一個具體取捨。不同管道的受眾用各自的入口，不互相挪用。
+const audiencePaths={
+ 買方:[
+  ['首購自住','頭期款夠了，交屋時還要留多少？','把核貸後要補的價金、稅費、搬家和必要修繕分成四欄。先算最早要付的那筆，再看月付。'],
+  ['換屋家庭','新家先交屋、舊家還沒收到尾款，這段怎麼住？','把兩邊交屋日排在同一條時間線，試算短租、搬兩次和延後點交的成本。'],
+  ['長輩同住','有電梯，從路面到房門就一定好走嗎？','先實走巷口到大門、梯廳到住戶門口兩段路，確認高差、轉彎空間和停靠樓層。'],
+  ['通勤族','少一坪換少一次轉乘，值得嗎？','依平日出門時間實測門到門所需分鐘，再和房間可用尺寸一起比較。']
+ ],
+ 屋主:[
+  ['換屋出售','同一個出價，早兩個月拿到尾款差多少？','把清償、稅費、搬遷與下一間交屋日排到同一張表，確認最缺資金的時間。'],
+  ['老屋整理','賣屋前先整修，還是保留現況？','列出必須揭露的現況、修繕書面報價和工期，再比較兩種交屋條件的實際淨收。'],
+  ['共有物件','多人決定出售，要先核對哪一份文件？','先列出持分、代理權和簽署方式等待確認項目，再由有權人員核對正本與處分範圍。'],
+  ['委售檢討','有人看屋卻沒出價，先查什麼？','將實際帶看、買方顧慮和缺少的證據分開整理，先驗證一個可改善的原因。']
+ ]
+}
+const editorialAngle=c=>audiencePaths[c.side]?.find(a=>a[0]===c.audience)
+function compareContent(rows){
+ if(!rows.length)return ''
+ const paid=rows.filter(c=>c.reach!=null||c.inquiries!=null||c.audience)
+ if(!paid.length)return ''
+ const metric=(n,d)=>n==null||!d?'—':num(n*100/d,2)+'%'
+ return '<h3>比較受眾與內容</h3><p class="small">以一則內容一個活動代碼追蹤。數字以通路累計回報和第一來源案件為準。缺少分母時不報轉換率。</p>'+
+ table(['對象與主題','來源','發布版本','觸及','詢問率','已確認需求','每組成本元','扣投放後淨貢獻元'],paid.map(c=>{
+  const s=campaignStats(c),last=c.materials?.find(x=>x.proof)
+  const label=last?['貼文','短影音','講座','LINE'][last.fmt]+' · '+last.posted:'待登記'
+  return [btt('campaignOpen',E((c.audience||c.side)+' · '+c.topic),'link','',c.code),c.channel,label,c.reach==null?'—':num(c.reach),metric(c.inquiries,c.reach),s.confirmed,s.unit==null?'—':num(s.unit),num(s.balance)]
+ }))
+}
+// 每場使用一個活動代碼。邀約與報到不改寫原始來源、需求確認或成交。
+const seminarStates=['已邀約','已報名','已到場','已回訪','未到場','取消本場']
+const seatTaken=s=>[1,2,3].includes(s)
+const canInvite=r=>!!(r&&active(r)&&contact(r)&&r.basis)
+const seminarTime=(s)=>!!s&&closingDate(s.day)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s.time)
+const hasBegun=(s,clock=new Date())=>seminarTime(s)&&new Date(s.day+'T'+s.time).valueOf()<=clock.valueOf()
+function seminarCheck(s,linkedIds){
+ if(!seminarTime(s)||!safeKey(s.host)||!Number.isInteger(s.limit)||s.limit<1||s.limit>2000||!Array.isArray(s.guests)||s.guests.length>5000)throw Error('請確認場次日期、時間、主講代號及名額')
+ const ids=new Set()
+ let seats=0
+ for(const g of s.guests){
+  if(!g||!Number.isInteger(g.state)||!seminarStates[g.state]||!Number.isSafeInteger(g.rid)||g.rid<1||!linkedIds.has(g.rid)||ids.has(g.rid))throw Error('案件重複、已不存在或狀態有誤')
+  if(!safeKey(g.proof)||!closingDate(g.recorded)||!closingDate(g.due)||g.state===2&&g.due<s.day||!safeKey(g.next,100))throw Error('請核對本場依據、日期及下一步，勿填個人聯絡資料')
+  if([2,3,4].includes(g.state)&&g.recorded<s.day)throw Error('到場與會後紀錄不可早於講座')
+  if(seatTaken(g.state))seats++
+  ids.add(g.rid)
+ }
+ if(seats>s.limit)throw Error('已超過場次名額，請先核對報名或調整人數上限')
+ return s
+}
+function seminarPlan(c,v){
+ const old=c.session
+ const s={guests:old?.guests||[],day:v.day,time:v.time,limit:Number(v.limit),host:String(v.host??'').trim()}
+ if(old?.guests.length&&(s.day!==old.day||s.time!==old.time))throw Error('已有名單，改期請另開活動並逐一核對同意')
+ return seminarCheck(s,new Set(leads().map(x=>x.id)))
+}
+function guestUpdate(c,v,at=new Date()){
+ const s=c.session,r=deal(+v.rid),state=Number(v.state)
+ if(!s||!r||!Number.isInteger(state)||!seminarStates[state]||!/^\d$/.test(String(v.state))||!v.rid)throw Error('請選案件和進度')
+ const old=s.guests.find(g=>g.rid===r.id)
+ if(!canInvite(r)&&!(old&&state===5))throw Error('已停止聯絡、缺依據或已結案，只能取消未出席的預約')
+ if(!old&&(c.side!==r.side||r.district!==c.zone))throw Error('請選擇同區且同類型的案件，不可代替客戶更改需求')
+ if(![true,'on'].includes(v.checked))throw Error('請先核對本場參加或聯絡的依據')
+ if([2,3,4].includes(state)&&!hasBegun(s,at))throw Error('尚未到開場時間，不可提前記錄到場或缺席')
+ if(old&&old.state!==state&&![[1,2,5],[2,4,5],[3],[],[1,2,5],[0,1,2]][old.state].includes(state))throw Error('請依實際邀約、報到和回訪順序更新')
+ if(state===3&&![2,3].includes(old?.state))throw Error('回訪前須先登記到場')
+ if(state===4&&!old)throw Error('先確認本場報名再登記缺席')
+ if(old?.state===5&&state!==5&&old.proof===String(v.proof??'').trim())throw Error('本場已取消，重新參加須留新的依據')
+ const g={rid:r.id,state,proof:String(v.proof??'').trim(),next:String(v.next??'').trim(),recorded:dt(),due:v.due}
+ if(old&&['state','proof','next','due'].every(k=>g[k]===old[k]))throw Error('這筆進度沒有變更，已保留原紀錄')
+ const guests=[g,...s.guests.filter(x=>x.rid!==r.id)]
+ seminarCheck({...s,guests},new Set(leads().map(x=>x.id)))
+ s.guests=guests
+ r.events.unshift(dt()+' · 講座 '+c.code+' · '+seminarStates[state])
+ return g
+}
+function meetingSummary(s){
+ const count=(...states)=>s.guests.filter(g=>states.includes(g.state)).length
+ const booked=count(1,2,3,4),arrived=count(2,3),returned=count(3)
+ const seats=s.limit-count(1,2,3)
+ const confirmed=s.guests.filter(g=>[2,3].includes(g.state)&&deal(g.rid)?.stage>=1).length
+ const rate=booked?num(arrived*100/booked,1)+'%':'—'
+ return {booked,arrived,returned,seats,confirmed,rate}
+}
+function seminarTasks(add){
+ for(const c of store.campaigns||[]){
+  const s=c.session
+  if(!s)continue
+  const m=meetingSummary(s)
+  if(s.day>=dt())add(3,'講座','何映',s.day,c.topic,s.time+' 開場，已登記 '+m.booked+' 組。檢查簡報、報到與會後諮詢時段。','seminar','看場次',c.code,'event-'+c.code)
+  for(const g of s.guests){
+   const r=deal(g.rid)
+   if(!canInvite(r)||![0,1,2].includes(g.state))continue
+   const open=g.state===2
+   add(3,'講座','沈安',open?g.due:(g.due<s.day?g.due:s.day),c.topic+' · '+r.name, (open?'已到場，核實後續意願。':s.day<dt()?'場次已過，核對出席。':'核對報名狀態。')+g.next,'seminar','看名單',c.code,'rsvp-'+c.code+'-'+r.id)
+  }
+ }
+}
+function meetingStatsCard(c){
+ const s=c.session
+ if(!s)return '<p>用同一活動串起邀約、報名、到場及會後諮詢。請為不同場次各建一個活動。</p>'
+ const m=meetingSummary(s)
+ return '<p>'+E(s.day+' '+s.time)+'　·　主講 '+E(s.host)+'</p>'+stats([['剩餘名額',m.seats+' ／ '+s.limit],['報名／到場',m.booked+' ／ '+m.arrived],['出席率',hasBegun(s)?m.rate:'尚未開始'],['到場後已回訪',m.returned+' 組']])+
+ '<p class="small">本場到場名單中，已有 '+m.confirmed+' 組完成需求確認。包含原有案件，歸因仍按第一來源。名額按一案一席，取消不計。到場率需待名單核對完成。</p>'
+}
+function seminarPanel(code){
+ const c=campaignBy(code)
+ if(!c)return toast('找不到活動')
+ const s=c.session,lock=s?.guests.length?' readonly':''
+ const candidates=leads().filter(r=>canInvite(r)&&r.side===c.side&&r.district===c.zone)
+ const list=s?.guests||[]
+ const pickable=[...new Set([...list.filter(g=>canInvite(deal(g.rid))||g.state<2).map(g=>g.rid),...candidates.map(r=>r.id)])]
+ const guestForm=s&&pickable.length?'<h3>登記參加進度</h3><p>選同商圈、同類型且目前可聯絡的案件。個別邀約需要本場專用依據，請勿以一般諮詢同意代替。此處只做紀錄。</p>'+
+ '<form id="guestForm"><div class="grid">'+field('參加案件',select('rid',[['','請選擇案件'],...pickable.map(id=>[id,canInvite(deal(id))?deal(id).name:'停止聯絡 · 名單序號 '+(list.findIndex(g=>g.rid===id)+1)])],''))+
+ field('參加進度',select('state',seminarStates.map((l,i)=>[i,l]),0))+
+ field('本場參加或聯絡依據代碼',input('proof',''))+field('下次核對日',input('due',s.day,'date','required'))+
+ field('結果或下一步',input('next','','text','required maxlength="100" placeholder="例如，先確認是否希望收到比較表"'),'full')+
+ '</div>'+checkbox('checked','本人已確認本次的資料使用範圍及意願，或僅取消原預約。')+
+ '<p class="small" id="guestTip"></p><button class="primary">登記參加進度</button></form>':s?'<p>尚無可選案件。匯入客戶主動交回的需求卡後，另行核對聯絡依據。</p>'+btt('intake','匯入需求卡','outline'):''
+ const tableRows=list.map((g,i)=>{
+  const r=deal(g.rid),ok=canInvite(r)
+  return [ok?btt('caseDesk',E(r.name),'link','',r.id):'停止聯絡 #'+(i+1),E(seminarStates[g.state]),ok&&g.state<3?g.due:'—',ok?E(g.next):'僅保留內部紀錄']
+ })
+ show('沈安 · 講座邀約與回訪','<div class="row wrap"><h3>'+E(c.topic)+'</h3>'+btt('campaignOpen','回活動','outline','',code)+'</div>'+meetingStatsCard(c)+
+ '<details class="watchFolder"'+(s?'':' open')+'><summary>'+(s?'調整場次':'建立一場講座')+'</summary><form id="seminarForm"><div class="grid">'+field('日期',input('day',s?.day||c.day,'date','required'+lock))+field('開場時間',input('time',s?.time||'14:00','time','required'+lock))+field('主講人員代號',input('host',s?.host||'本人'))+field('可服務組數',number('limit',s?.limit||12,2000,1))+'</div><p class="small">用裝置當地時間，按實際場地及會後可消化的服務量填寫。已有名單後日期及時間鎖定。</p><button class="primary">儲存場次</button></form></details>'+
+ (list.length?table(['案件','進度','核對日','結果／下一步'],tableRows):'')+guestForm+'<p class="small">持續追蹤的案件會出現在七日工作清單。拒收或結案會停止後續聯絡提醒。取消本場只處理這場預約，全面停聯請在案件中登記。</p>',true)
+ const link=(sel,apply,msg)=>{
+  const form=$(sel)
+  form.onsubmit=e=>{
+   e.preventDefault()
+   try{apply(Object.fromEntries(new FormData(form)))}catch(err){return toast(err.message)}
+   save(msg+' '+code);render();seminarPanel(code);toast(msg+'，未傳送邀請')
+  }
+ }
+ link('#seminarForm',v=>{c.session=seminarPlan(c,v)},'儲存講座')
+ if(s&&pickable.length){
+  const f=$('#guestForm').elements
+  const guide=()=>{
+   const g=list.find(x=>x.rid===+f.rid.value),r=deal(f.rid.value),stop=r&&!canInvite(r)
+   f.state.value=stop?'5':String(g?.state||0)
+   f.due.value=g?.due||s.day;f.checked.checked=false
+   f.proof.value=stop?'':g?.proof||'';f.next.value=stop?'僅取消本場，不再邀約':g?.next||''
+   $('#guestTip').textContent=stop?'此案已停止聯絡，只可登記取消。':g?'目前為「'+seminarStates[g.state]+'」。同案只更新一筆，請核對實際日期及證據。':'已報名或臨時到場可直接登記。未到場前不可標示已回訪。'
+  }
+  f.rid.onchange=guide;guide()
+  f.state.onchange=()=>{if(+f.state.value===2&&s.day<=dt())f.due.value=dt(1)}
+  link('#guestForm',v=>guestUpdate(c,v),'更新參加進度')
+ }
+}
+function sessionBoard(){
+ const events=(store.campaigns||[]).filter(c=>c.session).sort((a,b)=>(b.session.day+b.session.time).localeCompare(a.session.day+a.session.time))
+ return events.length?'<h3>講座追蹤</h3><p class="small">本場數字按參加案件統計。跨場比較不加總人數，實收只計原始活動。</p>'+table(['場次','日期','已報名','到場','已回訪','已確認需求的到場者'],events.map(c=>{
+  const s=c.session,m=meetingSummary(s)
+  return [btt('seminar',E(c.topic),'link','',c.code),s.day+' '+s.time,m.booked,m.arrived,m.returned,m.confirmed]
+ })):'' 
+}
+// 影片舉例為外部平台合作結構。只讀取現有試算欄位，不改帳款與公司設定。
+function soloPlan(o,v){
+ const read=(key,max,integer=false)=>{
+  const raw=String(v[key]??'').trim(),n=Number(raw)
+  if(!/^\d+(?:\.\d{1,2})?$/.test(raw)||!Number.isFinite(n)||n<0||n>max||integer&&!Number.isSafeInteger(n))throw Error('請檢查比例、金額、組數和可服務時間')
+  return n
+ }
+ if(!Number.isFinite(o.price)||!Number.isFinite(o.rate)||o.price<0||o.price>999999||o.rate<0||o.rate>6)throw Error('請先核對目前試算金額及費率')
+ const total=Math.round(o.price*10000*o.rate/100)
+ const platform=read('platform',100),other=read('other',100)
+ const tools=read('tools',99999999,true),media=read('media',99999999,true),test=read('test',99999999,true)
+ const hours=read('hours',744),minutes=read('minutes',1440,true),people=read('people',100000,true)
+ if(!minutes)throw Error('每組所需分鐘須大於零')
+ const split=Math.round(total*platform/100)
+ const third=Math.round((total-split)*other/100)
+ const own=total-split-third
+ const extra=tools+media+test
+ const plan={...o,share:(100-platform)*(100-other)/100,tools,ads:media+test}
+ // 計算至元。兩次分配的尾差以實際分段四捨五入結果為準。
+ const model=simulateCashflow(plan,own)
+ const capacity=Math.floor(hours*60/minutes)
+ return {total,split,third,own,extra,model,capacity,short:Math.max(0,people-capacity),units:people?Math.round((media+test)/people):null}
+}
+function soloPanel(){
+ const base={...store.fin}
+ show('羅盈 · 一人經營情境比較','<p>沿用目前的每件成交 '+num(base.price,2)+' 萬元、全案實收率 '+num(base.rate,2)+'%、每件直接支出 '+num(base.variable)+' 元及其餘年度假設。下列欄位只用於比較，關閉即清除。</p>'+
+ '<form id="soloForm"><h3>每月工具與投放</h3><p class="small">初值參考<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=8234s">原片 2:17 的口述</a>。請換成實際報價，固定費已包含的部分填 0。此處取代年度計畫中的額外工具費、廣告費及自留比例，不會再加一次。</p>'+
+ '<div class="grid">'+field('資料與 MCP（元）',number('tools',5000,99999999))+field('主投放（元）',number('media',10000,99999999))+field('其他投放（元）',number('test',2000,99999999))+'</div>'+
+ '<h3>這一案怎麼分</h3><p class="small"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=8795s">原片 2:26 後的例子</a>以先分公司、再配案說明。實際契約可能有不同費用、稅額與基礎。</p>'+
+ '<div class="toolbar"><button type="button" data-sharing="0" class="outline">全部自辦</button><button type="button" data-sharing="1" class="outline">公司五五分</button><button type="button" data-sharing="2" class="outline">餘額再對分</button></div>'+
+ '<div class="grid">'+field('平台或公司先分（全案 %）',number('platform',50,100,0,.01))+field('協作方再分（餘額 %）',number('other',0,100,0,.01))+'</div>'+
+ '<div id="soloResult" aria-live="polite"></div><h3>一人可回覆幾組？</h3><p>用同一個月的人工時間與去重後詢問量，不用瀏覽或按讚代替。下列是可改的假設。</p>'+
+ '<div class="grid">'+field('每月可用時數',number('hours',30,744,0,.25))+field('每組所需分鐘',number('minutes',30,1440,1))+field('每月有效詢問組數',number('people',40,100000))+'</div><div id="capacityResult"></div></form>'+
+ '<p class="small">情境金額採稅前新台幣，成本由本人負擔。這不是正式報價或收益保證。合作、雙方代理與佣金都須另核對書面約定及實際服務。</p><div class="toolbar">'+btt('nav','回年度試算','outline','','calc')+'</div>',true)
+ const f=$('#soloForm'),result=$('#soloResult'),cap=$('#capacityResult')
+ const renderPlan=()=>{
+  try{
+   const v=Object.fromEntries(new FormData(f))
+   if(!f.checkValidity())throw Error('請填完整且有效的試算數值')
+   const s=soloPlan(base,v),n=s.model,b=simulate(base)
+   result.innerHTML=stats([['每月工具與投放',num(s.extra)+' 元'],['全年費用',num(s.extra*12)+' 元'],['每案總服務費',num(s.total)+' 元'],['本人分得',num(s.own)+' 元']])+
+    table(['平台或公司','協作方','本人扣直接支出後'],[[num(s.split)+' 元',num(s.third)+' 元',num(n.net)+' 元']])+
+    table(['比較','含提領打平件數','年末現金','首次短缺'],[['原試算',b],['目前情境',n]].map(([label,r])=>[label,r.target??'無法打平',num(r.end)+' 元',r.first?'第 '+r.first+' 月':'未出現']))+
+    (n.net<=0?alertTxt('每增加一件仍無法產生正貢獻，先核對分潤和每案成本。'):'')
+   cap.innerHTML='<p class="priority">每月能承接 '+num(s.capacity)+' 組。'+(s.short?'超出 '+num(s.short)+' 組，先安排團體說明、分時回覆或暫停加碼。':'目前可負擔這批回覆。')+(s.units===null?'目前無有效詢問可計算成本。':'平均每組投放成本 '+num(s.units)+' 元。')+'</p>'
+  }catch(e){result.innerHTML=alertTxt(E(e.message));cap.innerHTML=''}
+ }
+ for(const button of $$('#soloForm [data-sharing]'))button.onclick=()=>{
+  const k=+button.dataset.sharing
+  f.elements.platform.value=k?50:0;f.elements.other.value=k===2?50:0
+  renderPlan()
+ }
+ f.onsubmit=e=>e.preventDefault();f.oninput=renderPlan;renderPlan()
+}
+
+;
 // 還原與加密寫入共用驗證。舊工作區缺少新功能的欄位時沿用原資料，不補填審查或款項。
 function validateBusinessExtras(s,sets){
  const ok=v=>{if(!v)throw Error('業務資料欄位或關聯有誤')}
@@ -3938,6 +4167,8 @@ function validateBusinessExtras(s,sets){
  for(const c of camps){
   ok(campaignPattern.test(c.code)&&short(c.topic,40)&&sources.includes(c.channel)&&districts.includes(c.zone)&&['買方','屋主'].includes(c.side))
   ok((c.kind===''||twMarket.kinds.includes(c.kind))&&closingDate(c.day)&&closingDate(c.created)&&uint(c.cost))
+  if(c.session!==undefined)seminarCheck(c.session,sets.pipeline)
+  if(c.audience!==undefined)ok(c.audience===''||!!editorialAngle(c))
   for(const key of ['reach','inquiries'])if(c[key]!=null)ok(uint(c[key]))
   const sheets=seq(c.materials,60)
   ids(sheets)
