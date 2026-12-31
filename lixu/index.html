@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q9BlUqW6cxImiqyU/l4cBkLcwt//KuPLrDheL4JsdWU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>里序 · 一人房仲工作台</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r9AmECJXG3LQhXjeQ+An+TA0A5vxuaiBZ6VERu9p/GE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>里序 · 一人房仲工作台</title>
 <meta name="theme-color" content="#094b40"><style>*{box-sizing:border-box} :root{--ink:#1a302e;--teal:#096151;--deep:#0c453d;--fog:#e7f3ed;--rust:#bc4b25;--line:#dfe6e2;--grey:#536764;--shadow:0 5px 18px #18333222;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:#b0c4be transparent;scrollbar-width:thin;accent-color:var(--teal);caret-color:var(--teal)}::selection{background:#b6e5d8;color:#0f322c}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:#f4f6f3}
 h1,h2,h3,p,dl{margin:0}h1{font-size:24px;line-height:1.4;letter-spacing:.015em}h2{font-size:21px}h3{font-size:17px}p{color:var(--grey);line-height:1.78;margin:9px 0 16px;overflow-wrap:anywhere}strong{font-size:16px}small,.small{font-size:13px;color:var(--grey)}a{color:var(--teal);text-underline-offset:3px}a svg{vertical-align:middle}svg{flex-shrink:0}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #cdd8d4;border-radius:8px;min-width:0;padding:9px 11px}button,select,summary{cursor:pointer}input::placeholder{color:#637572}button{border:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.45;font-size:14px;font-weight:600;transition:background .14s,color .14s,box-shadow .15s}button:hover{background:#f0f5f3;color:var(--teal)}button:active{opacity:.82}button:disabled,input:disabled{opacity:.55;cursor:default} :focus-visible{outline:3px solid #4798ba;outline-offset:2px}input:focus,textarea:focus,select:focus{border-color:var(--teal)}input:user-invalid,#fin input:invalid{border-color:#ad4020;background:#fff3ec}
 .primary{background:var(--teal);color:white;padding:11px 16px}.primary:hover{background:#08463d;color:white}.outline{border:1px solid #cbd8d4}.plain{color:#465c58;background:transparent}.square{width:40px;height:40px;padding:0;flex:none}.row,.infoLine,.toolbar,.actions,.logo,header,nav,.entry,.search>div,.buyer,.pick,.signals,.chips,.mapTop,.tick,.switch,.intro,.panelTop,.sort{display:flex;align-items:center;gap:10px}.row,.panelTop{justify-content:space-between}.wrap,.toolbar{flex-wrap:wrap}.grow{flex:1;min-width:0}.end{justify-content:flex-end}
@@ -126,6 +126,42 @@ input,select,textarea,.field,.grid>*{min-width:0;max-width:100%}
  .dossier .station>button{min-height:36px;font-size:13px}
  .company .leadHead .toolbar{gap:5px}
 }
+.pairEditor,.pairCard{min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;margin:15px 0;background:#f3f8f6;overflow-wrap:anywhere}
+.pairEditor .pairCard{padding:0;border:0;margin:10px 0;background:none}
+.grid>.pairEditor{margin:0}.pairEditor h3{margin:0 0 12px}.pairEditor input[readonly]{background:#efefef}.pairEditor .outline{margin:10px 0 16px}
+#takeSplit[hidden]{display:none}
+@media(max-width:580px){.pairEditor .grid,#partnerEdit>.grid,#settle>.grid{grid-template-columns:minmax(0,1fr)}.pairEditor{padding:12px}.pairEditor select{max-width:100%}}
+.finder{position:relative;margin:0 0 16px;color:#143f38}
+.findBar,.findBar label,.findShort,.findList button{display:flex;align-items:center}
+.findBar{gap:12px}.findBar label{flex:1;min-width:0;gap:10px;padding:0 13px;background:#fff;border:1px solid #adc6bc;border-radius:10px}
+.findBar label:focus-within{outline:3px solid #accfc6;border-color:#1b6456}
+.findBar input{height:46px;flex:1;width:0;min-width:0;box-shadow:none;outline:none;border:0;background:transparent;font-size:16px;color:var(--deep);padding:0}
+.findBar kbd{font:14px system-ui;border-radius:4px;color:#546d67;border:1px solid var(--line);padding:0 8px}
+.findShort button{font-size:14px;min-height:44px;padding:8px 10px;white-space:nowrap}
+.findList{position:absolute;z-index:8;top:calc(100% + 6px);left:0;right:0;max-height:min(46dvh,380px);overflow:auto;background:white;box-shadow:0 10px 25px #092d271a;border:1px solid #adc6bc;padding:5px;border-radius:10px}
+.findList[hidden]{display:none}
+.findList button{justify-content:flex-start;text-align:left;width:100%;min-height:46px;gap:14px;border-radius:7px;padding:9px 14px;color:var(--deep);line-height:1.45}
+.findList span{flex:1;min-width:0;overflow-wrap:anywhere}.findList em{font-size:12px;font-weight:500;font-style:normal;color:#48665c;width:4em}
+.findList small{display:block;font-weight:400;color:#48665c;margin-top:2px}
+.findList p{padding:0 12px}
+.findList button[aria-selected=true],.findList button:hover{background:#e9f3f0;color:#095848}
+@media(max-width:750px){.findBar{display:block}.findBar kbd{display:none}.finder{margin-bottom:5px}.findShort{justify-content:space-around}.findBar input{font-size:16px}.findShort button{padding:6px 2px}.findList{top:52px}.findList button{padding:8px 6px;gap:7px}}
+.ringSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start;margin:16px 0}
+.ringMap{width:100%;max-width:430px;border-radius:12px;border:1px solid #cfddd7;display:block;margin:auto}
+.mapKey,.mapKey span{display:flex;align-items:center;gap:5px;justify-content:center}
+.mapKey{gap:12px;font-size:12px;flex-wrap:wrap;margin:10px 0}
+.mapKey span:before{content:"";width:10px;height:10px;background:#99cbbc;border-radius:2px}
+.mapKey span:nth-child(2):before{background:#378d7d}.mapKey span:nth-child(3):before{background:#0b5247}.mapKey span:nth-child(4):before{background:#edc188}
+.ringMetrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ringMetrics div{padding:12px 10px;border-radius:9px;background:#e4f2eb;color:#0a5545}
+.ringMetrics div+div{background:#fff1dd;color:#704421}.ringMetrics strong{font-size:23px;display:block}
+.priceRow{display:grid;grid-template-columns:auto minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin-top:9px;font-size:13px}
+.priceRow span{width:10em}.priceRow i,.priceRow b{display:block;height:9px;border-radius:5px;background:#ebf3ef}.priceRow b{background:#217461}
+.priceRow strong{text-align:right}.ringReport h4{margin:15px 0 8px}.ringReport table{min-width:0}
+.ringReport table td:last-child{white-space:normal;min-width:7em}#pitchForm .toolbar{align-self:end;gap:6px;margin:0}#pitchForm .toolbar button{font-size:14px;padding:10px}
+#pitchForm [hidden]{display:none}
+@media(max-width:620px){.ringSplit{grid-template-columns:1fr}#pitchForm .grid{grid-template-columns:minmax(0,1fr)}.priceRow span{width:9.6em}}
+@media print{.ringReport{font-size:11pt}.ringSplit{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}.ringReport,.ringReport *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ringReport h3{margin:10pt 0 3pt}.ringReport .mapKey{gap:6px}.ringReport .scroll{overflow:visible}.ringReport .ringMap{max-height:300px}}
+.finder{scroll-margin-top:12px}.findList button[aria-selected=true]{outline:2px solid #4c8b7e;outline-offset:-2px}.findList em{flex-shrink:0}.findList button:not([aria-selected]):hover{background:#e9f3f0}
 
 .atlas{max-width:1120px}.atlas h1{margin:0}.atlas .toolbar{margin:0}.atlasGrid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
 .atlasGrid .box{margin:0}.atlas .dayFilters{margin-top:0;gap:5px}.atlas .dayFilters button{font-size:13px;padding:8px 10px}
@@ -272,7 +308,7 @@ function parse(text,city,maxDate,seen,accept,allDistricts=new Set()){
   seen.add(key)
   if(age===null)stats.noAge++
   if(!street)stats.noStreet++
-  stats.kept++;accept({city,district,street,kind,age,date,area,price,rooms,spaces,total:total/10000,parking:parkingPrice/10000})
+  stats.kept++;accept({city,district,street,kind,age,date,area,price,rooms,spaces,total:total/10000,parking:parkingPrice/10000},stats.raw)
  }
  return stats
 }
@@ -496,9 +532,13 @@ function workspaceLink(path){
  return base+(base.includes('?')?'&':'?')+'demo=1'+(hash?'#'+hash:'')
 }
 let panelEdited=false
-panel.addEventListener('input',e=>{
- if((e.target?.closest?.('form')||['mediaCopy','cardText'].includes(e.target?.id))&&!e.target?.readOnly&&e.target?.type!=='search')panelEdited=true
-})
+function substantiveEdit(el){
+ const form=el?.closest?.('form')
+ if(!el||el.readOnly||el.type==='search'||form?.dataset?.form==='filter')return false
+ if(['pitchForm','chooseZone','qForm','plotScan','houseScan','filterWatch'].includes(form?.id))return false
+ return !!form||['mediaCopy','cardText'].includes(el.id)
+}
+panel.addEventListener('input',e=>{if(substantiveEdit(e.target))panelEdited=true})
 function show(title,html,wide=false){
  panelEdited=false
  document.body.appendChild($('#toast'));panel.className=wide?'wide':''
@@ -738,6 +778,8 @@ function handle(a,id,el){
  case 'reviewExample':queryPanel(queryExamples[5],true);break
  case 'reviewTopic':openTopic(id);break
  case 'twinTopic':openTopic(id,true);break
+ case 'pitch':pitchPanel();break
+ case 'pitchZone':pitchZone();break
  case 'houseScan':housePanel(id);break
  case 'space':spacePanel(n);break
  case 'plotScan':scanPanel(id);break
@@ -1015,6 +1057,7 @@ function office(){
  let board='<section class="box"><div class="row wrap"><h2>下一步工作</h2><div class="toolbar">'+btt('morning','周衡晨會','outline','clock')+''+select('stageView',[['ongoing','進行中'],...stages.slice(0,5).map((s,i)=>[i,s]),['done','成交及售後'],['lost','已封存'],['all','所有案件']],stageView)+'</div></div><p>可聯絡的案件按約定日期排序。點「派工」會產生該案所需的內部工作，同一項不會重複待審。</p>'+
  (rows.map(r=>'<div class="entry deal"><div class="grow"><div class="meta"><strong>'+E(r.name)+'</strong><em class="'+(contact(r)?'good':'warn')+'">'+(r.lost?'封存':stages[r.stage])+'</em><small>'+r.side+' · '+r.channel+'</small></div><p>'+r.district+'　'+num(r.price)+' 萬　'+r.rooms+' 房　'+r.area+' 坪　'+(r.demo?'示範':'自建')+'</p><div class="next">'+nextCase(r).who+'　'+E(nextCase(r).note)+'</div>'+caseActions(r)+'</div><div class="workact"><small class="'+(active(r)&&r.due<=dt()&&contact(r)?'danger':'')+'">'+(contact(r)?r.due:'暫停聯絡')+'</small><div>'+btt('flow','進度','outline','',r.id)+btt('dispatch','派工','primary','',r.id)+'</div></div></div>').join('')||noData('沒有此狀態的案件'))+'</section>'
  main.innerHTML='<article class="company"><div class="leadHead"><div><h1>營業中心　<em class="good">'+(demoMode?'獨立練習區':service?'本機加密工作區':webVault?'瀏覽器加密工作區':'單檔工作區 · 未加密')+'</em></h1><p>今天到期或逾期 '+urg+' 案　·　有效委託 '+offers+' 件　·　'+pool().length+' 組已確認住宅買方</p></div><div class="toolbar">'+btt('playbook','跟著影片操作','outline','work')+((service||webVault)?btt('lock','鎖定','outline'):'')+btt('query','房地工作表','outline','search')+btt('market','查行情','outline')+btt('intake','匯入需求卡','outline','file')+'<a class="portal" href="'+workspaceLink('./Intake.html')+'" target="_blank" rel="noopener">買賣方入口 '+icon('out',15)+'</a></div></div>'+(demoMode?'<p class="note">本頁含虛構案件，與業務資料分開。<a href="./index.html">回業務工作區</a></p>':'')+'<div class="tabs officeTabs">'+tabs.map(([k,l])=>btt('officeTab',l,officeTab===k?'sel':'','',k)).join('')+'</div>'+({today:todayView,list:()=>leads().length?board:firstRun()+'<div class="toolbar"><a class="portal" href="./index.html?demo=1" target="_blank" rel="noopener">開啟獨立練習區</a><a class="portal" href="'+workspaceLink('./Study.html')+'" target="_blank" rel="noopener">銷售流程與分工</a>'+btt('recover','還原加密備份','outline')+'</div>',radar:radarView,team:teamView,jobs:jobsView,growth:growthView,gap:gapView,partners:partnersView})[officeTab]()+'</article>'
+ if(officeTab==='today')wireFinder()
  if(officeTab==='radar')wireRadar()
  if($('[name=stageView]'))$('[name=stageView]').onchange=e=>{stageView=e.target.value;office()}
  if($('[name=staffScope]'))$('[name=staffScope]').onchange=e=>{staffScope=+$('[name=staffScope]').value;office()}
@@ -1134,6 +1177,7 @@ function officeAction(a,id){
  case 'checkBook':checkBook(i);break
  case 'checkItem':checkBook(Number(panel.dataset.auditId),i);break
  case 'checkDoor':openCheckDoor(i);break
+ case 'pairStart':startPair(i);break
  case 'partnerStart':partnerForm(0,0,'',i);break
  case 'partnerOpen':partnerForm(i);break
  case 'partnerCase':partnerForm(0,i,deal(i)?.district||'',3);break
@@ -2915,7 +2959,7 @@ function checkAccount(v){
 }
 function bookAccount(r,v){
  if(!r.won||!prop(r.pid)?.sold||!v.confirmed)throw Error('須先完成簽約紀錄並確認收支憑據')
- const a=checkAccount(v)
+ const a=accountPair(r,v,checkAccount(v))
  if(!moneyProof(a.proof)||/[<>]/.test(a.receipt))throw Error('請核對代碼格式')
  if(r.account){
   if(JSON.stringify(r.account)===JSON.stringify(a))throw Error('與上次儲存相同')
@@ -2936,18 +2980,19 @@ function accountPanel(id){
   field('合作方式',select('type',partnerTypes,a.type))+field('契約或聯賣依據代碼',input('proof',a.proof))+
   field('實際簽約日',input('agreed',a.agreed,'date','required max="'+dt()+'"'))+money('total','實際成交總價（含車位，元）')+
   money('buyer','全案買方服務費（元）')+money('seller','全案賣方服務費（元）')+
-  money('split','應扣外部分潤（元）')+money('direct','累計已付直接成本（元）')+
+  pairAccountFields(r,a)+money('split','應扣外部分潤（元）')+money('direct','累計已付直接成本（元）')+
   money('received','公司累計實收入帳（元）')+field('下一筆預計收款日',input('due',a.due,'date','required'))+
   field('最近入帳日',input('paidOn',a.paidOn,'date','max="'+dt()+'"'))+field('入帳或支出憑據代碼',input('receipt',a.receipt,'text','maxlength="50"'))+
   '</div><div id="settleResult" role="status"></div><p class="small">全案服務費以實際契約為準。<a href="https://www.moi.gov.tw/News_toggle3.aspx?PageSize=30&amp;_CSN=1634&amp;n=8362&amp;page=2&amp;sms=9015" target="_blank" rel="noopener noreferrer">內政部報酬計收標準</a>。直接成本不重複計入分潤與活動費。勿填姓名或帳號。</p>'+
   checkbox('confirmed','已確認實際成交價、憑據與累計數，取代本案原淨貢獻')+
   '<button class="primary">儲存分潤與應收</button></form><p class="small">只記帳，不處理付款或開立發票。</p>'+
   (r.previousNet?'<p>舊版淨貢獻 '+num(r.previousNet)+' 元（已取代）</p>':'')+
-  (r.accountLog?.length?'<details><summary>歷次調整（最近 30 筆）</summary>'+table(['異動日','原應收','原實收','原直接支出','原淨貢獻','原憑據'],r.accountLog.map(({day,previous:x})=>[day,num(x.share),num(x.received),num(x.direct),num(x.net),E(x.receipt||'—')]))+'</details>':''),true)
+  (r.accountLog?.length?'<details><summary>歷次調整（最近 30 筆）</summary>'+table(['異動日','原應收','原實收','原直接支出','原淨貢獻','原憑據','聯賣與調整依據'],r.accountLog.map(({day,previous:x})=>[day,num(x.share),num(x.received),num(x.direct),num(x.net),E(x.receipt||'—'),E([x.allocation?.agreement,x.adjustment].filter(Boolean).join(' · ')||'—')]))+'</details>':''),true)
  const form=$('#settle'),out=$('#settleResult'),values=()=>Object.fromEntries(new FormData(form))
  const compute=()=>{
+  pairPreview(form,r)
   try{
-   const a=checkAccount(values())
+   const v=values(),a=accountPair(r,v,checkAccount(v))
    out.innerHTML=stats([['全案報酬',num(a.gross)],['公司應收',num(a.share)],['未收款',num(a.open)],['實收減直接成本',num(a.net)]])
   }catch(e){out.textContent=e.message}
  }
@@ -2968,7 +3013,7 @@ function cashDesk(){
   (unknown?alertTxt('有 '+unknown+' 件沒有分潤明細。舊版淨貢獻只計入最後一欄，未將未填金額視為已收。'):'')+
   (won.length?table(['成交案','合作','預計收款日','應收','已入帳','待收','直接成本','淨貢獻'],won.slice().sort((a,b)=>(a.account?.due||'').localeCompare(b.account?.due||'')).map(r=>{
    const a=r.account
-   return [btt('account',E(r.name),'link','',r.id),E(a?.type||'待補'),a?.open&&a.due<dt()?'<b class="danger">逾期 '+a.due+'</b>':a?.due||'—',...['share','received','open','direct'].map(k=>a?num(a[k]):'—'),num(r.net||0)]
+   return [btt('account',E(r.name),'link','',r.id),E(a?.type||'待補')+(a?.allocation?'<br><small>'+E(a.allocation.partner)+' · '+E(a.allocation.agreement)+'</small>':''),a?.open&&a.due<dt()?'<b class="danger">逾期 '+a.due+'</b>':a?.due||'—',...['share','received','open','direct'].map(k=>a?num(a[k]):'—'),num(r.net||0)]
   })):'<p>簽約後在案件點「結算與分潤」，帳款會出現在這裡。尚未成交的出價不計入。</p>')+'</section>'
 }
 function capacityView(o,r){
@@ -3071,10 +3116,10 @@ function caseDesk(id){
  '<div class="nextBox"><div><small>下一步　'+step.who+' · '+r.due+'</small><strong>'+E(step.note)+'</strong></div>'+jump(step,'primary')+'</div>'+
  (issues.length?'<p class="riskLine">暫停安排帶看　'+E(issues.join('。'))+'</p>':'')+
  (p&&!r.lost&&!r.won?'<div class="quoteLine"><strong>'+(isBuy(r)?'買方資金':'屋主淨收')+'</strong><p class="'+(quote.negative||quote.stale?'danger':'')+'">'+E(quote.note)+'</p>'+btt('offerSheet','出價比較','link','',id)+'</div>':'')+
- '<div class="toolbar">'+btt('flow','案件進度','outline','',id)+(isBuy(r)&&p&&valid(p)&&contact(r)&&active(r)?criterionControl(buyer(r.bid),p,true):'')+btt('visits','帶看紀錄','outline','',id)+(p?btt('checkBook','查證簿','outline','',p.id):'')+(!r.lost?btt('partnerCase','新增合作','outline','',id):'')+(r.won?btt('account','結算與分潤','outline','',id):'')+btt('caseJobs','待覆核 '+jobs.length+' 項','outline','',id)+(!r.lost?btt('dispatch','分派本案工作','primary','',id):'')+'</div>'+
+ '<div class="toolbar">'+btt('flow','案件進度','outline','',id)+(isBuy(r)&&p&&valid(p)&&contact(r)&&active(r)?criterionControl(buyer(r.bid),p,true):'')+btt('visits','帶看紀錄','outline','',id)+(p?btt('checkBook','查證簿','outline','',p.id):'')+(!r.lost?btt('partnerCase','新增合作','outline','',id):'')+(p&&active(r)&&!land(p)?btt('pairStart','聯賣分工','outline','',id):'')+(r.won?btt('account','結算與分潤','outline','',id):'')+btt('caseJobs','待覆核 '+jobs.length+' 項','outline','',id)+(!r.lost?btt('dispatch','分派本案工作','primary','',id):'')+'</div>'+
  '<h3>六項分工</h3>'+list+
  (candidate.length?'<h3>合適物件與剩餘預算</h3>'+table(['物件','房地萬','坪數','房數','房地餘額萬',...(buyer(r.bid)?.parkingCap?['含車位餘額']:[]),'產權','必要條件'],candidate.map(x=>[btt('open',E(x.title),'link','',x.id),num(x.price),x.area,x.rooms,num(r.price-x.price),...(buyer(r.bid)?.parkingCap?[E(spaceBalance(x,buyer(r.bid)))]:[]),rightsIssue(x)?'待查':'已記錄',criterionControl(buyer(r.bid),x)]))+'<p class="small">按不含車位的房地開價列前三件，附加車位預算會另列。未計其他費用。僅供內部比對。</p>':'')+
- (store.partners||[]).filter(w=>w.rid===id).map(w=>'<div class="row entry wrap"><strong>合作 · '+E(w.name)+'</strong><span>'+E(partnerRisk(w)||partnerSteps[w.step])+'</span>'+btt('partnerOpen','查看合作','link','',w.id)+'</div>').join('')+
+ (store.partners||[]).filter(w=>w.rid===id).map(w=>'<div class="row entry wrap"><strong>合作 · '+E(w.name)+'</strong><span>'+E(partnerRisk(w)||pairStatus(w)||partnerSteps[w.step])+(w.pair?'<br>'+E(pairNames(w.pair)):'')+'</span>'+btt('partnerOpen','查看合作','link','',w.id)+'</div>').join('')+
  '<h3>待辦與交接</h3>'+ (pendingOn(r).map(t=>'<div class="entry row wrap"><span>'+E(t.name)+'</span><small>'+E(t.date)+'</small>'+btt('editT','編輯','link','',t.id)+'</div>').join('')||'<p>尚無待辦。覆核時可指定交接人和日期。</p>')+
  '<div class="toolbar">'+btt('briefPrint','列印內部簡報','outline','file',id)+btt('askCase','整理 AI 交辦稿','outline','work',id)+(p?btt('weekly','屋主週報','outline','file',p.id):'')+'</div>',true)
  panel.classList.add('dossier')
@@ -3150,8 +3195,8 @@ function dailyWork(){
    if(due)add(k.urgent?.v?.state===2?1:2,'土地',k.urgent?.person||'郭界',due,w.name,problem||k.prompt,'lotPanel','土地查證',w.id,'land-'+w.id)
   }
   const expires=w.expires&&w.step>0&&w.expires<=w.due
-  const date=expires?w.expires:w.due
-  add(problem?1:expires?2:3,'合作',owner,problem&&date>day?day:date,w.name,problem||(expires?'合約將到期，確認停止或續約。':type+' · '+w.scope),'partnerOpen','核對合作',w.id,'partner-'+w.id)
+  const date=w.pair&&w.step===2&&deal(w.rid)?.won?day:expires?w.expires:w.due
+  add(problem?1:expires?2:3,'合作',owner,problem&&date>day?day:date,w.name,problem||pairStatus(w)||(expires?'合約將到期，確認停止或續約。':type+' · '+w.scope),'partnerOpen',w.pair&&w.step===1&&!problem?'確認接手':'核對合作',w.id,'partner-'+w.id)
  }
  seminarTasks(add)
  if(store.watches?.length)for(const x of watchList())if(x.changed)add(3,'商機','方晴',day,x.w.name,watchSummary(x),'watchOpen','查看異動',x.w.id,'watch-'+x.w.id)
@@ -3174,11 +3219,11 @@ function todayView(){
  const selected=dayScope==='late'?late:dayScope==='risk'?urgent:dayScope==='week'?items:due
  const waiting=store.jobs.filter(x=>!x.done).length
  const zero=leads().length===0&&!store.props.length&&!store.tasks.length&&!items.length&&!store.watches?.length&&!store.campaigns?.length&&!store.partners?.length
- if(zero)return firstRun()+'<div class="toolbar">'+btt('campaignNew','建立獲客活動','outline')+'<a class="portal" href="./index.html?demo=1" target="_blank" rel="noopener noreferrer">開啟獨立練習區</a><a class="portal" href="'+workspaceLink('./Study.html#changes')+'" target="_blank" rel="noopener">一人公司操作說明</a>'+btt('recover','還原加密備份','outline')+'</div>'
+ if(zero)return finderMarkup()+firstRun()+'<div class="toolbar">'+btt('campaignNew','建立獲客活動','outline')+'<a class="portal" href="./index.html?demo=1" target="_blank" rel="noopener noreferrer">開啟獨立練習區</a><a class="portal" href="'+workspaceLink('./Study.html#changes')+'" target="_blank" rel="noopener">一人公司操作說明</a>'+btt('recover','還原加密備份','outline')+'</div>'
  const pending=leads().filter(r=>active(r)&&!contact(r)).length
  const first=selected[0]
  const switcher=[['today','今日到期及未完',due.length],['risk','優先查核',urgent.length],['late','已逾期',late.length],['week','含未來七天',items.length]]
- return '<section class="dayTop"><div><span class="dateMark">'+today+'　／　周衡晨會</span><h2>'+E(first?first.title+' · '+first.label:'這個範圍沒有待辦')+'</h2><p>'+E(first?first.note:'檢查本週委託期限，或從商圈篩選新的開發題目。')+'</p></div>'+
+ return finderMarkup()+'<section class="dayTop"><div><span class="dateMark">'+today+'　／　周衡晨會</span><h2>'+E(first?first.title+' · '+first.label:'這個範圍沒有待辦')+'</h2><p>'+E(first?first.note:'檢查本週委託期限，或從商圈篩選新的開發題目。')+'</p></div>'+
   '<div class="dayButtons">'+(first?btt(first.act,'處理這一項','todayRun','arr',first.id):btt('officeTab','主動開發','todayRun','search','radar'))+btt('morning','晨會派工','todayMinor','clock')+'</div></section>'+
   '<section class="box dayMain"><div class="row wrap"><h2>工作清單</h2><div class="toolbar">'+btt('officeTab','待覆核 '+waiting,'outline','','jobs')+btt('calendar','下載行事曆','outline','file')+'</div></div>'+
   '<div class="dayFilters">'+switcher.map(([k,l,n])=>btt('dayScope',l+' <b>'+n+'</b>',dayScope===k?'chosen':'','',k,'aria-pressed="'+(dayScope===k)+'"')).join('')+'</div>'+
@@ -3559,7 +3604,7 @@ function queryPanel(initial='',auto=false,back=''){
    if(run.q.source==='委託')row[0]=btt('open',row[0],'link','',x.id)
    return row
   })
-  const act=run.landOnly?'<button type="button" id="qProject" class="outline">開立土地查證案</button>':run.pub?'<button type="button" id="qCampaign" class="outline">建立商圈活動</button>':'<button type="button" class="outline" id="qRadar">帶入主動開發</button>'
+  const act=run.landOnly?'<button type="button" id="qProject" class="outline">開立土地查證案</button>':run.pub?'<button type="button" id="qPitch" class="outline">行政區供需提案</button><button type="button" id="qCampaign" class="outline">建立商圈活動</button>':'<button type="button" class="outline" id="qRadar">帶入主動開發</button>'
   results.innerHTML='<div class="resultSheet"><h3>'+E(run.title)+'</h3><p class="small">'+E(run.src)+'　·　共 '+num(n)+' 筆'+(run.pub?'，依交易日排序。':'，按開價排序。')+'</p><p class="priority">'+E(run.note)+'</p><p>'+E(run.caution)+'</p>'+
    '<div class="toolbar">'+(n&&run.pub?'<button type="button" id="qDownload" class="primary">匯出全部成交 CSV</button><button type="button" class="outline" id="qTask">排查證待辦</button>':'')+act+btt(run.pub?'data':run.q.source==='委託'?'batch':'feed','更新來源','link')+'</div>'+
    (n?table(run.columns,sheet):'')+(n>size?'<div class="toolbar">'+(pg?'<button class="outline" id="qPrev">上一頁</button>':'')+'第 '+(pg+1)+' / '+pages+' 頁'+(pg+1<pages?'<button class="outline" id="qNext">下一頁</button>':'')+'</div>':'')+
@@ -3573,6 +3618,7 @@ function queryPanel(initial='',auto=false,back=''){
   })
   on('qTask',()=>toast(queryTask(run)))
   on('qProject',()=>partnerForm(0,0,run.d,2,run.pub?lotSnapshot(run):null))
+  on('qPitch',()=>pitchArea(run))
   on('qCampaign',()=>{try{campaignSetup(run.d,run.q.kind,'LINE',run)}catch(e){toast(e.message)}})
   on('qRadar',()=>{
    const q=run.q
@@ -3604,6 +3650,11 @@ function partnerRisk(w,getDeal=deal,getProp=prop,today=dt()){
  if(partnerClosed(w))return ''
  const r=w.rid?getDeal(w.rid):null
  if(w.rid&&(!r||r.lost||!contact(r)))return '關聯案已封存或暫停聯絡，先查撤回與同步。'
+ if(w.pair?.pid){
+  const p=getProp(r.pid),changed=pairRisk(w,r,p,today)
+  if(changed)return changed
+  if(r.won&&p.sold&&w.pair.ack&&w.step>=2)return ''
+ }
  if(w.step>0&&(!w.agreement||!w.expires||w.expires<today))return '合作期限已到或缺合約，先停止交付。'
  if(w.kind===3&&w.step>0&&(!r||!r.pid||!getProp(r.pid)||!valid(getProp(r.pid))))return '聯賣需有對應物件及有效委託，請查下架與停止交付。'
  return ''
@@ -3619,8 +3670,10 @@ function partnerRecord(prev,raw,today=dt()){
  const w={id:prev?.id||now(),kind,rid,zone,step,partner:text('partner'),name:text('name'),scope:text('scope'),agreement:text('agreement'),expires:text('expires'),due:text('due'),evidence:text('evidence'),result:text('result'),checked:!!raw.checked}
  if(!safeKey(w.name)||!safeKey(w.partner)||!safeKey(w.scope,140)||[w.agreement,w.evidence,w.result].some(x=>x&&!safeKey(x,80)))throw Error('請用簡短代號與工作說明，勿含電話、身分證、電郵或角括號')
  if(w.expires&&!closingDate(w.expires)||!closingDate(w.due))throw Error('請檢查日期')
+ preparePair(prev,w,raw,today)
  if(w.step>=1&&w.step<=3){
-  if(!w.checked||!w.agreement||!w.expires||w.expires<today)throw Error('需有效合作契約代碼、期限與真人核對')
+  const internal=step===3&&w.pair?.ack&&deal(w.rid)?.won&&prop(w.pair.pid)?.sold
+  if(!w.checked||!w.agreement||!w.expires||!internal&&w.expires<today)throw Error('需有效合作契約代碼、期限與真人核對')
   if((!prev||prev.step===0||w.step>prev.step&&w.step<3)&&w.due>w.expires)throw Error('預定工作應在合作期限內')
   const problem=partnerRisk({...w,step:Math.min(step,2)},deal,prop,today)
   if(problem)throw Error(problem)
@@ -3633,43 +3686,45 @@ function partnerRecord(prev,raw,today=dt()){
  if(step===3&&prev?.evidence===w.evidence)throw Error('請補上本次驗收依據，與執行紀錄分開')
  if(step===4&&!w.checked)throw Error('請核對停止合作及資料撤回安排')
  if(prev?.step===2&&step!==4&&(prev.partner!==w.partner||prev.agreement!==w.agreement||prev.scope!==w.scope))throw Error('執行中如須更換合約、單位或工作範圍，請先記錄停止，再開新案')
- w.log=[{day:today,step,agreement:w.agreement,expires:w.expires,partner:w.partner,scope:w.scope,evidence:w.evidence,result:w.result},...(prev?.log||[])].slice(0,40)
+ w.log=[{day:today,step,agreement:w.agreement,expires:w.expires,partner:w.partner,scope:w.scope,evidence:w.evidence,result:w.result,...(w.pair?{division:pairNames(w.pair)+' · '+pairRates(w.pair)+(w.pair.ack?' · '+w.pair.accepted+' '+w.pair.ack:'')}:{})},...(prev?.log||[])].slice(0,40)
  return w
 }
-function partnerForm(id=0,rid=0,zone='',kind=0,lot=null){
+function partnerForm(id=0,rid=0,zone='',kind=0,lot=null,mode=''){
  const prev=partnerBy(id)
  if(id&&!prev)return toast('專案不存在')
  const item=prev||{rid,zone,kind,step:0},term=partnersCatalog[item.kind],finished=partnerClosed(item)
  const bound=!!prev||!!rid,record=deal(item.rid)
  const steps=prev?partnerSteps.map((s,i)=>[i,s]).filter(([i])=>i===item.step||i===item.step+1||i===4):[[0,partnerSteps[0]]]
- const risk=partnerRisk(item)
+ const risk=partnerRisk(item),pairMode=!!(mode||prev?.pair),example=mode==='lesson'
+ const fixed=pairMode&&item.step>=1?' readonly':''
  const landStatus=prev?.lot?lotProgress(prev):null
- const log=(prev?.log||[]).map(x=>'<div class="entry"><strong>'+E(x.day)+'　'+partnerSteps[x.step]+'</strong><p>'+E([x.partner,x.agreement,x.expires,x.scope,x.evidence,x.result].filter(Boolean).join(' · '))+'</p></div>').join('')
- const fields=finished?'<p>'+E(item.name)+' · '+E(item.partner)+' · '+partnerSteps[item.step]+'</p>':
+ const log=(prev?.log||[]).map(x=>'<div class="entry"><strong>'+E(x.day)+'　'+partnerSteps[x.step]+'</strong><p>'+E([x.partner,x.agreement,x.expires,x.scope,x.evidence,x.result,x.division].filter(Boolean).join(' · '))+'</p></div>').join('')
+ const fields=finished?'<p>'+E(item.name)+' · '+E(item.partner)+' · '+partnerSteps[item.step]+'</p>'+pairBox(item):
  '<form id="partnerEdit" autocomplete="off"><div class="grid">'+
- (prev||lot?'<p class="full">'+term[0]+'　·　'+E(fullZone(item.zone)||'跨區')+'</p>':field('合作類別',select('kind',partnersCatalog.map(([l],i)=>[i,l]),kind))+field('地區',select('zone',[['','跨區或國外'],...districts.map(d=>[d,fullZone(d)])],zone)))+
+ (prev||lot||mode?'<p class="full">'+term[0]+'　·　'+E(fullZone(item.zone)||'跨區')+'</p>':field('合作類別',select('kind',partnersCatalog.map(([l],i)=>[i,l]),kind))+field('地區',select('zone',[['','跨區或國外'],...districts.map(d=>[d,fullZone(d)])],zone)))+
  (bound?'<p class="full">關聯　'+E(record?.name||'公司專案')+'</p>':field('關聯案件（選填）',select('rid',[[0,'公司專案'],...leads().filter(r=>!r.lost).map(r=>[r.id,r.name+' · '+fullZone(r.district)])],0),'full'))+
- field('專案代稱',input('name',prev?.name??(zone?fullZone(zone)+' 地段查證':'')))+field('合作單位代碼',input('partner',prev?.partner))+
- field('約定範圍與交付項目',input('scope',prev?.scope??(lot?'核對需求範圍、地籍、現況通行、分區及價格證據':''),'text','required maxlength="140" placeholder="只記分工，不填客戶、完整地址或敏感資料"'),'full')+
+ field('專案代稱',input('name',prev?.name??(pairMode?fullZone(zone)+' 成屋聯賣':lot?fullZone(zone)+' 地段查證':'')))+field('合作單位代碼',input('partner',prev?.partner??(example?'練習店-A':''),'text','required maxlength="40"'+fixed))+
+ field('約定範圍與交付項目',input('scope',prev?.scope??(pairMode?'分別確認買賣需求、聯賣授權及帶看分工':lot?'核對需求範圍、地籍、現況通行、分區及價格證據':''),'text','required maxlength="140" placeholder="只記分工，不填客戶、完整地址或敏感資料"'+fixed),'full')+
  field('狀態',select('step',steps,item.step))+field('下一查核日',input('due',prev?.due||dt(1),'date','required'))+
- field('合約依據代碼',input('agreement',prev?.agreement,'text','maxlength="40"'))+field('合約期限',input('expires',prev?.expires,'date',''))+
+ field('合約依據代碼',input('agreement',prev?.agreement,'text','maxlength="40"'+fixed))+field('合約期限',input('expires',prev?.expires,'date',fixed))+
  field('本次交付或停止依據',input('evidence',prev?.evidence,'text','maxlength="40"'))+field('處理結果',input('result',prev?.result,'text','maxlength="80"'))+
- '</div>'+checkbox('checked','已逐項核對本次權限、交付與撤回安排。若停止合作，已查核對方同步狀態。')+
+ '</div>'+pairEditor(item,record,mode)+checkbox('checked','已逐項核對本次權限、交付與撤回安排。若停止合作，已查核對方同步狀態。')+
  '<p class="small">完成核約才可登記執行。僅做內部記錄，不自動交付、分享名單或認列收入。聯賣結算請回到已簽約案件。</p><button class="primary">'+(prev?'儲存查核進度':'建立合作專案')+'</button></form>'
  show(prev?'合作專案 · '+item.name:'新增合作專案','<div class="priority" id="partnerGuide"></div>'+(risk?alertTxt(E(risk)):'')+
  (landStatus?'<div class="row wrap"><p>'+E(landStatus.prompt)+'</p>'+btt('lotPanel','查看六項土地查證','outline','',item.id)+'</div>':lot?'<p>'+E(lot.prompt)+'　·　'+lot.count+' 筆，建立後可分項查證。只保留條件與出處。</p>':'')+fields+(record?'<div class="toolbar">'+btt('caseDesk','查關聯案','outline','',record.id)+'</div>':'')+(log?'<h3>交付歷程</h3>'+log:'')+'<div class="toolbar">'+btt('officeTab','所有合作專案','link','','partners')+'</div>',true)
  const f=$('#partnerEdit')
  const hint=()=>{
-  const [type,person,scope,next]=partnersCatalog[prev||lot?item.kind:+f.elements.kind.value]
+  const [type,person,scope,next]=partnersCatalog[prev||lot||mode?item.kind:+f.elements.kind.value]
   $('#partnerGuide').innerHTML='<strong>'+person+' · '+type+'</strong><p>先確認'+scope+'。'+next+'。</p>'
  }
  hint()
  if(f){
-  if(!prev&&!lot)f.elements.kind.onchange=hint
+  if(!prev&&!lot&&!mode)f.elements.kind.onchange=hint
   f.onsubmit=e=>{
    e.preventDefault()
    const raw=Object.fromEntries(new FormData(f))
    if(rid)raw.rid=rid
+   if(mode){raw.kind=3;raw.zone=zone}
    if(lot){raw.kind=2;raw.zone=zone}
    try{
     const w=partnerRecord(prev,raw)
@@ -3690,9 +3745,9 @@ function partnersView(){
  stats([['待洽談',list.filter(w=>!w.step).length],['核約或執行中',list.filter(w=>w.step>0&&w.step<3&&!partnerRisk(w)).length],['需暫停',list.filter(w=>!!partnerRisk(w)).length],['已驗收',list.filter(w=>w.step===3).length]])+
  (list.map(w=>{
   const risk=partnerRisk(w),[type,owner]=partnersCatalog[w.kind]
-  return '<div class="entry deal"><div class="grow"><strong>'+E(w.name)+'</strong> <em class="'+(risk?'warn':'good')+'">'+(risk?'待查核':partnerSteps[w.step])+'</em><p>'+owner+'　'+type+' · '+E(w.partner)+' · '+(partnerClosed(w)?'已結束':'查核日 '+E(w.due))+'</p><div class="next">'+E(risk||w.result||w.scope)+'</div></div>'+(w.lot?btt('lotPanel','土地查證','outline','',w.id):'')+btt('partnerOpen',partnerClosed(w)?'查紀錄':'更新進度','outline','',w.id)+'</div>'
+  return '<div class="entry deal"><div class="grow"><strong>'+E(w.name)+'</strong> <em class="'+(risk?'warn':'good')+'">'+(risk?'待查核':partnerSteps[w.step])+'</em><p>'+owner+'　'+type+' · '+E(w.partner)+' · '+(partnerClosed(w)?'已結束':'查核日 '+E(w.due))+'</p><div class="next">'+E(risk||pairStatus(w)||w.result||w.scope)+(w.pair?'<br>'+E(pairNames(w.pair)):'')+'</div></div>'+(w.lot?btt('lotPanel','土地查證','outline','',w.id):'')+btt('partnerOpen',partnerClosed(w)?'查紀錄':'更新進度','outline','',w.id)+'</div>'
  }).join('')||noData('尚未登記合作專案','選下方一項，可先記錄待洽談事項。'))+'</section>'+
- '<section class="box"><h2>六種外部合作</h2><p>依原片服務主題設計，列出可交辦範圍。每項由真人查核資格、地域與契約。</p>'+
+ '<section class="box"><h2>六種外部合作</h2><p>成屋若需要分工、接手和協議拆帳，請從銷售案件的案件總覽按「聯賣分工」。</p><p>依原片服務主題設計，列出可交辦範圍。每項由真人查核資格、地域與契約。</p>'+
  partnersCatalog.map(([type,owner,scope,next],i)=>'<div class="station"><div><strong>'+type+'</strong><small>'+owner+'</small></div><p>'+scope+'。'+next+'。</p>'+btt('partnerStart','建立','outline','',i)+'</div>').join('')+'</section>'
 }
 
@@ -3808,7 +3863,9 @@ function playbook(){
  ['23:25','客戶與自媒體','方晴、何映','讓每篇社群內容有自己的需求卡。從回傳卡片記錄第一來源，確認來意後才建立銷售案。',jump('campaignNew','建立活動')],
  ['30:25','為一個總價帶各做兩種內容','何映、方晴','先查交易總價、房數和車位，再建立商圈活動。用相同條件另建屋主版，分別檢討來源、有效進件和實收。',jump('reviewExample','從大安區練習')],
  ['39:57','建立合作關係','周衡、杜真','外部合作從洽談、核約、執行到驗收。先約定責任與交付物，另登收款。',jump('officeTab','看合作專案','partners')],
+ ['41:08','買方和賣方由誰負責？','許合、羅盈','由同一案件登記分工和接手，核約後固定物件、權限及比例。簽約後對照憑據，核實兩次分潤和實收。',r?.pid&&!land(prop(r.pid))?jump('pairStart','聯賣分工',r.id):jump('officeTab','選銷售案件','list')],
  ['51:59','挑選服務區域','方晴','切換全台住宅、土地成交、有效委託及未配對需求。選縣市後進入行政區。',jump('nav','開商機地圖','map')],
+ ['57:30','案場一公里能看到什麼？','方晴、許合','比較臺北案場三種半徑的住宅成交，另列跨界格。進入單一行政區核對手上供給和已確認需求，再列印提案。',jump('pitch','商圈提案')],
  ['1:05:48','保存商機組合','方晴、許合','設地區、類型、屋齡、面積與金額，追蹤同一來源的新增、調價及移出。外部線索必須另查。',jump('officeTab','主動開發','radar')],
  ['1:17:06','核對使用與權利','郭界、杜真','將分區、限制登記、計畫變更與災害潛勢逐項記錄依據。發現矛盾先暫停。',p?jump('checkBook','開查證簿',p.id):jump('addProperty','新增物件')],
  ['1:32:33','提出問題並製表','陸謙','按指定句型查公開成交，可匯出 CSV 或開查證待辦。地號與聯絡人均不匯出。',jump('query','房地工作表')],
@@ -3838,6 +3895,8 @@ function demoLaunch(){
  if(s.get('sheet')==='plots')return queryPanel(queryExamples[1],true)
  if(s.get('sheet')==='homes')return queryPanel(queryExamples[0],true)
  if(s.get('case')==='1'&&deal(1)?.demo)return caseDesk(1)
+ if(s.get('lesson')==='pitch')return pitchPanel()
+ if(s.get('lesson')==='pair'&&deal(1)?.demo)return startPair(1,true)
  if(s.get('lesson')==='focus')return queryPanel(queryExamples[5],true)
  if(s.get('lesson')==='parking')return housePanel()
  if(s.get('lesson')==='land')return scanPanel()
@@ -4712,6 +4771,481 @@ function contentAngle(c){
 }
 
 ;
+// 聯賣雙方逐案記錄。專案驗收、交易文件與帳款各自核實，沒有對外傳送。
+const pairSide=x=>x==='買方'?'賣方':'買方'
+const pairPct=n=>n==null?'未填':num(n/100,2)+'%'
+const pairNames=t=>'我方負責'+t.side+'，夥伴負責'+pairSide(t.side)
+const pairRates=t=>'平台先取 '+pairPct(t.platform)+'，餘額再分 '+pairPct(t.other)+' 給夥伴'
+function pairTerms(v){
+ const s=String(v??'').trim()
+ if(!s)return null
+ if(!/^\d{1,3}(\.\d{1,2})?$/.test(s)||Number(s)>100)throw Error('分潤率請填 0 到 100，最多兩位小數')
+ return Math.round(Number(s)*100)
+}
+function pairAmounts(gross,t){
+ if(!Number.isSafeInteger(gross)||gross<0||gross>199999999998||![t.platform,t.other].every(n=>Number.isInteger(n)&&n>=0&&n<=10000))throw Error('請先填妥服務費與兩段分潤率')
+ const platform=Math.round(gross*t.platform/10000)
+ const other=Math.round((gross-platform)*t.other/10000)
+ return {platform,other,split:platform+other,share:gross-platform-other}
+}
+function pairStatus(w){
+ if(!w.pair)return ''
+ const t=w.pair,r=deal(w.rid)
+ if(w.step===4)return '已停止，依約核對後續事項'
+ if(w.step===3)return '交付已驗收，收款另計'
+ if(w.step===0)return '先核對聯賣範圍和契約'
+ if(w.step===1)return '待夥伴確認接手'+pairSide(t.side)
+ if(r?.won&&r.pid===t.pid&&prop(t.pid)?.sold)return '已成交，只可內部驗收及核帳'
+ return pairSide(t.side)+'已接手 · '+t.accepted
+}
+function pairBox(w){
+ if(!w.pair)return ''
+ const t=w.pair
+ return '<div class="pairCard"><strong>'+E(pairNames(t))+'</strong><p>'+E(pairStatus(w))+'<br>'+pairRates(t)+'</p>'+
+ (t.pid?'<small>'+E(prop(t.pid)?.title||'原物件')+' · '+E(t.ref)+' · 委託至 '+E(t.until)+'<br>合作自 '+E(t.from)+' · 依據 '+E(t.permit)+(t.ack?' · 接手 '+E(t.accepted)+' '+E(t.ack):'')+'</small>':'')+'</div>'
+}
+function validatePair(w,sets){
+ const t=w.pair,fail=()=>{throw Error('聯賣分工或接手資料不完整')}
+ if(!t||w.kind!==3||!w.rid||!['買方','賣方'].includes(t.side)||![t.platform,t.other].every(x=>x===null||Number.isInteger(x)&&x>=0&&x<=10000))fail()
+ if(!t.pid){
+  if(![0,4].includes(w.step)||t.pid!==0||t.ack||t.accepted||t.ref||t.until||t.from&&!closingDate(t.from)||t.permit&&!safeKey(t.permit))fail()
+  return true
+ }
+ if(!sets.props.has(t.pid)||w.step===0||t.platform===null||t.other===null||!safeKey(t.ref,70)||!safeKey(t.permit)||!closingDate(t.until)||!closingDate(t.from)||!closingDate(w.expires)||!safeKey(w.agreement,80)||t.from>t.until||t.from>w.expires)fail()
+ if(t.ack||t.accepted||[2,3].includes(w.step)){
+  if(w.step===1||!safeKey(t.ack)||!closingDate(t.accepted)||t.accepted<t.from||t.accepted>w.expires||t.accepted>t.until)fail()
+ }
+ return true
+}
+function preparePair(prev,w,v,today){
+ if(!prev?.pair&&!v.pairMode)return
+ const r=deal(w.rid),p=prop(r?.pid),old=prev?.pair
+ if(w.kind!==3||!r||prev&&!old)throw Error('請從關聯的成屋案件新增聯賣分工')
+ const locked=prev?.step>=1,read=k=>String(v[k]??'').trim()
+ if(locked||w.step===4){
+  if(w.step===4&&prev)Object.assign(w,{agreement:prev.agreement,expires:prev.expires,partner:prev.partner,scope:prev.scope})
+  if(!old||['agreement','expires','partner','scope'].some(k=>w[k]!==prev[k]))throw Error('核約後不能換約或更換夥伴，請記錄停止後另案處理')
+  w.pair={...old}
+ }else{
+  const t=w.pair={side:read('ownSide'),platform:pairTerms(v.platformRate),other:pairTerms(v.otherRate),permit:read('permit'),from:read('from'),ref:'',pid:0,until:'',accepted:'',ack:''}
+  if(!['買方','賣方'].includes(t.side))throw Error('請選擇我方負責的角色')
+  if(w.step===1){
+   if(!p||land(p)||!valid(p)||r.won||!safeKey(p.ref,70)||!closingDate(p.until))throw Error('先確認對應成屋、有效委託與委託依據代碼')
+   if(!closingDate(t.from)||t.from>today||!safeKey(t.permit)||t.platform==null||t.other==null)throw Error('核約須核對生效日、授權代碼與兩段分潤率。未拆分的一方請填 0')
+   Object.assign(t,{ref:p.ref,pid:p.id,until:p.until})
+  }
+ }
+ const t=w.pair
+ if(w.step===2&&r.won)throw Error('已成交，僅可內部驗收或登記停止，不可追加聯賣交付')
+ if(w.step===2&&prev.step===1){
+  if(!safeKey(read('ack'))||!closingDate(v.accepted)||v.accepted>today||v.accepted<t.from)throw Error('請在有效合作期間登記夥伴實際接手日期與回覆代碼')
+  Object.assign(t,{accepted:v.accepted,ack:read('ack')})
+ }
+ if(w.step===3&&(!r.won||!p?.sold||p.id!==t.pid))throw Error('成交聯賣須先核實同一物件的簽約紀錄。如中止，請登記已停止')
+ if(w.step===4&&prev?.evidence&&prev.evidence===w.evidence)throw Error('停止時請補上本次停止依據')
+ validatePair(w,{props:new Set(store.props.map(p=>p.id))})
+}
+function pairRisk(w,r,p,today){
+ const t=w.pair
+ if(!t?.pid)return ''
+ if(!p||r.pid!==t.pid||p.id!==t.pid||land(p))return '已更換聯賣物件，停止交付並重新核約。'
+ if(r.won&&p.sold&&t.ack&&w.step>=2)return ''
+ if(!p.sign||p.sold||p.ref!==t.ref||p.until!==t.until||t.until<today)return '委託已改變或失效，停止聯賣並核對原委託。'
+ return ''
+}
+function startPair(id,sample=false){
+ const r=deal(id)
+ if(!r)return toast('請先選擇銷售案件')
+ const existing=(store.partners||[]).find(w=>w.rid===r.id&&w.pair&&!partnerClosed(w))
+ if(existing)return partnerForm(existing.id)
+ if(!active(r)||!r.pid||!prop(r.pid)||land(prop(r.pid)))return caseDesk(r.id)
+ return partnerForm(0,r.id,r.district,3,null,sample&&demoMode&&r.demo?'lesson':'pair')
+}
+function pairEditor(item,record,mode){
+ if(!item.pair&&!mode)return ''
+ const t=item.pair||{},p=prop(record?.pid),sample=mode==='lesson'
+ const pct=(key,v)=>input(key,v==null?(sample?50:''):v/100,'number','min="0" max="100" step="0.01" inputmode="decimal"')
+ const editor=item.step===0?
+  '<input type="hidden" name="pairMode" value="1"><div class="grid">'+
+  field('我方負責',select('ownSide',[['買方','買方，夥伴負責賣方'],['賣方','賣方，夥伴負責買方']],t.side||(isBuy(record)?'買方':'賣方')),'full')+
+  field('合作生效日',input('from',t.from||'','date',''))+
+  field('委託與聯賣權限核對代碼',input('permit',t.permit,'text','maxlength="40"'))+
+  field('平台占全案報酬（%）',pct('platformRate',t.platform))+field('夥伴占扣平台後餘額（%）',pct('otherRate',t.other))+'</div>':
+  pairBox(item)+(item.step===1?'<div class="grid">'+field('夥伴實際接手日',input('accepted','','date','max="'+dt()+'"'))+field('接手回覆代碼',input('ack','','text','maxlength="40"'))+'</div>':'')
+ return '<section class="pairEditor"><h3>聯賣分工 · '+E(p?.title||'尚未選物件')+'</h3>'+
+  (sample?'<p class="small">練習情境以兩段各 50% 示範，正式案件請以合約為準。儲存後到合作專案更新進度。</p>':'')+editor+
+  '<p class="small">'+(item.step===0?'依書面約定核對角色與比例，無平台費請填 0。核約會固定案件、物件、夥伴、合約與分工。':item.step===1?'執行前填寫對方接手憑據及本次交付結果。':'簽約後依原委託核對交付。如已中止，請逐項查核撤回並另留停止依據。')+' 僅做內部記錄，不授予代理權或提供聯絡資料。</p></section>'
+}
+function pairEligible(w,r){
+ return w?.kind===3&&w.rid===r.id&&w.pair?.pid===r.pid&&w.pair.ack&&([2,3].includes(w.step)||w.step===4&&r.account?.allocation?.id===w.id)
+}
+function pairAllocation(w,r,a){
+ if(!pairEligible(w,r))throw Error('請選擇同案同一物件且已有接手紀錄的聯賣專案')
+ const t=w.pair
+ if(!closingDate(a.agreed)||a.agreed<t.accepted||a.agreed>w.expires||a.agreed>t.until)throw Error('實際簽約日須在接手日到合約及委託有效日之間，請查原件')
+ return {id:w.id,pid:t.pid,side:t.side,partner:w.partner,agreement:w.agreement,ack:t.ack,platformRate:t.platform,otherRate:t.other,...pairAmounts(a.gross,t)}
+}
+function accountPair(r,v,a){
+ const id=Number(v.pairId||0),old=r.account?.allocation?.id,reason=String(v.adjustment??'').trim()
+ if(id)a.allocation=pairAllocation(partnerBy(id),r,a)
+ const needs=a.allocation&&a.split!==a.allocation.split||old&&old!==id
+ if(a.allocation&&a.type!=='成屋聯賣')throw Error('使用聯賣專案時請選擇「成屋聯賣」')
+ if((needs||reason)&&!safeKey(reason,70))throw Error('更換專案或金額與試算不同，請提供差異原因與對帳依據代碼')
+ if(reason)a.adjustment=reason
+ return a
+}
+function validateAllocation(r,a,jobs){
+ const t=a.allocation
+ if(a.adjustment!==undefined&&!safeKey(a.adjustment,70))return false
+ if(t===undefined)return true
+ if(!t||a.type!=='成屋聯賣'||a.split!==t.split&&!a.adjustment)return false
+ const w=jobs.find(x=>x.id===t.id)
+ // 已停止的合作保留原結算快照，不能再用於新結算。
+ const v=pairAllocation(w,{...r,account:a},a)
+ return Object.keys(v).every(k=>v[k]===t[k])
+}
+function pairAccountFields(r,a){
+ const jobs=(store.partners||[]).filter(w=>pairEligible(w,r))
+ if(!jobs.length&&!a.adjustment)return ''
+ return '<div class="full pairEditor">'+field('已接手的聯賣專案（選填）',select('pairId',[[0,'不連結，依實際契約手填'],...jobs.map(w=>[w.id,w.name+' · '+w.partner+' · '+w.agreement+(w.step===4?'（已停止）':'')])],a.allocation?.id||0))+
+ '<div id="pairInfo" role="status"></div><button class="outline" id="takeSplit" type="button" hidden>依約帶入外部分潤</button>'+
+ field('差異原因與依據代碼（有調整時填寫）',input('adjustment',a.adjustment,'text','maxlength="70"'))+'</div>'
+}
+function pairPreview(form,r){
+ const el=form.elements?.pairId
+ if(!el)return
+ const w=partnerBy(el.value),out=$('#pairInfo'),take=$('#takeSplit')
+ take.hidden=true
+ if(!w){out.textContent='';return}
+ const t=w.pair
+ out.innerHTML=pairBox(w)
+ try{
+  const fee=['buyer','seller'].map(k=>form.elements[k].value)
+  if(fee.some(v=>!/^\d{1,11}$/.test(v)))throw Error('填妥兩方服務費即可試算，未收取請填 0。')
+  const gross=+fee[0]+ +fee[1],a=pairAllocation(w,r,{gross,agreed:form.elements.agreed.value})
+  out.innerHTML+='<p>平台 '+num(a.platform)+' 元，夥伴 '+num(a.other)+' 元。<br>合計外部分潤 <b>'+num(a.split)+' 元</b>，公司應收 '+num(a.share)+' 元。</p><small>每段四捨五入到元。以雙方費用合計計算，請核對原合約的計算基礎。</small>'
+  take.hidden=false
+  take.onclick=()=>{
+   form.elements.type.value='成屋聯賣';form.elements.split.value=String(a.split)
+   panelEdited=true;form.dispatchEvent(new Event('input',{bubbles:true}))
+  }
+ }catch(e){out.innerHTML+='<p>'+E(e.message)+'</p>'}
+}
+
+;
+// 首頁的快速入口只用目前工作區。不保存、不傳送搜尋文字，結果只開啟功能或記錄。
+const homeDoors=[
+ ['含車位找房','找房 買房 住宅 兩房 車位 找屋 兩房加車位 住宅成交','houseScan'],
+ ['跨區找土地','土地 找地 農地 商業用地 土地開發 跨區 分區 地號 持分','plotScan'],
+ ['商圈提案','提案 做提案 案場 一公里 1公里 半徑 業主 開發報告 定位 供需 社區','pitch'],
+ ['銷售案件','查案件 案件 進度 客戶 買方 賣方 屋主 帶看 查證 出價 文件','officeTab','list'],
+ ['房地工作表','查資料 成交 房價 搜尋 製表 實價登錄 匯出 CSV','query'],
+ ['查行情','市場 估價 比價 內政部 實價 更新 ZIP','market'],
+ ['開發商機','主動開發 雷達 商機組合 待開發 客源 刊登','officeTab','radar'],
+ ['反向找房','供需缺口 買方配對 無房可配','officeTab','gap'],
+ ['建立獲客活動','行銷 社群 內容 廣告 Facebook LINE YouTube 自媒體','campaignNew'],
+ ['講座報名與回訪','研討會 報名 講座 活動名單','newSeminar'],
+ ['匯入需求卡','來訊 匯入客戶 收件 需求單','intake'],
+ ['新增案件','建案 進件 新客戶 新增買方 新增屋主','add'],
+ ['新增物件','新增房屋 物件建檔 收委託 新委託','addProperty'],
+ ['合作專案','聯賣 分工 接手 夥伴 轉介 合約 代開發','officeTab','partners'],
+ ['來源成效與帳款','收款 結算 分潤 收支 查帳 逾期 實收 成效','officeTab','growth'],
+ ['一人公司試算','成本 業績 損益 預算 試算 損平','soloPlan'],
+ ['商機地圖','區域 行政區 全台 地圖','nav','map'],
+ ['今日工作','首頁 主頁 今天 今日營運 工作清單','home'],
+ ['團隊分工','人員 AI 代理 agents 角色 助理','officeTab','team'],
+ ['交付覆核','審核 待審 交付 任務 派工','officeTab','jobs'],
+ ['跟著影片操作','影片 教學 新手 導覽 使用說明','playbook'],
+ ['資料中心','備份 還原 匯入 資料庫','data']
+]
+const homeNorm=s=>String(s??'').normalize('NFKC').toLowerCase().replaceAll('台','臺').replace(/\s/g,'')
+function homeQuery(raw){
+ const key=homeNorm(raw).replace(/^(?:請)?(?:幫我|我要|我想)?(?:查詢|找出|查|找|列出)?/,'')
+ if(!key||key.length>110)return null
+ let word=key.replace(/([一二兩三四五六七八九])千萬/g,(_,c)=>'零一二三四五六七八九'.indexOf(c.replace('兩','二'))+'000萬')
+ const zones=districts.map(fullZone)
+ if(!zones.some(z=>word.startsWith(z))){
+  // 大安區、中山區等同名行政區一律由使用者選擇縣市。
+  let choices=zones.filter(z=>z.length>3&&word.startsWith(z.slice(3))).map(z=>z.slice(0,3)+word)
+  if(!choices.length)return null
+  if(choices.length>1)return {choices}
+  word=choices[0]
+ }
+ try{
+  const q=lxSearch.parse(word,zones)
+  return {word,title:lxSearch.describe(q)}
+ }catch{return {word,review:true}}
+}
+function homeFind(raw){
+ const key=homeNorm(raw)
+ const normalize=s=>homeNorm(s).replace(/^(?:請)?(?:幫我|我要|我想)?(?:打開|查看|開啟|進入)?/,'')
+ const kw=normalize(raw)||key
+ const actions=homeDoors.filter(([title,alias])=>!key||[title,...alias.split(' ')].some(s=>homeNorm(s).includes(kw)))
+ const list=actions.map(([name,,act,id])=>({category:'功能',name,act,id}))
+ if(!key)return list.slice(0,4)
+ const items=[],fits=(...a)=>a.some(s=>homeNorm(s).includes(key))
+ for(const r of leads())if(fits(r.name,fullZone(r.district)+' '+r.side))items.push({category:'案件',name:r.name,note:[fullZone(r.district),r.lost?'已封存':stages[r.stage],contact(r)?'':'暫停聯絡'].filter(Boolean).join(' · '),act:'caseDesk',id:r.id})
+ for(const p of store.props)if(fits(p.title,p.street,fullZone(p.district)+' '+p.kind))items.push({category:'物件',name:p.title,note:fullZone(p.district)+' · '+status(p),act:'open',id:p.id})
+ for(const w of store.partners||[])if(fits(w.name,w.partner,w.agreement))items.push({category:'合作',name:w.name,note:partnerRisk(w)||pairStatus(w)||partnerSteps[w.step],act:'partnerOpen',id:w.id})
+ for(const c of store.campaigns||[])if(fits(c.topic,c.code))items.push({category:'活動',name:c.topic,note:c.channel+' · '+c.code,act:'campaignOpen',id:c.code})
+ const q=homeQuery(raw)
+ const queries=q?.choices?q.choices.map(word=>({category:'選縣市',name:word,note:'請確認同名行政區',word})):
+  q?[{category:'工作表',name:q.review?'檢查格式及條件':q.title,note:q.review?'保留完整字句，不會忽略條件':'查看結果與資料來源',word:q.word}]:[]
+ return queries.concat(list,items).slice(0,12)
+}
+function finderMarkup(){
+ return '<section class="finder" aria-label="首頁快速入口"><div class="findBar"><label>'+icon('search',18)+'<input id="homeFind" type="search" role="combobox" aria-autocomplete="list" aria-controls="findRows" aria-expanded="false" aria-label="搜尋功能、案件或成交條件" autocomplete="off" spellcheck="false" maxlength="110" placeholder="搜尋功能、案名或成交條件"><kbd aria-hidden="true">/</kbd></label><div class="findShort">'+
+ homeDoors.slice(0,3).map(([name,,act])=>btt(act,name,'link')).join('')+
+ '</div></div><div class="findList" id="findRows" role="listbox" aria-label="工作與案件" hidden></div></section>'
+}
+function wireFinder(){
+ const input=$('#homeFind'),out=$('#findRows')
+ if(!input?.setAttribute||!out)return
+ let index=0,items=[]
+ const hide=()=>{out.hidden=true;out.innerHTML='';input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')}
+ const choose=i=>{
+  if(!items[i])return
+  const item=items[i]
+  hide()
+  if(item.word)return queryPanel(item.word,true)
+  handle(item.act,String(item.id??''))
+ }
+ const highlight=(i,scroll=false)=>{
+  if(!items.length)return
+  index=(i+items.length)%items.length
+  Array.from(out.children).forEach((row,j)=>row.setAttribute('aria-selected',String(index===j)))
+  input.setAttribute('aria-activedescendant','findOption'+index)
+  if(scroll)out.children[index]?.scrollIntoView({block:'nearest'})
+ }
+ const paint=()=>{
+  items=homeFind(input.value);index=0
+  out.innerHTML=items.map((v,i)=>'<button type="button" id="findOption'+i+'" data-choice="'+i+'" role="option" tabindex="-1"><em>'+v.category+'</em><span>'+E(v.name)+(v.note?'<small>'+E(v.note)+'</small>':'')+'</span>'+icon('arr',16)+'</button>').join('')||'<p role="status">找不到相符項目。試試「聯賣」、案名或「臺北市大安區 兩房 含車位 3000萬內」。</p>'
+  out.hidden=false;out.scrollTop=0;input.setAttribute('aria-expanded','true')
+  if(items.length&&items[0].category!=='選縣市')highlight(0)
+  else{index=-1;input.removeAttribute('aria-activedescendant')}
+ }
+ input.oninput=paint;input.onfocus=()=>{
+  paint()
+  if(window.innerWidth<=750)input.closest('.finder')?.scrollIntoView?.({block:'start',behavior:'instant'})
+ }
+ input.onclick=()=>{if(out.hidden)paint()}
+ input.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return
+  if(e.key==='Escape'){e.preventDefault();hide();input.blur();return}
+  if(!['ArrowDown','ArrowUp','Enter'].includes(e.key))return
+  e.preventDefault()
+  if(out.hidden){paint();if(e.key!=='Enter')return}
+  if(e.key==='Enter'){
+   if(index===-1&&items.length)toast('同名行政區請點選縣市，或用上下鍵選擇')
+   else choose(index)
+  }else highlight(index===-1?(e.key==='ArrowDown'?0:-1):index+(e.key==='ArrowDown'?1:-1),true)
+ }
+ out.onmousedown=e=>e.preventDefault()
+ out.onclick=e=>{const row=e.target.closest('[data-choice]');if(row)choose(Number(row.dataset.choice))}
+ input.closest('.finder').onfocusout=e=>{if(!out.contains(e.relatedTarget))hide()}
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='/'||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||panel.open||e.target?.closest?.('input,select,textarea,[contenteditable]'))return
+ const s=$('#homeFind')
+ if(page==='office'&&officeTab==='today'&&s?.focus){e.preventDefault();s.focus();s.select()}
+})
+
+;
+// TWD97 / TM2，中央經線 121 度。限臺北地區的短距離統計，不供界址測量。
+const lxGrid=(()=>{
+ const grid=100,bands=[1500,2000,2500,3000,3500,4000,5000,6000,8000,10000,20000]
+ const band=wan=>{const i=bands.findIndex(b=>wan<=b);return i<0?bands.length:i}
+ function point(lon,lat){
+  if(!Number.isFinite(lon)||!Number.isFinite(lat)||lon<121||lon>122||lat<24.5||lat>25.5)throw Error('請確認案場經緯度在大臺北，經度在前、緯度在後。')
+  const rad=Math.PI/180,p=lat*rad,a=6378137,f=1/298.257222101,e=f*(2-f),u=e*e,v=u*e
+  const s=Math.sin(p),c=Math.cos(p),t=Math.tan(p)**2,h=e/(1-e)*c*c,n=a/Math.sqrt(1-e*s*s),d=c*(lon-121)*rad
+  const m=a*((1-e/4-3*u/64-5*v/256)*p-(3*e/8+3*u/32+45*v/1024)*Math.sin(2*p)+(15*u/256+45*v/1024)*Math.sin(4*p)-35*v/3072*Math.sin(6*p))
+  const x=250000+.9999*n*(d+(1-t+h)*d**3/6+(5-18*t+t*t+72*h-58*e/(1-e))*d**5/120)
+  const y=.9999*(m+n*Math.tan(p)*(d*d/2+(5-t+9*h+4*h*h)*d**4/24+(61-58*t+t*t+600*h-330*e/(1-e))*d**6/720))
+  return [x,y]
+ }
+ function side(center,col,row,radius){
+  const dx=Math.abs((col+.5)*grid-center[0]),dy=Math.abs((row+.5)*grid-center[1]),h=grid/2
+  if(Math.hypot(dx+h,dy+h)<=radius)return 'inside'
+  if(Math.hypot(Math.max(0,dx-h),Math.max(0,dy-h))<=radius)return 'edge'
+  return 'out'
+ }
+ return {point,grid,side,bands,band}
+})()
+if(typeof module!=='undefined'&&module.exports)module.exports=lxGrid
+
+;
+// 案場範圍僅使用固定批次的統計格，不與即時委託、名單及後續匯入的批次拼接。
+const ringBase={"year":2026,"first":"2026-01-01","last":"2026-11-25","zones":["松山區","信義區","大安區","中山區","中正區","大同區","萬華區","文山區","南港區","內湖區","士林區","北投區"],"total":1560,"located":1547,"ambiguous":0,"exits":[["頂埔站出口1",121.4183364,24.9593267],["頂埔站出口2",121.4183575,24.95894725],["頂埔站出口3",121.4192802,24.95950272],["頂埔站出口4",121.4199687,24.96025528],["松山機場站出口1",121.5520427,25.0636308],["松山機場站出口2",121.5509869,25.0635351],["松山機場站出口3",121.5518415,25.0631707],["中山國中站出口",121.5439794,25.06082643],["忠孝復興站出口1",121.543143,25.041797],["忠孝復興站出口2",121.543517,25.041206],["忠孝復興站出口3",121.544806,25.041467],["忠孝復興站出口4",121.54506,25.041772],["忠孝復興站出口5",121.543985,25.04202],["大安站出口1",121.5420001,25.03360186],["大安站出口2",121.5415899,25.03364917],["大安站出口3",121.54233,25.033241],["大安站出口4",121.5439764,25.0331244],["大安站出口5",121.543719,25.032862],["大安站出口6",121.543749,25.034006],["科技大樓站出口1",121.543636,25.026154],["科技大樓站出口2",121.543295,25.02586],["六張犁站出口",121.552737,25.023852],["麟光站出口",121.558606,25.018554],["辛亥站出口",121.557021,25.005119],["萬芳醫院站出口",121.557737,24.999383],["萬芳社區站出口",121.5684087,24.99858101],["木柵站出口",121.573417,24.998174],["動物園站出口1",121.579942,24.9982988],["動物園站出口2",121.579321,24.997971],["大直站出口1",121.5469257,25.08036069],["大直站出口2",121.546823,25.079584],["大直站出口3",121.5470127,25.07943891],["劍南路站出口1",121.5553542,25.08548437],["劍南路站出口2",121.5552019,25.08459783],["劍南路站出口3",121.5560658,25.08432308],["西湖站出口1",121.566647,25.082339],["西湖站出口2",121.567141,25.082023],["港墘站出口1",121.5758005,25.08013028],["港墘站出口2",121.574704,25.080065],["文德站出口1",121.58564,25.078671],["文德站出口2",121.5845981,25.07835342],["內湖站出口1",121.594266,25.083745],["內湖站出口2",121.594612,25.083636],["大湖公園站出口1",121.602377,25.083894],["大湖公園站出口2",121.60221,25.083675],["葫洲站出口1",121.6080683,25.0725096],["葫洲站出口2",121.607197,25.072534],["東湖站出口1",121.6108991,25.067189],["東湖站出口2",121.6112963,25.06718485],["東湖站出口3",121.6119635,25.06706398],["南港軟體園區站出口1",121.6158607,25.06038509],["南港軟體園區站出口2",121.6163342,25.06012071],["南港展覽館站出口1",121.6170736,25.0557844],["南港展覽館站出口2",121.6171863,25.05540682],["南港展覽館站出口3",121.618239,25.055123],["南港展覽館站出口4",121.6182634,25.055356],["南港展覽館站出口2A",121.6171997,25.05533633],["南港展覽館站出口5",121.616861,25.054917],["南港展覽館站出口6",121.6179283,25.05476367],["南港展覽館站出口7",121.618148,25.054035],["小碧潭站出口1",121.529896,24.971803],["小碧潭站出口2",121.52995,24.973192],["新店站出口",121.53758,24.95784],["新店區公所站出口1",121.541124,24.967393],["新店區公所站出口2",121.541727,24.967985],["七張站出口1",121.543068,24.975025],["七張站出口2",121.542641,24.97691],["大坪林站出口1",121.540874,24.982754],["大坪林站出口2",121.541619,24.982051],["大坪林站出口3",121.541572,24.982982],["大坪林站出口4",121.541405,24.983539],["大坪林站出口5",121.543209,24.982859],["景美站出口1",121.5406932,24.99213264],["景美站出口2",121.541517,24.993069],["景美站出口3",121.540546,24.992744],["萬隆站出口1",121.538896,25.001367],["萬隆站出口2",121.5395617,25.0015087],["萬隆站出口3",121.539195,25.002215],["萬隆站出口4",121.538572,25.002676],["公館站出口1",121.534377,25.014509],["公館站出口2",121.534721,25.014718],["公館站出口3",121.534025,25.015421],["公館站出口4",121.533623,25.015148],["臺電大樓站出口1",121.528577,25.01962],["臺電大樓站出口2",121.529093,25.020192],["臺電大樓站出口3",121.527849,25.021179],["臺電大樓站出口4",121.527297,25.021018],["臺電大樓站出口5",121.527739,25.020758],["古亭站出口1",121.522973,25.025976],["古亭站出口2",121.523353,25.025502],["古亭站出口3",121.523477,25.0259191],["古亭站出口4",121.5229835,25.02655858],["古亭站出口5",121.522873,25.027184],["古亭站出口6",121.522297,25.027537],["古亭站出口7",121.5217067,25.02772736],["古亭站出口8",121.521894,25.027056],["古亭站出口9",121.522404,25.026798],["中正紀念堂站出口1",121.517599,25.033345],["中正紀念堂站出口2",121.518261,25.032406],["中正紀念堂站出口3",121.519,25.032281],["中正紀念堂站出口4",121.51796,25.033525],["中正紀念堂站出口5",121.5170711,25.0352207],["中正紀念堂站出口6",121.516543,25.03588],["中正紀念堂站出口7",121.515983,25.034565],["小南門站出口1",121.509752,25.036434],["小南門站出口2",121.509865,25.035736],["小南門站出口3",121.510988,25.035309],["小南門站出口4",121.511455,25.035226],["頂溪站出口1",121.515414,25.012895],["頂溪站出口2",121.515446,25.014222],["永安市場站出口",121.510962,25.002375],["景安站出口",121.50456,24.993731],["南勢角站出口1",121.507876,24.99052883],["南勢角站出口2",121.50872,24.990161],["南勢角站出口3",121.508946,24.990061],["南勢角站出口4",121.509776,24.989486],["臺大醫院站出口1",121.515731,25.040913],["臺大醫院站出口2",121.516589,25.041224],["臺大醫院站出口3",121.516632,25.042808],["臺大醫院站出口4",121.516299,25.042876],["臺北車站M5",121.516246,25.046755],["臺北車站M6",121.516787,25.046234],["臺北車站M7",121.518643,25.046077],["臺北車站M8",121.517479,25.045948],["臺北車站M1",121.518193,25.048232],["臺北車站M2",121.51908,25.048159],["臺北車站M3",121.517882,25.046337],["臺北車站M4",121.517345,25.046485],["雙連站出口1",121.520588,25.057499],["雙連站出口2",121.520615,25.057825],["民權西路站出口1",121.519454,25.062641],["民權西路站出口4",121.519867,25.061936],["民權西路站出口3",121.51983,25.061704],["民權西路站出口2",121.51963,25.061846],["民權西路站出口5",121.5187721,25.06324045],["民權西路站出口6",121.5188804,25.06273597],["民權西路站出口7",121.520172,25.062699],["民權西路站出口8",121.520563,25.062686],["民權西路站出口9",121.520591,25.062952],["民權西路站出口10",121.520129,25.062967],["圓山站出口1",121.520033,25.070785],["圓山站出口2",121.520108,25.071776],["劍潭站出口1",121.525175,25.08503],["劍潭站出口2",121.524751,25.083273],["劍潭站出口3",121.52496,25.084284],["士林站出口1",121.525966,25.094106],["士林站出口2",121.52644,25.09286],["芝山站出口1",121.522636,25.102046],["芝山站出口2",121.522335,25.10384024],["明德站出口1",121.519153,25.109298],["明德站出口2",121.518728,25.110008],["明德站出口3",121.518538,25.109964],["石牌站出口1",121.5152545,25.1149633],["石牌站出口2",121.51625,25.11352],["唭哩岸站出口1",121.5069183,25.12070935],["唭哩岸站出口2",121.50589,25.120854],["奇岩站出口1",121.5009856,25.12611852],["奇岩站出口2",121.5010854,25.1250223],["奇岩站出口3",121.5012611,25.1251407],["北投站出口1",121.4981189,25.1323269],["北投站出口2",121.499194,25.131025],["新北投站出口1",121.503524,25.136968],["新北投站出口2",121.502455,25.136834],["復興崗站出口1",121.4854068,25.137665],["復興崗站出口2",121.485126,25.137329],["忠義站出口1",121.473169,25.131056],["忠義站出口2",121.4736461,25.1309851],["關渡站出口1",121.467215,25.125431],["關渡站出口2",121.466861,25.12547],["竹圍站出口1",121.459713,25.136949],["竹圍站出口2",121.459383,25.136854],["紅樹林站出口1",121.4590331,25.15449713],["紅樹林站出口2",121.458733,25.154597],["淡水站出口1",121.445502,25.168266],["淡水站出口2",121.4457904,25.16776197],["淡水站出口3",121.445573,25.167601],["永寧站出口1",121.4355625,24.966641],["永寧站出口2",121.435795,24.966019],["永寧站出口3",121.437111,24.967252],["永寧站出口4",121.436866,24.96753917],["土城站出口1",121.444173,24.973251],["土城站出口2",121.443671,24.972663],["土城站出口3",121.445266,24.973714],["海山站出口1",121.4486097,24.9853885],["海山站出口2",121.4488709,24.9853326],["海山站出口3",121.4492224,24.9863003],["亞東醫院站出口1",121.452581,24.998933],["亞東醫院站出口2",121.452388,24.998252],["亞東醫院站出口3",121.45287,24.998875],["府中站出口1",121.459077,25.008486],["府中站出口2",121.459501,25.008943],["府中站出口3",121.45897,25.009162],["板橋站出口1",121.461838,25.0133143],["板橋站出口2",121.462603,25.013221],["板橋站出口3",121.462653,25.014442],["新埔站出口1",121.467496,25.023087],["新埔站出口2",121.468176,25.0222],["新埔站出口3",121.468562,25.022942],["新埔站出口4",121.468728,25.023638],["新埔站出口5",121.468138,25.024163],["江子翠站出口1",121.471914,25.030298],["江子翠站出口2",121.471903,25.029782],["江子翠站出口3",121.472156,25.029459],["江子翠站出口4",121.472719,25.029763],["江子翠站出口5",121.4734263,25.03098798],["江子翠站出口6",121.4730606,25.03120599],["龍山寺站出口1",121.49953,25.035484],["龍山寺站出口2",121.499798,25.035109],["龍山寺站出口3",121.501622,25.035421],["善導寺站出口1",121.523009,25.045097],["善導寺站出口2",121.523053,25.044796],["善導寺站出口3",121.523734,25.044568],["善導寺站出口4",121.524217,25.044111],["善導寺站出口5",121.52482,25.044256],["善導寺站出口6",121.524898,25.044632],["忠孝新生站出口2",121.532065,25.042103],["忠孝新生站出口3",121.53368,25.041783],["忠孝新生站出口4",121.533213,25.042458],["忠孝新生站出口1",121.531829,25.042784],["忠孝新生站出口5",121.5323987,25.0410441],["忠孝新生站出口6",121.533068,25.040791],["忠孝新生站出口7",121.533068,25.041729],["忠孝敦化站出口1",121.550578,25.041642],["忠孝敦化站出口2",121.551694,25.041632],["忠孝敦化站出口3",121.551586,25.04134],["忠孝敦化站出口4",121.550567,25.04135],["忠孝敦化站出口5",121.549824,25.041238],["忠孝敦化站出口6",121.549174,25.041029],["忠孝敦化站出口7",121.549913,25.041661],["忠孝敦化站出口8",121.549194,25.041928],["國父紀念館站出口1",121.556663,25.041838],["國父紀念館站出口2",121.556704,25.041029],["國父紀念館站出口3",121.557981,25.041195],["國父紀念館站出口4",121.558539,25.04117],["國父紀念館站出口5",121.558002,25.041501],["市政府站出口1",121.565459,25.041408],["市政府站出口2",121.565062,25.040971],["市政府站出口3",121.567149,25.040903],["市政府站出口4",121.567181,25.041263],["永春站出口1",121.57512,25.040995],["永春站出口2",121.575383,25.040704],["永春站出口3",121.576155,25.040704],["永春站出口4",121.576574,25.040699],["永春站出口5",121.576622,25.040961],["後山埤站出口1",121.58141,25.044422],["後山埤站出口2",121.581854,25.043703],["後山埤站出口3",121.583277,25.045232],["後山埤站出口4",121.582441,25.045653],["昆陽站出口1",121.592726,25.050319],["昆陽站出口2",121.592825,25.050402],["昆陽站出口3",121.59363,25.050599],["昆陽站出口4",121.593799,25.050572],["南港站出口1",121.606357,25.051911],["南港站出口2",121.60743,25.052025],["廣慈/奉天宮站出口1",121.581772,25.037434],["廣慈/奉天宮站出口2",121.583362,25.038349],["象山站出口1",121.569334,25.0330078],["象山站出口2",121.569921,25.032375],["象山站出口3",121.57062,25.032974],["臺北101/世貿站出口1",121.561671,25.033107],["臺北101/世貿站出口2",121.5619435,25.03284073],["臺北101/世貿站出口3",121.563646,25.032742],["臺北101/世貿站出口4",121.564112,25.033034],["臺北101/世貿站出口5",121.563292,25.033102],["信義安和站出口1",121.552602,25.033377],["信義安和站出口2",121.552332,25.033032],["信義安和站出口2A",121.552582,25.032848],["信義安和站出口3",121.553282,25.033022],["信義安和站出口4",121.5534,25.033022],["信義安和站出口5",121.553526,25.033326],["大安森林公園站出口1",121.534442,25.033693],["大安森林公園站出口2",121.534487,25.033391],["大安森林公園站出口3",121.534882,25.033396],["大安森林公園站出口4",121.535292,25.033391],["大安森林公園站出口5",121.535989,25.033369],["大安森林公園站出口6",121.535952,25.033654],["輔大站出口1",121.435264,25.032932],["輔大站出口2",121.435277,25.032315],["輔大站出口3",121.436541,25.032776],["輔大站出口4",121.436534,25.0330162],["新莊站出口1",121.4524435,25.03630271],["新莊站出口2",121.4525,25.036014],["頭前庄站出口1",121.460303,25.039844],["頭前庄站出口2",121.460931,25.039068],["頭前庄站出口3",121.462247,25.039853],["頭前庄站出口4",121.46227,25.04026],["先嗇宮站出口1",121.471319,25.046497],["先嗇宮站出口2",121.4711596,25.0460821],["先嗇宮站出口3",121.471789,25.04629545],["三重站出口1",121.4833034,25.05535171],["三重站出口2",121.4844522,25.05561671],["三重站出口3",121.4849832,25.05613362],["菜寮站出口1",121.490673,25.05971],["菜寮站出口2",121.491106,25.059287],["菜寮站出口3",121.492111,25.060556],["臺北橋站出口",121.500281,25.062966],["大橋頭站出口1",121.512319,25.06318],["大橋頭站出口1A",121.5117348,25.06333204],["大橋頭站出口2",121.513258,25.063195],["大橋頭站出口3",121.51344,25.063739],["中山國小站出口1",121.526095,25.06284],["中山國小站出口2",121.526148,25.062461],["中山國小站出口3",121.527114,25.062476],["中山國小站出口4",121.526835,25.062835],["行天宮站出口1",121.533047,25.05810168],["行天宮站出口2",121.533342,25.058792],["行天宮站出口3",121.533393,25.059868],["行天宮站出口4",121.532991,25.060365],["東門站出口1",121.527994,25.034157],["東門站出口2",121.527565,25.03422],["東門站出口3",121.527854,25.033676],["東門站出口4",121.528879,25.033646],["東門站出口5",121.529506,25.033564],["東門站出口6",121.529957,25.033924],["東門站出口7",121.529678,25.033962],["東門站出口8",121.528965,25.034074],["蘆洲站出口1",121.4647333,25.0913266],["蘆洲站出口2",121.4648924,25.0917076],["蘆洲站出口3",121.4642624,25.0918704],["三民高中站出口1",121.472714,25.085692],["三民高中站出口2",121.473548,25.085637],["徐匯中學站出口1",121.47988,25.080303],["徐匯中學站出口2",121.480583,25.080332],["三和國中站出口1",121.486398,25.076586],["三和國中站出口2",121.486484,25.076984],["三重國小站出口",121.4967021,25.0706459],["迴龍站出口1",121.411195,25.021829],["迴龍站出口2",121.41077,25.02118],["迴龍站出口3",121.4125638,25.0225398],["丹鳳站出口1",121.42231,25.02899],["丹鳳站出口2",121.422615,25.028742],["南京復興站出口1",121.542121,25.052625],["南京復興站出口2",121.541863,25.051748],["南京復興站出口3",121.543087,25.05178085],["南京復興站出口4",121.5431633,25.0517841],["南京復興站出口5",121.544338,25.051727],["南京復興站出口6",121.5449255,25.05195456],["南京復興站出口8",121.543819,25.052018],["南京復興站出口7",121.5445925,25.0524873],["中山站出口1",121.520303,25.052414],["中山站出口4",121.520306,25.052858],["中山站出口2",121.521063,25.052382],["中山站出口3",121.521154,25.052611],["中山站出口5",121.519329,25.053037],["中山站出口6",121.519007,25.052833],["西門站出口1",121.507566,25.042137],["西門站出口2",121.508435,25.041545],["西門站出口3",121.508888,25.041789],["西門站出口4",121.509006,25.042203],["西門站出口5",121.508789,25.042935],["西門站出口6",121.507602,25.042573],["松江南京站出口1",121.532388,25.051842],["松江南京站出口2",121.532875,25.051342],["松江南京站出口3",121.53287,25.051085],["松江南京站出口4",121.53324,25.051624],["松江南京站出口5",121.534081,25.051882],["松江南京站出口6",121.533808,25.052205],["松江南京站出口7",121.533195,25.05247],["松江南京站出口8",121.532826,25.05257],["北門站出口1",121.509986,25.048861],["北門站出口2",121.510506,25.049583],["北門站出口3",121.510227,25.049943],["臺北小巨蛋站出口1",121.55153,25.051836],["臺北小巨蛋站出口2",121.550715,25.051571],["臺北小巨蛋站出口3",121.552549,25.05152],["臺北小巨蛋站出口4",121.552898,25.051534],["臺北小巨蛋站出口5",121.552069,25.051838],["南京三民站出口1",121.563203,25.051633],["南京三民站出口2",121.563073,25.051215],["南京三民站出口3",121.564595,25.051328],["南京三民站出口4",121.56471,25.051588],["松山站出口1",121.577022,25.050171],["松山站出口2",121.576244,25.050171],["松山站出口3",121.577533,25.049939],["松山站出口4",121.577971,25.049799],["松山站出口5",121.577782,25.050559],["十四張站出口",121.527701,24.984467],["秀朗橋站出口1",121.5253895,24.99053445],["秀朗橋站出口2",121.52494,24.99054002],["景平站出口",121.51625,24.991926],["中和站出口",121.4964906,25.00221178],["橋和站出口",121.490278,25.004803],["中原站出口",121.4841593,25.0084104],["板新站出口",121.4722124,25.0144914],["板橋站出口4",121.464938,25.015105],["板橋站出口5",121.464312,25.015502],["新埔民生站出口",121.466839,25.026125],["幸福站出口1",121.460146,25.050126],["幸福站出口2",121.4602357,25.04975928],["新北產業園區站出口",121.459774,25.061564]],"rows":[[3020,27689,4,9,3,1,4],[3084,27740,9,1,3,0,1],[3023,27694,4,9,3,1,1],[3032,27726,3,3,2,0,1],[3079,27696,1,0,1,0,1],[3020,27689,4,10,3,1,4],[3058,27707,2,6,2,0,1],[3032,27714,3,0,1,0,1],[3090,27741,9,1,1,0,1],[3041,27672,4,3,1,0,1],[3039,27697,2,7,0,1,2],[3058,27680,2,2,3,0,1],[3021,27728,5,3,2,1,1],[3028,27732,3,5,2,1,3],[3061,27699,2,10,3,1,1],[2997,27698,6,0,3,0,2],[3029,27726,3,4,4,0,1],[3084,27741,9,3,3,0,1],[3066,27694,1,2,1,0,3],[3014,27802,11,6,4,1,1],[3062,27693,2,9,4,1,2],[3053,27724,0,4,3,0,1],[3049,27701,2,8,3,1,1],[3020,27710,4,0,1,0,2],[3058,27707,2,2,1,0,1],[3029,27722,3,0,1,0,2],[3052,27645,7,0,3,0,1],[3028,27732,3,4,2,0,1],[3057,27663,7,0,3,0,1],[3024,27766,10,1,4,0,1],[3036,27683,2,5,0,1,1],[3029,27728,3,0,0,0,1],[3063,27726,0,5,4,0,1],[3014,27710,4,1,1,1,1],[0,0,3,2,1,0,1],[3032,27732,3,0,3,0,1],[3033,27767,10,2,3,0,1],[3023,27733,5,0,2,0,1],[3027,27749,10,5,2,1,1],[3017,27784,11,8,4,1,1],[3097,27732,9,2,3,0,1],[3049,27709,0,1,0,0,1],[3029,27730,3,2,3,0,1],[3029,27730,3,1,3,0,1],[3050,27725,0,6,3,0,2],[3043,27664,7,1,3,0,1],[3035,27689,2,3,1,0,1],[3010,27689,6,2,0,0,1],[3039,27708,3,2,3,0,1],[3086,27709,8,9,4,1,2],[3043,27718,3,0,2,0,1],[3000,27809,11,0,0,0,1],[3122,27742,9,0,2,0,1],[3059,27704,2,4,1,0,1],[3050,27699,2,1,1,0,1],[3048,27704,2,2,1,0,6],[3004,27694,6,3,3,0,1],[3092,27708,8,0,2,0,1],[3086,27745,9,3,3,0,1],[3003,27806,11,7,3,1,3],[3021,27733,5,0,1,0,2],[3028,27789,10,7,3,1,1],[3009,27692,4,0,2,0,1],[3021,27728,5,1,2,0,1],[3029,27730,3,3,3,0,1],[3069,27723,0,1,2,0,1],[0,0,11,0,1,0,1],[2996,27697,6,0,3,0,1],[3049,27656,7,0,3,0,1],[3006,27708,6,0,1,0,2],[3033,27706,4,4,1,0,2],[3028,27732,3,0,0,0,1],[3068,27689,1,0,1,0,1],[3039,27791,10,3,2,1,2],[3031,27788,10,10,0,1,1],[3006,27700,6,0,0,0,1],[3079,27714,0,0,0,0,1],[3059,27713,0,3,3,0,1],[3032,27729,3,0,1,0,1],[3055,27813,10,0,1,0,1],[3038,27713,3,7,2,0,1],[3064,27647,7,3,3,0,1],[3062,27657,7,0,1,0,1],[3032,27732,3,0,2,0,1],[3075,27696,1,8,3,1,1],[3069,27723,0,0,0,0,1],[3019,27690,4,1,3,0,1],[3095,27750,9,3,2,0,1],[3112,27720,8,6,2,1,1],[3017,27688,4,2,2,1,1],[3002,27701,6,4,2,0,1],[3058,27685,1,0,1,0,1],[3009,27711,6,3,1,1,4],[3030,27796,11,5,3,1,2],[3025,27755,10,0,1,0,1],[3005,27702,6,0,1,0,1],[3031,27705,4,6,3,0,1],[3017,27705,4,3,1,1,1],[3000,27694,6,1,2,0,9],[3063,27709,0,0,1,0,1],[3066,27711,0,5,2,0,1],[3019,27740,5,1,3,0,1],[3063,27698,1,2,3,0,1],[3079,27753,9,1,3,0,1],[3126,27721,8,4,2,0,1],[3052,27682,2,8,0,1,2],[3006,27811,11,0,1,0,1],[3032,27711,3,0,1,0,1],[3019,27732,5,0,2,0,1],[3008,27691,6,0,0,0,1],[3049,27725,0,4,3,0,1],[3050,27652,7,2,3,0,1],[3125,27704,8,2,3,0,1],[3049,27712,0,1,1,0,1],[3031,27686,2,3,3,0,1],[3025,27728,3,0,0,0,1],[3025,27728,3,1,0,0,1],[3009,27687,6,0,4,0,1],[3071,27688,1,0,2,0,1],[3049,27706,2,4,3,0,1],[3027,27784,11,7,3,1,1],[3045,27693,2,9,4,1,1],[3084,27719,9,10,1,0,1],[3076,27678,1,0,3,0,1],[3056,27706,2,1,1,0,1],[3035,27723,3,0,1,0,1],[3010,27757,10,0,3,0,1],[3001,27804,11,1,3,0,1],[3022,27686,4,4,2,1,1],[3031,27682,4,0,0,0,1],[3064,27759,9,9,4,1,1],[3048,27650,7,0,1,0,1],[3031,27719,3,2,3,1,1],[3052,27709,0,4,3,0,1],[3080,27699,1,9,3,1,2],[3070,27721,0,7,3,1,12],[0,0,11,5,1,1,1],[3036,27777,10,2,3,0,1],[3033,27701,4,10,0,1,2],[3032,27728,3,0,0,0,1],[3097,27752,9,1,3,0,1],[3014,27801,11,5,3,1,1],[3038,27779,10,4,2,1,1],[3058,27713,0,8,3,1,1],[3001,27680,6,0,3,0,1],[3034,27804,11,2,2,1,2],[2970,27794,11,0,1,0,1],[3003,27806,11,6,3,1,4],[3022,27685,4,1,2,1,1],[3003,27702,6,0,1,0,2],[3101,27749,9,3,2,1,1],[3011,27786,11,6,3,1,1],[3044,27687,2,10,3,1,1],[3010,27709,6,0,1,0,1],[3010,27709,6,2,2,1,1],[3058,27713,0,5,1,1,1],[3077,27696,1,10,4,1,2],[3014,27783,11,8,4,1,1],[3029,27719,3,0,0,0,4],[3030,27724,3,1,2,0,1],[3035,27721,3,3,3,0,1],[3075,27696,1,10,0,1,1],[3076,27700,1,11,0,1,3],[3073,27723,0,2,3,0,1],[3052,27718,0,10,0,1,1],[3031,27731,3,6,3,0,1],[3091,27743,9,6,3,1,1],[3099,27730,9,3,3,1,1],[3120,27727,8,6,2,0,1],[3038,27683,2,6,3,0,1],[3000,27694,6,1,2,1,5],[3077,27710,1,2,3,0,1],[3050,27714,0,1,1,0,1],[3031,27768,10,8,4,1,1],[3054,27707,2,10,3,1,4],[3039,27697,2,8,0,1,2],[3048,27723,3,4,1,0,1],[3052,27718,0,9,0,1,1],[3047,27647,7,0,1,0,1],[3030,27731,3,4,1,1,1],[3028,27732,3,2,1,0,3],[3020,27776,11,8,1,1,1],[3047,27711,3,6,2,1,1],[3032,27773,10,3,3,0,1],[3023,27757,10,3,3,0,1],[3023,27736,5,6,3,0,1],[3112,27739,9,2,2,0,1],[3120,27726,8,10,4,1,1],[3002,27685,6,8,4,1,1],[3054,27686,2,6,3,0,1],[3012,27686,6,0,1,0,1],[3012,27686,6,0,2,0,1],[3054,27726,0,11,3,1,1],[3050,27710,0,10,2,1,1],[3055,27683,2,0,0,0,1],[3062,27639,7,1,3,0,1],[3087,27709,8,9,4,1,1],[3036,27695,2,10,1,1,1],[3047,27707,2,3,2,0,1],[3033,27706,4,5,1,0,1],[3060,27696,2,4,2,1,2],[3038,27685,2,9,3,1,2],[3050,27703,2,1,1,0,1],[3020,27738,5,1,4,0,1],[3035,27697,4,6,0,1,1],[3029,27724,3,4,1,0,1],[3116,27735,9,3,2,1,1],[3052,27684,2,3,4,0,1],[3029,27725,3,0,1,0,1],[3046,27652,7,8,3,1,1],[3012,27712,6,2,0,0,1],[3089,27726,9,6,3,1,1],[3017,27810,11,0,1,0,1],[3075,27654,7,7,3,1,1],[3021,27728,5,5,2,1,1],[3047,27720,3,2,2,0,1],[3067,27758,9,0,1,0,1],[3053,27693,2,0,1,0,1],[3055,27699,2,4,3,0,1],[3006,27702,6,0,0,0,1],[3062,27695,1,6,0,1,1],[3051,27712,0,0,1,0,1],[3070,27716,0,1,1,1,1],[3043,27694,2,11,0,1,2],[3040,27713,3,5,3,0,1],[3024,27751,10,1,2,0,1],[3016,27708,4,8,4,0,1],[3058,27711,0,1,1,0,1],[3021,27785,11,8,4,1,1],[2991,27816,11,2,2,1,1],[3012,27759,10,0,3,0,1],[3029,27714,3,0,1,0,1],[3015,27747,10,0,3,0,1],[3008,27811,11,3,2,1,4],[3006,27702,6,2,2,1,3],[3003,27701,6,0,2,0,1],[3085,27741,9,1,3,0,1],[3054,27698,2,9,3,1,1],[3030,27700,4,10,3,1,1],[3098,27746,9,0,3,0,2],[3066,27699,1,0,2,0,1],[3080,27676,1,4,0,1,1],[3011,27694,4,3,3,0,1],[3042,27730,3,4,2,1,1],[3029,27715,3,0,0,0,1],[3044,27722,3,10,4,1,1],[3028,27712,3,6,3,1,2],[3084,27711,1,1,3,0,1],[2993,27813,11,4,3,0,1],[3038,27708,2,4,2,1,1],[3005,27686,6,5,3,1,1],[3088,27744,9,4,3,1,1],[0,0,11,3,2,1,1],[2971,27800,11,3,4,0,1],[3006,27702,6,0,1,0,10],[3114,27738,9,0,1,0,1],[3059,27711,0,0,1,0,1],[3075,27712,1,8,3,1,2],[3058,27713,0,4,1,0,1],[3019,27776,11,4,2,0,1],[2997,27680,6,0,0,0,1],[3078,27754,9,2,2,1,1],[3055,27719,0,4,3,0,1],[3025,27772,10,0,2,0,1],[3004,27700,6,3,3,1,1],[2996,27683,6,0,3,0,1],[3012,27687,6,0,3,0,1],[3021,27728,5,4,3,0,1],[3021,27728,5,5,3,1,1],[3090,27726,9,8,3,1,2],[3027,27730,3,0,1,0,1],[3069,27721,0,7,3,1,9],[3031,27790,10,4,2,1,1],[0,0,11,2,2,0,2],[3015,27723,5,3,2,0,1],[3011,27814,11,0,1,0,1],[3026,27688,4,3,2,0,1],[3043,27717,3,8,3,0,1],[3036,27716,3,1,0,0,1],[3097,27713,8,2,3,0,1],[3013,27814,11,3,4,1,1],[3040,27726,3,8,3,1,1],[3031,27768,10,8,3,1,6],[3061,27664,7,0,3,0,1],[3020,27726,5,3,2,1,1],[3025,27729,3,2,1,1,1],[3125,27721,8,3,2,0,1],[3080,27703,1,2,2,0,1],[3050,27689,2,3,3,0,2],[3061,27684,1,0,3,0,1],[3040,27716,3,8,4,1,1],[3052,27718,0,10,3,1,1],[3039,27772,10,8,0,1,1],[3065,27714,0,3,3,0,1],[3046,27712,3,1,3,0,1],[3028,27723,3,2,2,0,1],[3043,27649,7,1,3,0,1],[3014,27735,5,2,0,0,1],[3085,27707,1,4,2,0,1],[3058,27696,2,11,3,0,1],[3102,27751,9,2,2,0,1],[3019,27789,11,1,3,0,1],[3000,27694,6,2,2,1,1],[3050,27724,0,5,3,0,1],[3025,27756,10,0,0,0,1],[3021,27754,10,0,3,0,1],[3028,27684,4,2,4,0,1],[3018,27691,4,9,3,1,1],[3013,27690,4,3,2,1,1],[3043,27658,7,4,3,0,1],[3006,27708,6,0,0,0,1],[3093,27704,8,2,2,1,1],[3059,27687,1,2,3,0,1],[3083,27711,1,3,1,0,1],[3043,27783,10,1,3,0,1],[3062,27664,7,3,2,1,1],[3054,27666,7,3,3,1,1],[3006,27701,6,1,2,0,2],[3083,27747,9,0,3,0,1],[3076,27711,1,10,4,1,1],[3036,27694,2,3,2,0,1],[3006,27702,6,5,3,1,2],[3052,27655,7,5,4,0,1],[3024,27714,5,3,3,0,1],[3076,27708,1,2,4,0,1],[3047,27707,2,5,2,0,1],[3033,27721,3,0,0,0,1],[3010,27702,6,4,2,1,1],[3037,27705,4,6,0,0,1],[3127,27701,8,0,3,0,1],[3104,27720,8,5,1,1,1],[3019,27734,5,4,3,1,1],[3030,27708,4,4,1,0,1],[3024,27755,10,0,3,0,1],[3031,27768,10,9,3,1,1],[3033,27706,4,5,0,1,1],[3013,27791,11,2,3,0,1],[3006,27808,11,5,2,1,1],[3037,27678,2,4,4,0,1],[3027,27687,4,4,2,0,1],[3017,27687,4,7,3,1,1],[3032,27728,3,0,1,0,3],[3087,27706,1,2,3,0,1],[3005,27812,11,1,2,0,1],[3040,27697,2,2,1,0,1],[3085,27718,9,0,3,0,1],[3003,27800,11,1,3,0,1],[3050,27688,2,3,3,0,1],[3029,27730,3,2,1,0,1],[3031,27732,3,0,0,0,1],[3084,27742,9,3,3,0,1],[3033,27797,11,0,3,0,1],[3098,27746,9,6,3,1,1],[3090,27741,9,0,1,0,3],[3036,27683,2,7,0,1,1],[3053,27708,2,8,3,1,1],[3030,27697,4,7,4,1,1],[3015,27728,5,3,2,0,1],[3118,27725,8,6,1,1,1],[3035,27717,3,1,1,0,1],[3061,27661,7,4,2,1,2],[3007,27803,11,6,2,1,1],[3013,27748,10,1,3,0,1],[3048,27685,2,9,3,1,1],[3002,27682,6,0,3,0,1],[3010,27757,10,0,4,0,1],[3044,27648,7,1,2,0,1],[3016,27708,4,6,3,1,1],[3004,27805,11,0,1,0,1],[3030,27793,10,8,2,1,1],[3045,27704,2,4,3,0,1],[3016,27714,5,10,3,1,3],[3036,27696,4,2,0,0,1],[3023,27773,10,0,1,0,1],[3021,27728,5,2,2,0,2],[3060,27688,1,4,1,1,1],[2987,27776,10,0,2,0,1],[3052,27700,2,0,0,0,1],[3067,27641,7,2,1,0,1],[3033,27701,4,10,3,1,1],[3013,27721,5,2,3,0,1],[3036,27722,3,8,3,1,1],[3030,27768,10,0,2,0,1],[3049,27696,2,1,1,0,1],[3024,27747,10,0,1,0,1],[3032,27733,3,0,2,0,1],[0,0,11,3,3,1,1],[3021,27741,5,1,2,0,8],[3045,27716,3,1,0,0,1],[3030,27719,3,0,1,0,2],[3105,27720,8,1,1,0,1],[3031,27767,10,5,4,1,1],[3027,27794,11,3,2,0,1],[3068,27705,1,4,3,0,1],[3011,27815,11,0,1,0,1],[3032,27679,4,7,2,0,1],[3060,27664,7,0,1,0,1],[3016,27708,4,5,2,0,4],[3021,27724,5,2,2,0,2],[3064,27678,2,4,2,1,1],[3058,27692,2,0,1,0,1],[3022,27688,4,8,3,1,1],[3103,27745,9,0,1,0,1],[2990,27775,10,0,3,0,1],[3028,27702,4,10,0,1,1],[3089,27725,9,8,3,1,2],[3063,27756,9,2,4,0,1],[3069,27721,0,6,3,1,2],[3094,27740,9,0,1,0,1],[3033,27714,3,8,2,1,1],[3012,27809,11,0,2,0,1],[3022,27687,4,9,3,1,1],[3016,27729,5,1,1,0,1],[3056,27720,0,6,3,0,1],[3043,27693,2,11,0,1,4],[3042,27708,2,10,4,1,1],[3028,27729,3,4,4,0,1],[3035,27678,4,4,2,1,1],[3016,27732,5,5,2,1,1],[3036,27715,3,6,2,1,3],[3124,27735,9,0,3,0,1],[3023,27773,10,1,2,0,2],[3027,27793,11,3,2,1,1],[3063,27712,0,2,2,0,1],[3028,27751,10,1,1,0,1],[2991,27816,11,3,3,1,1],[3032,27793,10,5,2,1,1],[3053,27708,2,9,3,1,1],[3058,27680,2,3,4,0,1],[3012,27692,4,3,3,0,1],[3014,27688,4,0,3,0,1],[3034,27714,3,9,2,1,1],[3006,27803,11,6,3,1,1],[3054,27704,2,1,0,0,1],[3126,27701,8,3,3,1,2],[3008,27811,11,5,3,1,3],[2985,27810,11,0,2,0,1],[3023,27685,4,5,2,1,1],[3047,27653,7,1,3,0,1],[3034,27711,3,7,3,1,1],[3095,27735,9,0,0,0,2],[3029,27715,3,3,2,1,1],[3038,27708,2,1,1,1,2],[3053,27753,3,3,2,0,1],[3001,27692,6,6,3,1,2],[3054,27726,0,10,3,1,1],[3087,27709,8,10,3,1,1],[3008,27802,11,8,3,1,1],[3047,27707,2,4,2,0,1],[3036,27698,4,2,2,0,1],[3025,27729,3,3,1,1,1],[3075,27710,1,2,2,0,1],[3026,27771,10,3,3,0,1],[3016,27695,4,4,0,1,2],[3019,27687,4,3,3,0,1],[3026,27776,10,7,3,1,1],[3032,27686,2,0,1,0,4],[3079,27710,1,5,3,1,1],[3010,27800,11,6,3,1,1],[3024,27687,4,4,2,0,1],[3018,27723,5,2,2,0,5],[3006,27702,6,0,1,1,2],[3007,27695,6,0,2,0,1],[3043,27718,3,8,3,1,1],[3112,27720,8,3,2,1,1],[3034,27805,11,6,3,1,1],[0,0,11,1,4,0,1],[3006,27799,11,1,2,0,1],[3079,27650,7,6,3,1,1],[3023,27722,5,3,2,1,1],[3072,27704,1,5,1,1,1],[3006,27703,6,8,4,1,1],[3117,27736,9,1,3,0,1],[3033,27685,2,1,1,0,1],[3021,27728,5,6,3,1,1],[3000,27694,6,2,2,0,2],[3087,27725,9,7,3,1,1],[3039,27727,3,0,2,0,1],[3075,27716,0,3,2,0,1],[3099,27721,8,3,2,1,1],[3052,27705,2,4,2,0,1],[3045,27724,3,3,3,0,1],[3037,27724,3,4,2,0,1],[3075,27751,9,6,4,1,1],[3123,27737,9,4,3,1,1],[3070,27716,0,1,1,0,2],[3050,27652,7,0,1,0,1],[3055,27665,7,1,2,1,1],[3016,27708,4,6,2,1,2],[3015,27756,10,0,2,0,1],[3004,27805,11,0,0,0,1],[3009,27688,6,1,3,0,1],[3036,27716,3,1,1,1,1],[3055,27682,2,2,2,0,1],[3023,27721,5,9,0,1,2],[3037,27713,3,5,4,1,1],[3088,27726,9,7,2,1,1],[3075,27679,1,6,3,1,1],[3048,27698,2,5,2,0,2],[3075,27646,7,8,4,1,3],[3094,27737,9,4,0,0,1],[3080,27701,1,3,1,0,1],[3033,27791,10,3,3,0,1],[3070,27687,1,1,3,0,1],[3054,27660,7,2,3,0,1],[3097,27733,9,6,2,1,1],[3072,27688,1,0,3,0,1],[3006,27701,6,1,2,1,1],[3087,27724,9,6,3,1,1],[3101,27723,8,2,2,0,1],[3031,27788,10,5,0,1,1],[3033,27706,4,6,2,1,1],[3069,27721,0,7,3,0,1],[3035,27790,10,4,3,0,1],[3013,27784,11,8,4,1,1],[3018,27729,5,4,2,0,2],[3028,27729,3,6,3,1,1],[3055,27718,0,10,4,1,1],[3023,27741,5,2,3,0,1],[3092,27749,9,5,2,1,1],[3080,27701,1,7,3,1,2],[3015,27729,5,4,3,0,1],[3117,27724,8,3,2,1,1],[3035,27688,2,6,4,0,1],[3110,27722,8,0,2,0,1],[3047,27696,2,10,4,1,1],[3056,27688,2,4,3,0,1],[3084,27640,7,2,4,0,1],[3031,27768,10,7,3,1,2],[2992,27817,11,2,2,1,1],[3015,27751,10,0,3,0,1],[3005,27705,6,4,3,1,1],[3012,27687,6,0,2,0,1],[3095,27750,9,6,3,0,1],[3062,27706,2,7,4,0,1],[3056,27690,2,4,3,0,1],[3054,27661,7,1,2,1,1],[3075,27645,7,0,1,0,1],[3043,27652,7,2,2,0,1],[3016,27732,5,2,2,0,1],[3089,27702,1,2,3,0,1],[3071,27713,0,1,3,0,1],[3072,27731,0,0,3,0,1],[3117,27725,8,3,2,1,1],[3047,27646,7,3,2,1,1],[3070,27716,0,6,2,1,1],[3049,27706,2,6,4,0,1],[3045,27660,7,4,2,0,1],[3034,27691,2,8,3,1,1],[3006,27691,6,0,2,0,2],[3060,27696,2,2,0,0,1],[2998,27683,6,2,4,0,1],[3018,27721,5,8,4,1,1],[3097,27733,9,3,1,0,1],[3092,27705,8,0,1,0,2],[3018,27731,5,7,3,1,1],[3050,27714,0,0,1,0,1],[3047,27646,7,2,2,1,1],[3028,27686,2,7,3,1,1],[3048,27704,2,6,3,1,2],[3057,27697,2,5,3,0,1],[3054,27664,7,1,1,1,1],[3039,27696,2,9,4,0,1],[3018,27730,5,6,2,1,1],[3030,27719,3,0,2,0,1],[3088,27702,1,2,3,0,1],[2991,27816,11,1,2,1,1],[3086,27744,9,2,4,0,1],[3035,27704,4,8,2,1,1],[3050,27644,7,0,3,0,1],[3032,27785,10,1,3,0,1],[3008,27809,11,0,2,0,1],[3075,27708,1,0,4,0,1],[2999,27818,11,0,3,0,1],[3029,27794,11,0,1,0,1],[3054,27664,7,3,3,1,1],[3089,27757,9,1,3,0,2],[3051,27720,0,5,3,0,1],[3084,27642,7,0,2,0,1],[3032,27731,3,0,1,0,1],[3057,27716,0,3,1,0,3],[3030,27793,10,8,3,1,1],[3016,27782,11,0,2,0,1],[3018,27725,5,3,1,0,1],[3041,27712,3,4,1,0,1],[3089,27725,9,6,3,1,1],[3086,27638,7,3,3,1,1],[3031,27704,4,10,0,1,2],[3030,27720,3,5,3,1,1],[3100,27720,8,5,2,1,1],[3110,27719,8,4,3,0,1],[3067,27725,0,6,4,0,1],[3030,27778,10,6,2,1,1],[3005,27813,11,1,2,0,2],[3039,27697,2,7,0,0,1],[3066,27641,7,1,2,0,1],[3015,27691,4,1,1,0,1],[3036,27696,4,2,1,0,1],[3069,27722,0,3,3,0,1],[3030,27732,3,0,0,0,1],[3090,27757,9,1,3,0,1],[3110,27720,8,8,3,1,1],[3079,27696,1,1,1,0,2],[3055,27698,2,2,2,0,1],[3022,27749,10,0,1,0,2],[3021,27741,5,0,1,0,2],[3063,27759,9,3,0,1,1],[3082,27748,9,0,2,0,1],[3030,27791,10,1,3,0,1],[3035,27695,2,10,3,1,1],[3042,27708,2,10,3,1,1],[3045,27705,2,6,4,0,1],[3044,27663,7,2,3,0,1],[3085,27640,7,0,1,0,2],[3062,27700,2,3,4,0,1],[3010,27692,4,8,4,1,1],[3018,27723,5,6,3,1,3],[3046,27725,3,5,3,0,1],[3118,27725,8,6,3,1,1],[3065,27715,0,2,2,0,1],[3018,27726,5,4,3,0,1],[3001,27692,6,5,1,1,1],[3032,27765,10,8,3,1,1],[3008,27702,6,2,2,0,1],[3106,27741,9,3,2,1,3],[3047,27712,3,3,3,0,1],[3000,27694,6,0,2,0,1],[3112,27720,8,3,2,0,2],[3031,27795,10,5,3,1,1],[3061,27682,1,1,3,0,1],[3049,27688,2,4,3,0,1],[3010,27800,11,8,4,1,1],[3037,27713,3,1,1,0,1],[3102,27735,9,3,2,1,1],[3003,27816,11,0,1,0,1],[3022,27686,4,1,1,0,1],[3028,27687,2,0,0,0,1],[3032,27797,11,0,3,0,1],[3047,27646,7,2,1,0,1],[3019,27728,5,4,0,1,1],[3006,27690,6,2,3,0,1],[3075,27644,7,1,3,0,1],[3077,27712,1,1,4,0,1],[3075,27679,1,0,2,0,2],[3033,27706,4,5,2,0,1],[3088,27725,9,8,4,1,2],[3073,27683,1,2,3,0,1],[3122,27743,9,1,3,0,1],[3084,27740,9,3,2,0,1],[3073,27721,0,7,3,1,1],[3008,27801,11,5,2,1,1],[3021,27778,11,6,2,1,1],[3047,27703,2,4,3,0,1],[3003,27806,11,2,2,0,1],[3006,27702,6,3,3,0,1],[3096,27749,9,4,3,0,1],[3085,27703,1,2,3,0,1],[3098,27731,9,0,2,0,1],[3035,27767,10,8,3,1,2],[3085,27707,1,6,2,1,1],[3016,27814,11,0,1,0,1],[3008,27811,11,4,3,1,1],[3034,27771,10,2,3,0,1],[3092,27645,7,1,2,1,1],[3026,27694,4,7,3,0,1],[3001,27685,6,6,4,1,1],[3033,27732,3,1,3,0,1],[3112,27721,8,7,3,1,1],[3087,27700,1,1,3,0,1],[3055,27667,7,3,4,1,1],[3030,27725,3,0,1,0,1],[3049,27694,2,8,1,1,1],[3075,27653,7,5,3,1,1],[3033,27802,11,1,3,0,1],[3061,27664,7,5,3,1,1],[3039,27727,3,3,4,0,1],[3005,27705,6,4,4,1,1],[3100,27720,8,1,1,1,1],[3059,27684,1,3,3,1,1],[3045,27711,3,1,1,0,1],[3048,27685,2,8,3,1,2],[3089,27744,9,3,2,1,1],[3009,27700,6,1,2,0,1],[3072,27717,0,6,3,1,1],[3084,27722,9,3,3,1,1],[3047,27646,7,1,2,0,1],[3081,27743,9,6,4,1,1],[3063,27699,1,0,3,0,1],[3076,27658,7,0,2,0,1],[3003,27805,11,2,2,0,1],[3037,27698,2,6,2,1,2],[3066,27668,7,0,1,0,1],[3036,27715,3,8,3,1,2],[3096,27736,9,8,4,1,2],[3045,27767,10,9,0,0,1],[3011,27687,6,0,2,0,1],[3023,27760,10,0,2,0,1],[3036,27695,2,2,0,0,1],[3061,27661,7,8,4,1,1],[3122,27739,9,5,4,1,1],[3072,27705,1,3,4,0,1],[3075,27653,7,3,2,1,3],[3125,27744,9,0,1,0,1],[3063,27678,2,6,3,1,2],[3006,27702,6,3,3,1,1],[3047,27686,2,0,1,0,1],[3022,27686,4,3,2,1,1],[3088,27724,9,10,4,1,1],[3016,27714,5,5,2,1,4],[3018,27730,5,5,2,1,1],[3102,27719,8,6,3,1,1],[3073,27641,7,0,3,0,1],[3012,27717,5,5,2,1,2],[3089,27710,8,7,2,0,1],[3099,27753,9,7,4,1,1],[3018,27713,5,6,4,0,1],[3016,27714,5,8,4,1,1],[3084,27642,7,1,2,1,1],[3109,27721,8,5,2,1,1],[3002,27701,6,5,3,1,2],[3063,27692,1,3,3,0,1],[3063,27715,0,7,3,0,1],[3047,27656,7,3,2,1,1],[3111,27723,8,6,2,1,1],[3033,27726,3,0,1,0,1],[3037,27798,10,3,4,0,1],[3048,27706,2,2,1,0,1],[3040,27712,3,0,1,1,1],[3004,27797,11,3,2,1,1],[2998,27696,6,0,2,0,1],[3027,27715,3,9,3,1,1],[3034,27679,4,2,1,0,1],[3022,27784,11,8,4,0,1],[3016,27810,11,0,1,0,1],[3031,27722,3,2,0,0,1],[3001,27809,11,1,2,0,1],[3035,27767,10,9,3,1,1],[3050,27704,2,8,4,0,1],[3072,27754,9,0,3,0,1],[2993,27815,11,0,1,0,1],[3049,27650,7,2,2,0,1],[3095,27750,9,4,2,1,1],[3083,27701,1,1,3,0,1],[3038,27779,10,7,4,1,1],[3035,27767,10,6,2,1,1],[3056,27666,7,0,2,0,1],[3036,27702,4,6,2,1,9],[3036,27702,4,7,2,1,2],[3037,27710,3,5,2,0,1],[3031,27763,10,3,3,0,1],[3034,27692,2,10,3,1,1],[3034,27712,3,9,3,1,1],[3008,27812,11,0,3,0,1],[3030,27725,3,0,2,0,1],[3063,27678,2,7,3,1,1],[3084,27748,9,0,3,0,1],[3038,27712,3,1,1,1,1],[3014,27785,11,0,0,0,1],[3118,27728,8,6,2,1,1],[3027,27712,3,0,1,0,1],[3036,27702,4,5,2,1,4],[3036,27702,4,8,3,1,2],[3036,27716,3,1,1,0,2],[3064,27748,3,11,2,1,1],[3027,27688,2,7,4,0,3],[3013,27717,5,0,3,0,1],[3036,27702,4,5,2,0,1],[3036,27702,4,3,1,1,4],[3048,27722,3,3,3,0,1],[3030,27713,3,0,1,0,1],[3035,27693,2,1,1,0,1],[3030,27731,3,3,1,1,1],[3031,27718,3,2,3,0,1],[3079,27710,1,0,2,0,1],[3060,27698,2,5,3,0,1],[3056,27688,2,5,3,0,1],[3064,27657,7,0,1,0,2],[3004,27772,11,0,2,0,1],[3042,27666,7,1,3,0,1],[3045,27656,7,0,3,0,1],[3077,27685,1,3,3,0,1],[3024,27784,11,0,3,0,1],[3069,27691,1,0,0,0,1],[0,0,0,2,3,0,1],[3078,27709,1,8,3,1,1],[3058,27705,2,0,1,0,1],[3078,27647,7,1,3,0,1],[3001,27692,6,6,4,1,1],[3081,27707,1,0,2,0,1],[3051,27689,2,3,3,0,1],[3050,27689,2,3,2,0,1],[3033,27681,4,10,4,1,1],[3008,27809,11,0,1,0,2],[3053,27689,2,9,4,0,1],[3061,27657,7,3,2,1,3],[3023,27731,5,2,2,0,1],[3098,27754,9,1,3,0,1],[3034,27725,3,1,2,0,2],[3073,27707,1,2,2,0,1],[3027,27751,10,0,1,0,2],[3030,27796,11,6,3,1,2],[3049,27694,2,8,3,1,1],[3002,27701,6,1,0,0,1],[3049,27724,0,4,3,0,1],[3083,27708,1,1,4,0,1],[3028,27716,3,10,0,1,1],[3035,27726,3,0,1,1,1],[3059,27721,0,7,2,1,1],[3079,27646,7,0,2,0,1],[3075,27678,1,0,3,0,1],[3036,27702,4,2,1,0,2],[2999,27678,6,0,3,0,1],[3118,27725,8,4,2,1,1],[3011,27703,6,0,1,0,1],[3075,27688,1,0,1,0,1],[3073,27640,7,0,3,0,1],[3029,27722,3,0,2,0,1],[3069,27723,0,0,1,0,1],[3075,27685,1,1,3,0,1],[3037,27694,2,11,4,1,1],[3048,27688,2,7,2,1,1],[3067,27702,1,4,3,0,2],[3007,27706,6,0,1,0,1],[3086,27750,9,4,4,0,1],[3065,27713,0,1,0,0,1],[3059,27692,2,1,4,0,1],[3061,27660,7,0,3,0,1],[3097,27733,9,4,2,1,2],[3050,27728,0,2,3,0,1],[3052,27718,0,0,1,0,1],[3055,27688,2,2,1,0,2],[3048,27704,2,5,2,0,1],[3007,27692,6,0,3,0,1],[2992,27813,11,4,3,0,1],[3056,27706,2,2,1,0,1],[3064,27748,3,11,3,1,1],[3124,27706,8,0,2,0,1],[3005,27803,11,7,4,1,1],[3037,27686,2,5,4,0,1],[3010,27710,6,2,2,0,4],[3079,27714,0,5,2,1,1],[3058,27658,7,1,3,0,1],[3031,27704,4,9,4,1,1],[3030,27720,3,1,0,1,1],[3031,27722,3,0,1,0,1],[3100,27720,8,2,0,1,1],[3126,27721,8,7,3,1,1],[3056,27707,2,6,4,0,1],[3083,27663,7,0,3,0,1],[3033,27706,4,5,1,1,1],[3005,27702,6,4,2,1,1],[3049,27719,0,2,2,0,1],[3063,27716,0,3,3,0,1],[3021,27750,10,1,3,0,1],[3074,27641,7,0,3,0,1],[3062,27646,7,0,2,0,2],[3016,27717,5,0,1,0,1],[3036,27696,4,3,1,0,1],[2993,27814,11,0,4,0,1],[3038,27681,2,6,1,0,1],[3050,27651,7,0,3,0,1],[3076,27753,9,1,1,1,1],[3059,27721,0,8,2,1,1],[3059,27721,0,8,3,1,1],[3061,27713,0,0,1,0,1],[3058,27687,2,3,3,0,1],[3073,27649,7,3,3,1,1],[3016,27708,4,8,4,1,1],[3025,27713,3,0,1,1,1],[3047,27716,3,4,0,0,1],[3089,27756,9,0,3,0,1],[3110,27722,8,0,4,0,1],[3076,27659,7,1,3,0,1],[3030,27726,3,0,1,0,1],[3023,27748,10,0,1,0,1],[3003,27806,11,3,2,1,2],[3025,27725,3,0,2,0,1],[3045,27731,3,1,3,0,1],[3030,27724,3,6,3,1,1],[3057,27679,2,0,3,0,1],[3084,27703,1,4,0,0,1],[3027,27712,3,0,0,0,1],[3003,27802,11,1,4,0,1],[3013,27709,6,0,1,0,1],[3016,27714,5,9,3,1,1],[3064,27657,7,0,1,1,1],[3060,27684,1,2,1,1,1],[3033,27783,10,0,1,0,1],[3034,27731,3,0,0,0,1],[3030,27731,3,2,4,0,1],[3031,27701,4,0,1,0,1],[3025,27689,4,0,0,0,1],[3005,27691,6,0,1,0,1],[3052,27701,2,6,4,0,1],[3015,27685,6,3,3,0,1],[3069,27692,1,11,2,1,1],[3028,27717,3,0,1,0,1],[3010,27761,10,0,3,0,1],[3057,27702,2,4,0,0,1],[0,0,3,9,4,0,1],[3068,27713,0,0,4,0,1],[3081,27711,1,2,4,0,1],[3054,27682,2,2,2,0,1],[3031,27690,2,4,3,0,1],[3056,27657,7,0,3,0,1],[2996,27685,6,1,2,0,1],[3014,27729,5,1,1,0,1],[3126,27704,8,1,1,0,1],[3031,27713,3,0,1,0,1],[3070,27721,0,6,2,1,1],[3031,27682,4,0,2,0,1],[3055,27663,7,2,2,1,1],[3103,27747,9,1,1,0,1],[3065,27677,2,3,2,1,1],[3060,27706,2,0,3,0,1],[3083,27718,9,0,3,0,1],[3041,27718,3,9,0,1,1],[3097,27733,9,6,3,1,1],[3118,27728,8,6,3,1,1],[2989,27813,11,1,2,0,1],[3112,27740,9,6,3,1,1],[3022,27684,4,4,2,1,1],[3046,27719,3,0,2,0,1],[3024,27687,4,7,2,1,1],[3079,27657,7,4,2,0,1],[3050,27652,7,2,4,0,1],[3058,27711,0,0,0,0,1],[3013,27688,4,1,3,0,1],[3039,27733,3,2,3,0,2],[3009,27711,6,4,2,1,3],[3001,27692,6,3,2,0,1],[3030,27720,3,0,3,0,1],[3090,27743,9,0,3,0,1],[3006,27684,6,0,1,0,1],[2996,27685,6,0,3,0,1],[3006,27701,6,0,1,0,1],[3065,27692,1,2,3,0,1],[2992,27816,11,3,3,1,1],[3005,27702,6,6,3,1,1],[3107,27717,8,11,0,1,1],[3098,27712,8,5,3,1,1],[3027,27691,2,4,4,0,1],[3050,27694,2,2,3,0,1],[3093,27647,7,1,3,0,1],[3009,27711,6,1,1,0,2],[3023,27721,5,10,3,1,1],[3082,27707,1,2,3,0,1],[3002,27812,11,1,3,0,1],[3058,27645,7,0,2,0,1],[3036,27702,4,5,1,1,1],[3036,27702,4,3,2,0,1],[3006,27702,6,1,2,1,1],[3022,27692,4,2,1,0,1],[3032,27777,10,1,3,0,2],[3018,27784,11,7,3,1,2],[3024,27688,4,1,1,0,1],[3024,27725,5,4,2,0,1],[3013,27734,5,1,3,0,1],[3030,27793,10,4,1,1,1],[3086,27752,9,0,2,0,1],[3049,27709,0,0,1,0,2],[3006,27818,11,6,4,0,1],[3039,27767,10,2,3,0,1],[3091,27725,9,7,2,1,1],[3076,27681,1,2,3,0,1],[3073,27650,7,5,4,1,1],[3067,27653,7,0,3,0,1],[3094,27732,9,0,3,0,1],[3065,27725,0,5,2,0,1],[3037,27780,10,0,2,0,1],[3061,27681,2,0,2,0,1],[2998,27687,6,0,3,0,1],[3066,27639,7,0,3,0,1],[3031,27719,3,1,2,0,1],[3067,27780,10,0,3,0,1],[3055,27656,7,0,2,0,1],[3074,27647,7,6,4,1,1],[3060,27636,7,0,0,0,1],[3002,27702,6,3,2,1,1],[3112,27720,8,6,3,1,1],[3041,27685,2,5,3,0,1],[3065,27713,0,4,3,0,1],[3044,27684,2,2,3,0,1],[3061,27661,7,5,3,1,1],[3061,27664,7,5,3,0,1],[3009,27756,10,0,0,0,1],[3003,27814,11,0,3,0,1],[3033,27775,10,4,3,0,1],[3075,27750,9,8,3,1,1],[3097,27753,9,5,3,1,1],[3099,27722,8,4,2,1,1],[3000,27807,11,6,3,1,1],[3050,27706,2,6,0,0,1],[3058,27685,1,4,3,1,1],[3047,27660,7,1,3,0,1],[3054,27645,7,0,4,0,1],[3038,27698,2,5,1,0,1],[3021,27741,5,0,2,0,1],[3009,27687,6,2,4,0,1],[3095,27735,9,0,1,0,1],[3036,27716,3,2,1,0,1],[3025,27726,3,4,0,0,1],[3030,27758,10,0,4,0,1],[3075,27714,0,0,1,0,1],[3024,27687,4,4,2,1,1],[3037,27704,4,9,3,1,1],[3044,27722,3,9,4,1,1],[3031,27769,10,7,4,1,1],[3000,27680,6,0,2,0,1],[3058,27660,7,0,2,0,1],[3095,27735,9,6,3,1,1],[3031,27723,3,0,1,0,1],[3112,27723,8,2,1,0,1],[3025,27695,4,11,3,1,1],[3027,27682,4,1,3,0,1],[3016,27729,5,6,3,1,1],[0,0,11,2,2,1,1],[3062,27687,1,2,3,0,1],[3055,27688,2,3,2,0,1],[3013,27783,11,8,3,1,2],[3075,27653,7,6,3,1,1],[3055,27657,7,3,4,0,1],[3066,27724,0,6,4,0,1],[3034,27778,10,4,3,0,1],[3063,27678,2,5,2,1,1],[3050,27744,3,7,2,1,1],[3031,27718,3,1,2,1,1],[3034,27806,11,0,1,0,1],[3075,27707,1,8,3,1,1],[0,0,11,3,2,0,1],[3109,27740,9,0,1,0,1],[3092,27709,8,1,3,0,1],[3055,27695,2,4,4,0,1],[3016,27739,5,1,3,0,1],[3037,27712,3,1,2,0,1],[3018,27715,5,0,1,0,1],[3025,27726,3,1,1,0,1],[3010,27710,6,0,2,0,1],[3026,27761,10,4,3,0,1],[3028,27716,3,9,3,1,2],[3000,27795,11,0,0,0,1],[3044,27660,7,1,2,0,1],[3079,27714,0,1,1,1,1],[3050,27658,7,0,3,0,1],[3023,27694,4,8,4,0,2],[3070,27716,0,1,3,0,1],[3036,27788,10,2,2,0,1],[3032,27725,3,0,1,0,1],[3029,27721,3,0,3,0,1],[3106,27720,8,2,2,0,1],[3079,27701,1,1,3,0,1],[3009,27789,11,1,2,0,1],[3078,27658,7,0,2,0,1],[3044,27653,7,5,3,1,1],[3104,27756,9,0,1,0,1],[3015,27729,5,2,3,0,1],[3010,27760,10,0,3,0,1],[3026,27731,3,0,1,0,1],[3027,27790,11,8,1,1,1],[3081,27745,9,2,3,0,1],[3118,27738,9,2,3,0,1],[3058,27658,7,1,1,0,1],[3095,27734,9,2,2,0,1],[3052,27657,7,4,2,1,1],[3009,27792,11,2,2,0,1],[3016,27708,4,7,3,1,1],[3032,27793,10,7,3,1,1],[3050,27687,2,3,3,0,2],[3022,27754,10,3,3,0,1],[3091,27644,7,3,3,1,1],[3061,27636,7,1,4,0,1],[3019,27685,4,0,3,0,1],[3008,27709,6,1,1,1,1],[3031,27769,10,8,0,1,1],[3030,27731,3,3,2,1,1],[3027,27687,4,1,1,0,1],[3031,27722,3,0,0,0,1],[3022,27686,4,0,2,0,1],[3025,27713,3,1,0,1,1],[3008,27688,6,1,3,0,1],[3025,27775,10,2,3,0,1],[3051,27687,2,3,3,0,1],[3071,27707,1,4,3,0,1],[2999,27691,6,0,3,0,1],[3024,27688,4,2,1,0,1],[3025,27693,4,3,2,0,1],[3005,27705,6,1,2,1,1],[3122,27728,8,2,2,0,1],[3050,27693,2,6,3,0,1],[3104,27752,9,1,3,0,1],[3100,27720,8,1,1,0,1],[3051,27708,2,2,3,0,1],[3090,27756,9,0,2,0,1],[3063,27657,7,5,3,1,1],[3030,27724,3,0,1,0,1],[3013,27788,11,2,3,0,1],[3075,27688,1,1,3,0,1],[3064,27697,1,3,3,0,1],[3071,27727,0,3,3,0,1],[3028,27718,3,2,1,0,1],[3089,27724,9,8,4,1,2],[3089,27724,9,6,3,1,1],[3084,27699,1,5,0,0,1],[3052,27657,7,7,4,1,1],[3083,27699,1,1,4,0,1],[3025,27761,10,0,2,0,1],[3058,27697,2,5,3,0,1],[3004,27703,6,1,2,0,1],[3097,27733,9,4,3,1,1],[3050,27708,2,4,2,0,1],[3126,27743,9,0,0,0,1],[3009,27711,6,2,1,1,1],[3045,27695,2,3,1,1,1],[3002,27701,6,4,3,0,1],[3005,27705,6,2,2,1,1],[3013,27686,6,0,1,0,1],[3018,27729,5,6,3,1,1],[3031,27703,4,6,4,0,1],[3032,27794,10,1,3,0,1],[3081,27715,0,5,3,0,1],[3021,27741,5,2,2,0,1],[3021,27741,5,3,3,0,1],[3030,27793,10,8,4,1,1],[3038,27696,2,6,4,0,1],[3017,27750,10,7,4,0,1],[3087,27704,1,1,3,0,1],[3031,27720,3,7,3,1,1],[3006,27702,6,2,1,1,2],[3009,27703,6,6,3,1,1],[3034,27801,11,0,3,0,1],[3030,27701,4,1,1,0,1],[3047,27646,7,2,2,0,1],[3021,27750,10,0,3,0,1],[3028,27679,4,3,2,1,1],[3020,27710,4,0,0,0,1],[3030,27713,3,0,1,1,1],[3018,27784,11,7,2,1,1],[3036,27696,4,4,1,0,1],[3096,27736,9,7,3,1,1],[3031,27718,3,6,4,0,1],[3029,27719,3,0,1,0,1],[3070,27722,0,3,4,0,1],[3050,27750,3,1,3,0,1],[3098,27723,8,6,4,1,1],[3010,27799,11,4,2,1,1],[3057,27685,2,1,2,0,1],[3028,27717,3,8,3,1,1],[3063,27700,1,2,1,0,1],[3087,27705,1,1,3,0,1],[3061,27657,7,0,0,0,1],[3005,27702,6,2,2,1,1],[3005,27702,6,4,3,1,1],[3072,27726,0,3,3,0,1],[3067,27686,1,1,2,0,1],[3061,27715,0,1,2,0,1],[3003,27806,11,5,2,1,2],[3086,27639,7,0,1,1,1],[3010,27702,6,3,2,0,1],[3028,27702,4,8,3,1,1],[3094,27735,9,0,0,0,1],[3072,27750,9,2,4,0,1],[3058,27718,0,6,4,0,1],[3015,27781,11,7,2,1,1],[3009,27789,11,4,3,1,1],[3043,27730,3,2,1,0,2],[3008,27796,11,7,3,1,1],[0,0,11,0,4,0,1],[3052,27696,2,3,3,0,1],[3055,27677,2,0,3,0,1],[3055,27718,0,10,0,0,1],[3085,27640,7,0,3,0,1],[3056,27666,7,0,3,0,1],[3010,27702,6,5,3,1,1],[3017,27716,5,3,1,0,1],[3121,27701,8,0,2,0,1],[3054,27813,10,3,3,1,1],[3002,27702,6,2,2,1,1],[3028,27714,3,0,0,0,1],[3032,27731,3,1,0,0,1],[3026,27685,4,2,1,1,1],[3075,27646,7,6,3,1,1],[3005,27702,6,1,1,1,1],[3055,27691,2,6,4,0,1],[3032,27682,2,2,1,0,1],[3034,27720,3,0,2,0,1],[3121,27710,8,0,3,0,1],[3075,27682,1,1,2,0,1],[3040,27659,7,6,3,1,1],[3056,27661,7,0,2,0,1],[3028,27732,3,3,2,1,1],[3048,27713,3,10,3,1,1],[3045,27727,3,3,2,0,1],[3033,27711,3,5,2,1,1],[3007,27685,6,2,3,0,1],[3031,27700,4,1,3,0,1],[3052,27718,0,9,0,0,1],[3000,27686,6,1,2,0,1],[3080,27699,1,8,3,1,1],[3079,27705,1,1,0,0,1],[3117,27742,9,0,3,0,1],[3062,27723,0,4,3,0,1],[3031,27722,3,3,2,1,1],[3028,27729,3,6,2,1,1],[3018,27784,11,8,3,1,1],[3041,27672,4,3,3,0,1],[3021,27720,5,6,1,1,1],[3010,27710,6,3,3,0,2],[3007,27684,6,0,1,0,1],[3087,27725,9,8,0,1,1],[3118,27710,8,2,3,0,1],[3005,27803,11,5,3,1,1],[3053,27745,3,8,3,0,1],[3092,27735,9,1,3,0,1],[3039,27718,3,4,4,0,1],[3119,27736,9,0,2,0,1],[3072,27718,0,2,3,0,1],[3080,27701,1,4,2,0,1],[3052,27700,2,1,3,0,1],[3008,27709,6,1,1,0,1],[3018,27723,5,2,2,1,1],[3070,27725,0,2,3,0,1],[3080,27698,1,2,2,0,1],[3030,27789,10,9,4,1,1],[3026,27689,4,4,3,0,1],[3005,27705,6,5,3,1,1],[3010,27710,6,3,3,1,1],[3039,27768,10,5,4,0,1],[3052,27704,2,8,4,0,1],[3051,27709,0,2,3,0,1],[3074,27749,9,1,3,0,1],[3045,27725,3,3,1,0,1],[3045,27725,3,3,2,0,1],[3030,27719,3,0,0,0,1],[3080,27699,1,8,3,0,1],[3065,27699,1,3,3,0,1],[2996,27685,6,2,2,1,1],[3050,27724,0,6,3,0,1],[3028,27785,11,3,3,0,1],[3090,27726,9,7,4,1,1],[3019,27788,11,8,3,1,1],[3051,27645,7,1,4,0,1],[3028,27692,2,4,3,0,1],[3015,27753,10,1,1,0,1],[3006,27680,6,0,0,0,1],[3058,27710,0,1,2,0,1],[3121,27728,8,5,3,1,1],[3007,27693,6,7,4,0,1],[3051,27644,7,2,2,0,1],[2987,27810,11,0,3,0,1],[3053,27708,2,10,0,1,1],[3093,27710,8,6,3,1,1],[3051,27724,0,6,3,0,1],[3022,27716,5,0,3,0,1],[3009,27704,6,0,1,0,1],[3010,27708,6,0,1,0,1],[3030,27715,3,0,0,0,1],[3023,27722,5,1,1,0,1],[3057,27715,0,3,1,0,1],[3086,27719,9,2,2,0,1],[3006,27805,11,0,3,0,2],[3036,27792,10,1,3,0,1],[3010,27806,11,0,3,0,1],[3067,27758,9,1,1,0,1],[3038,27721,3,10,3,1,1],[3069,27712,0,0,2,0,1],[3014,27729,5,0,2,0,1],[3051,27725,0,4,3,0,1],[3017,27723,5,0,1,0,1],[3078,27750,9,2,3,0,1],[3104,27720,8,6,3,1,1],[3004,27703,6,1,0,0,1],[3032,27713,3,0,2,0,1],[3102,27735,9,4,2,1,1],[2987,27776,10,0,0,0,1],[3048,27698,2,6,3,0,1],[3040,27790,10,6,3,1,1],[3065,27778,10,0,2,0,1],[3060,27696,2,5,2,1,1],[3052,27708,2,4,3,0,1],[3021,27728,5,3,2,0,1],[3043,27662,7,2,3,0,1],[3021,27728,5,4,2,1,1],[3031,27793,10,3,3,0,1],[3064,27694,1,5,3,0,1],[3052,27749,3,5,4,0,1],[3029,27715,3,2,1,1,2],[3073,27686,1,5,4,0,1],[2992,27816,11,2,2,1,1],[3050,27657,7,5,3,1,1],[3106,27741,9,5,3,1,1],[3079,27754,9,9,4,0,1],[3058,27647,7,3,2,1,1],[3052,27641,7,1,3,0,1],[2995,27687,6,0,3,0,1],[3016,27708,4,4,2,0,1],[3078,27709,1,8,2,1,1],[3009,27809,11,1,3,0,1],[3036,27695,2,10,4,1,1],[3063,27696,1,3,3,0,1],[3059,27639,7,5,3,1,1],[3069,27718,0,2,3,0,1],[3085,27715,8,0,1,0,1],[3031,27768,10,6,3,1,1],[3051,27707,2,4,3,0,1],[3032,27711,3,4,0,1,1],[3058,27708,0,3,3,0,1],[3060,27708,0,5,3,0,1],[2987,27811,11,2,2,1,1],[3009,27810,11,1,1,0,1]]}
+const ringDefault=ringBase.exits.findIndex(([name])=>name==='大安站出口1')
+const ringBands=[...lxGrid.bands,0]
+const ringRooms=['不限房數','一房','兩房','三房','四房以上']
+function ringRequest(v){
+ const radius=Number(v.radius),rooms=Number(v.rooms),max=Number(v.max),parking=String(v.parking)
+ if(![500,1000,2000].includes(radius)||!Number.isInteger(rooms)||!ringRooms[rooms]||!ringBands.includes(max)||!['all','car'].includes(parking))throw Error('請重新選擇距離、房數、總價及車位條件')
+ const manual=v.exit==='custom'
+ const raw=manual?['自訂案場',Number(v.lon),Number(v.lat)]:/^\d+$/.test(String(v.exit))?ringBase.exits[Number(v.exit)]:null
+ if(!raw)throw Error('請選擇捷運出口或自訂案場。')
+ const [name,lon,lat]=raw
+ if(manual&&!(lon>=121.43&&lon<=121.68&&lat>=24.93&&lat<=25.23))throw Error('自訂案場限臺北附近，經度 121.43–121.68，緯度 24.93–25.23。')
+ const center=lxGrid.point(lon,lat)
+ return {radius,rooms,max,parking,name,center,manual,desc:[ringRooms[rooms],parking==='car'?'含車位':'不限車位',max?'總價 '+num(max)+' 萬內':'不限總價'].join(' · ')}
+}
+function ringCounts(q,radius=q.radius,data=ringBase){
+ const cells=new Map(),areas=new Map(),prices=[0,0,0,0],byRoom=[0,0,0,0,0]
+ let inside=0,edge=0,noPoint=0,out=0,car=0
+ const cap=q.max?lxGrid.band(q.max):lxGrid.bands.length
+ for(const [x,y,z,k,room,space,n] of data.rows){
+  if(k>cap||q.rooms&&q.rooms!==room||q.parking==='car'&&!space)continue
+  if(!x&&!y){noPoint+=n;continue}
+  const place=lxGrid.side(q.center,x,y,radius)
+  if(place==='out'){out+=n;continue}
+  const key=x+'|'+y
+  if(!cells.has(key))cells.set(key,{x,y,place,count:0})
+  cells.get(key).count+=n
+  const d=data.zones[z]
+  if(!areas.has(d))areas.set(d,{district:d,inside:0,edge:0})
+  areas.get(d)[place]+=n
+  if(place==='edge'){edge+=n;continue}
+  inside+=n
+  if(space)car+=n
+  byRoom[room]+=n
+  prices[k<=1?0:k<=3?1:k<=6?2:3]+=n
+ }
+ const districts=[...areas.values()].sort((a,b)=>b.inside-a.inside||b.edge-a.edge||a.district.localeCompare(b.district,'zh-Hant'))
+ return {radius,inside,edge,noPoint,out,car,byRoom,prices,cells:[...cells.values()],districts}
+}
+function ringMap(q,t){
+ const span=q.radius*2.42,scale=360/span,h=lxGrid.grid*scale
+ const marks=t.cells.map(c=>{
+  const x=((c.x*lxGrid.grid-q.center[0])*scale+180).toFixed(2),y=((q.center[1]-(c.y+1)*lxGrid.grid)*scale+180).toFixed(2)
+  const fill=c.place==='edge'?'#edc188':c.count===1?'#99cbbc':c.count<4?'#378d7d':'#0b5247'
+  return '<rect x="'+x+'" y="'+y+'" width="'+h+'" height="'+h+'" fill="'+fill+'" stroke="white" stroke-width=".65"><title>'+(c.place==='edge'?'跨界':'圈內')+'格 '+c.count+' 筆</title></rect>'
+ }).join('')
+ return '<svg viewBox="0 0 360 360" class="ringMap" role="img" aria-label="'+E(q.name)+'半徑 '+num(q.radius)+' 公尺，圈內格 '+t.inside+' 筆，邊界格 '+t.edge+' 筆">'+
+ '<defs><pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" fill="none" stroke="#d9e6e0" stroke-width=".9"/></pattern></defs>'+
+ '<rect width="360" height="360" fill="#f6faf8"/><rect width="360" height="360" fill="url(#gridPattern)"/>'+marks+
+ '<circle cx="180" cy="180" r="'+q.radius*scale+'" stroke="#155f50" stroke-width="1.7" fill="none"/>'+
+ '<circle cx="180" cy="180" r="6" fill="#ba431d" stroke="white" stroke-width="2"/>'+
+ '<path d="M326 44V18L320 30H332L326 18" stroke="#19453f" fill="#19453f"/><text x="318" y="60" font-size="12" fill="#19453f">北</text>'+
+ '<path d="M17 330v6h'+q.radius*scale/2+'v-6" stroke="#19453f" stroke-width="2" fill="none"/><text x="17" y="352" font-size="12" fill="#19453f">'+num(q.radius/2)+' 公尺</text></svg>'
+}
+function ringReadout(t){
+ if(!t.inside)return t.edge?'符合的樣本只落在邊界格。請比較較大半徑，先不要宣稱圈內有成交。':'未找到相符的圈內格。可放寬總價、房數或半徑再核對。另查跨市與未定位案件。'
+ if(t.inside<3)return '圈內格不足三筆，無法支撐價格結論。請加查相近物件、樓層及交易條件。'
+ const best=Math.max(...t.prices)
+ const label=['2,000 萬以下','超過 2,000 至 3,000 萬','超過 3,000 至 5,000 萬','超過 5,000 萬']
+ const tops=label.filter((_,i)=>t.prices[i]===best)
+ return '本次條件下，'+tops.join('、')+(tops.length>1?'各':'有')+num(best)+' 筆，為圈內樣本最多的總價帶。先比同型住宅與車位拆價，再向業主提議要測試的客群。'
+}
+function ringSheet(q,sizes){
+ const t=sizes.find(s=>s.radius===q.radius),b=ringBase
+ const group=['2,000 萬以下','逾 2,000 至 3,000 萬','逾 3,000 至 5,000 萬','逾 5,000 萬']
+ const r=group.map((l,i)=>'<div class="priceRow"><span>'+l+'</span><i><b style="width:'+(100*t.prices[i]/Math.max(1,...t.prices)).toFixed(1)+'%"></b></i><strong>'+num(t.prices[i])+'</strong></div>').join('')
+ return '<div class="ringReport"><h3>'+E(q.name)+'　'+num(q.radius)+' 公尺</h3><p>'+q.desc+'<br>'+b.first+' 至 '+b.last+' · 固定批次，僅臺北市住宅</p>'+
+ '<div class="ringSplit"><div>'+ringMap(q,t)+'<div class="mapKey"><span>1 筆</span><span>2–3 筆</span><span>4 筆以上</span><span>邊界格</span></div></div>'+
+ '<div class="ringNumbers"><div class="ringMetrics"><div><small>全格在圈內</small><strong>'+num(t.inside)+' 筆</strong></div><div><small>另有邊界格</small><strong>'+num(t.edge)+' 筆</strong></div></div>'+
+ '<h4>圈內交易總價分布（萬元）</h4>'+r+
+ '<p>圈內含車位 '+num(t.car)+' 筆。'+(t.byRoom[0]?'房數未列 '+t.byRoom[0]+' 筆。':'')+'</p>'+
+ '<p class="small">每格 100 × 100 公尺。橘點為圓心，淺橘色的格子跨越邊界，筆數另列。圖上距離為直線，步行範圍需現勘。</p></div></div>'+
+ '<p class="priority">'+E(ringReadout(t))+'</p>'+
+ '<h3>不同半徑下的成交紀錄</h3>'+
+ table(['半徑','圈內格','邊界另計','圈內格所在區'],sizes.map(x=>[num(x.radius)+' 公尺',num(x.inside),num(x.edge),E(x.districts.filter(a=>a.inside).map(a=>a.district+' '+a.inside).join('、')||'—')]))+
+ '<p class="small">各半徑由同一圓心重算，不可加總。跨新北市會漏計。這批臺北市 '+num(b.total)+' 筆住宅樣本可比對到網格 '+num(b.located)+' 筆。符合本次條件但未能定位的全市樣本另有 '+num(t.noPoint)+' 筆，不能推作圈內。交易筆數不代表買方人數、在售物件或成交機率。</p>'+
+ '<p class="small">資料取自內政部地政司 115 年第 1 至 3 季與 12 月買賣批次、臺北市民政局門牌位置及臺北捷運車站出入口資料，採政府資料開放授權條款第 1 版。僅供區域開發提案，篩選後的批次未連續涵蓋全年。未混入分頁匯入檔。</p></div>'
+}
+function pitchPanel(){
+ const exits=ringBase.exits.map(([s],i)=>[i,s]).sort((a,b)=>a[1].localeCompare(b[1],'zh-Hant',{numeric:true}))
+ show('方晴 · 商圈提案','<div class="row wrap"><p>以臺北市成交樣本比較案場附近的住宅總價。</p>'+btt('pitchZone','改查全臺行政區','outline','map')+'</div>'+
+ '<form id="pitchForm" autocomplete="off"><div class="grid">'+field('分析圓心（捷運出口或自訂）',select('exit',[['custom','自訂案場經緯度'],...exits],ringDefault))+field('直線半徑',select('radius',[[500,'500 公尺'],[1000,'1 公里'],[2000,'2 公里']],1000))+
+ '<div id="customSite" class="full" hidden><div class="grid">'+field('經度（東經）',input('lon','','number','step="any" placeholder="121.55"'))+field('緯度（北緯）',input('lat','','number','step="any" placeholder="25.03"'))+'</div><p class="small">請自行核對位置。僅在此畫面計算，列印和匯出不包含輸入座標。</p></div>'+
+ field('房數',select('rooms',ringRooms.map((s,i)=>[i,s]),0))+field('成交總價上限',select('max',[[0,'不限總價'],...lxGrid.bands.map(n=>[n,num(n)+' 萬元'])],0))+
+ field('車位',select('parking',[['all','不限'],['car','有車位及拆價']], 'all'))+
+ '<div class="toolbar"><button class="primary">重算分析</button><button type="button" class="outline" id="printRing">列印商圈提案</button></div></div></form>'+
+ '<div id="ringOutput" aria-live="polite"></div><details class="watchFolder"><summary>資料來源與方法</summary><p>篩選符合住宅條件且車位可拆價的政府成交，僅將門牌能唯一對應同一網格的樣本計入。每格 100 公尺。含車交易的總價已含車位。預設金額不限，房數不明者只列在不限房數。圓心可選北捷出入口或自訂經緯度，換算臺灣本島二度分帶。重疊區域不得相加。</p><p><a href="https://data.gov.tw/dataset/18703" target="_blank" rel="noopener noreferrer">內政部成交批次</a>　<a href="https://data.gov.tw/dataset/155472" target="_blank" rel="noopener noreferrer">臺北市門牌位置</a>　<a href="https://data.taipei/dataset/detail?id=cfa4778c-62c1-497b-b704-756231de348b" target="_blank" rel="noopener noreferrer">北捷出口</a></p></details>',true)
+ panel.classList.add('dossier')
+ const f=$('#pitchForm'),out=$('#ringOutput'),print=$('#printRing'),custom=$('#customSite')
+ function run(){
+  custom.hidden=f.elements.exit.value!=='custom'
+  print.disabled=true;print.onclick=null
+  try{
+   const q=ringRequest(Object.fromEntries(new FormData(f))),sets=[500,1000,2000].map(r=>ringCounts(q,r)),t=sets.find(s=>s.radius===q.radius)
+   const html=ringSheet(q,sets),districts=t.districts.filter(x=>x.inside)
+   out.innerHTML=html+'<h3>從樣本所在區找開發對象</h3><p class="small">下一步改查整個行政區近一年成交、有效委託和已確認的需求。保留房數、車位與總價，不把區內需求當作半徑內的買方。</p><div class="toolbar">'+districts.map(({district},i)=>'<button type="button" class="outline" data-district-index="'+i+'">分析'+E(district)+'</button>').join('')+btt('pitchZone','其他行政區','link')+'</div>'
+   out.onclick=e=>{
+    const el=e.target.closest('[data-district-index]')
+    if(!el)return
+    const d=districts[Number(el.dataset.districtIndex)]?.district
+    if(!d)return
+    const phrase=['臺北市'+d,'住宅',q.rooms?ringRooms[q.rooms]:'',q.parking==='car'?'含車位':'',q.max?q.max+'萬內':''].filter(Boolean).join(' ')
+    pitchArea(queryData(phrase))
+   }
+   print.disabled=false;print.onclick=()=>printSheet('案場周邊住宅成交分析',html)
+  }catch(e){out.onclick=null;out.innerHTML=alertTxt(E(e.message))}
+ }
+ f.oninput=run
+ f.onsubmit=e=>{e.preventDefault();run()}
+ run()
+}
+function pitchSupply(run){
+ if(!run.pub||run.landOnly)throw Error('行政區提案只接受住宅成交條件')
+ const {q,d}=run,known=[],pending=[]
+ for(const p of store.props){
+  if(p.district!==d||!valid(p)||land(p)||q.kind&&q.kind!==p.kind||q.road&&!homeNorm(p.street).includes(homeNorm(q.road)))continue
+  if(q.rooms&&(q.exactRooms?q.rooms!==p.rooms:p.rooms<q.rooms)||q.low&&p.area<q.low||q.high&&p.area>q.high||q.age!==null&&p.age>q.age||q.max&&p.price>q.max)continue
+  const a=spaceQuote(p)
+  if(a&&(q.max&&a.total>q.max||q.car!==null&&q.car!==!!a.spaces))continue
+  if(!a&&(q.max||q.car!==null)){pending.push(p);continue}
+  known.push(p)
+ }
+ const demand=pool().filter(r=>r.district===d&&String(r.basis||'').trim())
+ const rows=demand.map(r=>{
+  const b=buyer(r.bid),fits=known.filter(p=>fit(p,b)&&hardResult(r,p)?.status!=='不符')
+  const ready=fits.filter(p=>r.pid===p.id&&r.stage>=2&&!viewingIssues(r).length)
+  return {r,fits,ready}
+ })
+ return {known,pending,rows,possible:rows.filter(x=>x.fits.length).length,passed:rows.filter(x=>x.ready.length).length}
+}
+function pitchAdvice(run,b){
+ const count=run.found.length
+ const finding=count<3?'成交不到三筆，先擴大期間或放寬一項條件。暫不據此定價。':run.note
+ let next
+ if(!b.known.length&&b.pending.length)next='先查清現有委託是否隨售車位、車位金額和複查日。總價待查前不向客戶承諾。'
+ else if(!b.known.length&&b.rows.length)next='先向現有買方核對最少房數、可接受總額及車位需求。依獲准的需求規劃屋主售前評估，避免承諾已有買方。'
+ else if(!b.known.length)next='目前缺少可用委託和已確認的買方需求。先用一則公開行情內容測試需求，再評估是否增加曝光。'
+ else if(!b.possible)next='有委託但沒有初步符合的已確認需求。先核對售價及廣告權，再測試買方諮詢，記錄未配對原因。'
+ else if(!b.passed)next='已有初步配對。先回到案件，確認硬性需求、權利、文件與授權，再談帶看時段。'
+ else next='有案件已完成帶看前檢查。與客戶確認時間後再行安排，逐次記錄回饋與下一步。'
+ return {finding,next}
+}
+function pitchArea(run){
+ const b=pitchSupply(run),a=pitchAdvice(run,b)
+ const overview='<h3>'+E(run.title)+'</h3><p>'+E(run.src)+' · 查詢日 '+dt()+'</p><p class="priority">已篩選住宅成交 '+num(run.found.length)+' 筆。'+E(a.finding)+'</p>'+
+ '<p>'+E(run.caution)+'</p><h3>一週開發計畫</h3><ol><li>首日確認服務範圍、價格基礎、可用素材及核准預算。</li><li>分開測試買方找房與屋主評估，每則內容標明資料期間。記錄詢問與同意範圍。</li><li>七天後依實際投入、確認需求、帶看與出價進度複盤。沒有明確需求時先調整內容。</li></ol><p class="small">來源為內政部地政司實價登錄買賣資料或使用者自行匯入的交易批次，政府資料開放授權條款第 1 版。成交樣本數無法換算買方人數。</p>'
+ const pairs=b.rows.filter(x=>x.fits.length)
+ show('許合 · 行政區供需提案','<p class="small">本頁以單一行政區為準。列印只含市場條件、來源和開發計畫。</p>'+
+ '<div class="toolbar"><button type="button" id="zoneAgain" class="outline">調整條件</button><button type="button" id="zonePrint" class="outline">列印區域提案</button>'+btt('pitch','臺北案場半徑','link')+'</div>'+overview+
+ '<div class="pairCard"><strong>以下是內部供需核對</strong><p>'+E(a.next)+'</p></div>'+
+ stats([['委託符合篩選',b.known.length+' 件'],['車位或總價待查',b.pending.length+' 件'],['區內已確認需求',b.rows.length+' 案'],['初步配對',b.possible+' 案']])+
+ '<p>委託以本工作區目前的房地開價、房數及坪數比對。指定總價或車位時須有拆價依據。區內需求只計已確認且有聯絡依據的住宅買方案件，尚未按本次條件篩選。初步配對再核對各案條件，含必要條件待查者。已指定物件並通過帶看前檢查 '+b.passed+' 案。</p>'+
+ '<div class="toolbar"><button type="button" class="primary" id="zoneCampaign">建立本區活動</button>'+btt('officeTab','反向找房','outline','','gap')+'</div>'+
+ (b.pending.length?'<h3>先補查車位</h3><div class="toolbar">'+b.pending.slice(0,10).map(p=>btt('space',E(p.title),'outline','',p.id)).join('')+'</div>':'')+
+ (b.known.length?'<h3>符合篩選的委託</h3><div class="toolbar">'+b.known.slice(0,10).map(p=>btt('open',E(p.title),'outline','',p.id)).join('')+'</div>':'')+
+ (pairs.length?'<h3>初步配對案件</h3>'+table(['案件','可能物件','已指定物件的狀態'],pairs.slice(0,15).map(x=>[btt('caseDesk',E(x.r.name),'link','',x.r.id),E(x.fits.slice(0,3).map(p=>p.title).join('、'))+(x.fits.length>3?' 等 '+x.fits.length+' 件':''),x.ready.length?'已通過帶看前檢查':E(x.fits.some(p=>p.id===x.r.pid)?nextCase(x.r).note:'尚未指定符合的物件')])):'')+
+ '<p class="small">各欄物件最多列前十件、初步配對列前十五案。其餘可從銷售案件及在手委託核對。帶看、發布與聯絡需另經真人確認。</p>',true)
+ panel.classList.add('dossier')
+ $('#zonePrint').onclick=()=>printSheet('住宅商圈開發提案',overview)
+ $('#zoneAgain').onclick=()=>queryPanel(topicPhrase(run.q),true)
+ $('#zoneCampaign').onclick=()=>{try{campaignSetup(run.d,run.q.kind,'LINE',run)}catch(e){toast(e.message)}}
+}
+function pitchZone(){
+ show('行政區供需提案','<p>從已載入的公開成交資料起步。選擇行政區，或用工作表指定路段、屋齡、房數、車位及總價。</p>'+
+ '<form id="chooseZone">'+field('服務區域',select('zone',districts,'大安區'))+'<div class="toolbar"><button class="primary">分析行政區</button>'+btt('query','自訂工作表條件','outline')+btt('pitch','臺北案場半徑','link')+'</div></form>')
+ const f=$('#chooseZone')
+ f.onsubmit=e=>{e.preventDefault();try{pitchArea(queryData(fullZone(f.elements.zone.value)+' 住宅'))}catch(e){toast(e.message)}}
+}
+
+;
 // 還原與加密寫入共用驗證。舊工作區缺少新功能的欄位時沿用原資料，不補填審查或款項。
 function validateBusinessExtras(s,sets){
  const ok=v=>{if(!v)throw Error('業務資料欄位或關聯有誤')}
@@ -4730,6 +5264,7 @@ function validateBusinessExtras(s,sets){
  for(const w of jobs){
   ok(Number.isInteger(w.kind)&&partnersCatalog[w.kind]&&Number.isInteger(w.step)&&partnerSteps[w.step])
   ok(w.rid===0||sets.pipeline.has(w.rid))
+  if(w.pair!==undefined)ok(validatePair(w,sets))
   if(w.lot!==undefined)validLot(w.lot,w)
   ok(!w.zone||districts.includes(w.zone))
   ok(safeKey(w.name)&&safeKey(w.partner)&&safeKey(w.scope,140)&&closingDate(w.due)&&(!w.expires||closingDate(w.expires)))
@@ -4791,6 +5326,7 @@ function validateBusinessExtras(s,sets){
    ok(r.won&&s.props.some(p=>p.id===r.pid&&p.sold)&&r.account.net===r.net)
    for(const x of [r.account,...seq(r.accountLog,30).map(x=>x.previous)]){
     const verified=checkAccount(x)
+    ok(validateAllocation(r,x,jobs))
     for(const k of Object.keys(verified))ok(x[k]===verified[k])
    }
   }
