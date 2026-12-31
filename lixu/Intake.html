@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f25mxmlnstHQ3HFL2jqUWsiSRUxBRaF69cnWyNMzJfo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xhP1Y8ggqLJyjwLj87Fg5M3H3yQJ/xz6xrpnyt7fpTw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'; base-uri 'none'">
@@ -43,7 +43,7 @@ button,select,input,textarea{font:inherit;color:inherit;background:white;border:
 <fieldset><legend id="flexLabel">願意拿什麼來交換？</legend><div class="choices" id="flexChoices"></div></fieldset>
 <div class="extras">
 <label><span id="timingLabel">希望何時買到？</span><select name="timing"><option>30 天內</option><option>90 天內</option><option>半年內</option><option selected>先了解</option></select></label>
-<label><span>如何找到這張卡？</span><select name="channel"><option>社區內容</option><option>轉介紹</option><option>開放看屋</option><option>付費廣告</option><option selected>自然來訊</option></select></label>
+<label><span>如何找到這張卡？</span><select name="channel"><option>社區內容</option><option>轉介紹</option><option>開放看屋</option><option>付費廣告</option><option selected>自然來訊</option><option>LINE</option><option>Facebook</option><option>YouTube</option><option>講座</option></select></label>
 </div>
 <label class="agree"><input name="follow" type="checkbox">我想請顧問依這張卡給建議（選填）</label>
 <p class="note">僅記錄意願，沒有傳送或授權行銷。若想諮詢，請自行將需求卡交給信任的顧問。</p>
@@ -65,14 +65,15 @@ button,select,input,textarea{font:inherit;color:inherit;background:white;border:
 <p id="status" class="status" role="status" aria-live="polite"></p>
 </div>
 </article>
-<p class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg>只有你能決定是否分享。複製的文字和 JSON 檔包含預算與偏好，下載檔可由顧問匯入里序。關閉頁面後，這裡不會保留填寫紀錄。</p>
+<p class="hint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg>只有你能決定是否分享。複製的文字和 JSON 檔包含預算與偏好，兩種格式都能由顧問匯入里序。透過活動入口填寫時，會附上活動代碼。關閉頁面後，這裡不會保留填寫紀錄。</p>
 </div>
 </div>
 </main>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),form=$('intake')
-const channels=['社區內容','轉介紹','開放看屋','付費廣告','自然來訊']
+const channels=['社區內容','轉介紹','開放看屋','付費廣告','自然來訊','LINE','Facebook','YouTube','講座']
+const campaignTag=new URLSearchParams(location.search).get('campaign')||''
 const channel=new URLSearchParams(location.search).get('channel')
 const referrer=channels.includes(channel)?channel:'自然來訊'
 const roles={
@@ -123,11 +124,11 @@ function payload(s,d){
  if(!Object.hasOwn(roles,s)||!Object.hasOwn(roles[s].must,d.must)||!Object.hasOwn(roles[s].flex,d.flex))return null
  if(![price,area,rooms].every(Number.isInteger)||price<1||price>999999||area<1||area>99999||rooms<1||rooms>5)return null
  if(!["臺北市士林區","臺北市大同區","大安區","臺北市中山區","臺北市中正區","臺北市內湖區","臺北市文山區","臺北市北投區","松山區","信義區","臺北市南港區","臺北市萬華區","臺中市大甲區","臺中市大安區","臺中市大肚區","臺中市大里區","臺中市大雅區","臺中市中區","臺中市太平區","臺中市北屯區","臺中市北區","臺中市外埔區","臺中市石岡區","臺中市后里區","臺中市西屯區","臺中市西區","臺中市沙鹿區","臺中市和平區","臺中市東區","臺中市東勢區","臺中市南屯區","臺中市南區","臺中市烏日區","臺中市神岡區","臺中市梧棲區","臺中市清水區","臺中市新社區","臺中市潭子區","臺中市龍井區","臺中市豐原區","臺中市霧峰區","基隆市七堵區","基隆市中山區","基隆市中正區","基隆市仁愛區","基隆市安樂區","基隆市信義區","基隆市暖暖區","臺南市七股區","臺南市下營區","臺南市大內區","臺南市山上區","臺南市中西區","臺南市仁德區","臺南市六甲區","臺南市北門區","臺南市北區","臺南市左鎮區","臺南市永康區","臺南市玉井區","臺南市白河區","臺南市安平區","臺南市安定區","臺南市安南區","臺南市西港區","臺南市佳里區","臺南市官田區","臺南市東山區","臺南市東區","臺南市南化區","臺南市南區","臺南市後壁區","臺南市柳營區","臺南市將軍區","臺南市麻豆區","臺南市善化區","臺南市新化區","臺南市新市區","臺南市新營區","臺南市楠西區","臺南市學甲區","臺南市龍崎區","臺南市歸仁區","臺南市關廟區","臺南市鹽水區","高雄市三民區","高雄市大社區","高雄市大寮區","高雄市大樹區","高雄市小港區","高雄市仁武區","高雄市內門區","高雄市六龜區","高雄市左營區","高雄市永安區","高雄市田寮區","高雄市甲仙區","高雄市杉林區","高雄市那瑪夏區","高雄市岡山區","高雄市林園區","高雄市阿蓮區","高雄市前金區","高雄市前鎮區","高雄市美濃區","高雄市苓雅區","高雄市茂林區","高雄市茄萣區","高雄市桃源區","高雄市梓官區","高雄市鳥松區","高雄市湖內區","高雄市新興區","高雄市楠梓區","高雄市路竹區","高雄市鼓山區","高雄市旗山區","高雄市旗津區","高雄市鳳山區","高雄市橋頭區","高雄市燕巢區","高雄市彌陀區","高雄市鹽埕區","新北市八里區","新北市三芝區","新北市三重區","新北市三峽區","新北市土城區","新北市中和區","新北市五股區","新北市平溪區","新北市永和區","新北市石門區","新北市石碇區","新北市汐止區","新北市坪林區","新北市板橋區","新北市林口區","新北市金山區","新北市泰山區","新北市烏來區","新北市貢寮區","新北市淡水區","新北市深坑區","新北市新店區","新北市新莊區","新北市瑞芳區","新北市萬里區","新北市樹林區","新北市雙溪區","新北市蘆洲區","新北市鶯歌區","宜蘭縣三星鄉","宜蘭縣大同鄉","宜蘭縣五結鄉","宜蘭縣冬山鄉","宜蘭縣壯圍鄉","宜蘭縣宜蘭市","宜蘭縣南澳鄉","宜蘭縣員山鄉","宜蘭縣頭城鎮","宜蘭縣礁溪鄉","宜蘭縣羅東鎮","宜蘭縣蘇澳鎮","桃園市八德區","桃園市大園區","桃園市大溪區","桃園市中壢區","桃園市平鎮區","桃園市桃園區","桃園市復興區","桃園市新屋區","桃園市楊梅區","桃園市龍潭區","桃園市龜山區","桃園市蘆竹區","桃園市觀音區","嘉義市西區","嘉義市東區","新竹縣五峰鄉","新竹縣北埔鄉","新竹縣尖石鄉","新竹縣竹北市","新竹縣竹東鎮","新竹縣芎林鄉","新竹縣峨眉鄉","新竹縣湖口鄉","新竹縣新埔鎮","新竹縣新豐鄉","新竹縣橫山鄉","新竹縣關西鎮","新竹縣寶山鄉","苗栗縣三義鄉","苗栗縣三灣鄉","苗栗縣大湖鄉","苗栗縣公館鄉","苗栗縣竹南鎮","苗栗縣西湖鄉","苗栗縣卓蘭鎮","苗栗縣南庄鄉","苗栗縣後龍鎮","苗栗縣苑裡鎮","苗栗縣苗栗市","苗栗縣泰安鄉","苗栗縣通霄鎮","苗栗縣造橋鄉","苗栗縣獅潭鄉","苗栗縣銅鑼鄉","苗栗縣頭份市","苗栗縣頭屋鄉","南投縣中寮鄉","南投縣仁愛鄉","南投縣水里鄉","南投縣名間鄉","南投縣竹山鎮","南投縣信義鄉","南投縣南投市","南投縣埔里鎮","南投縣草屯鎮","南投縣國姓鄉","南投縣魚池鄉","南投縣鹿谷鄉","南投縣集集鎮","彰化縣二水鄉","彰化縣二林鎮","彰化縣大村鄉","彰化縣大城鄉","彰化縣北斗鎮","彰化縣永靖鄉","彰化縣田中鎮","彰化縣田尾鄉","彰化縣竹塘鄉","彰化縣伸港鄉","彰化縣秀水鄉","彰化縣和美鎮","彰化縣社頭鄉","彰化縣芬園鄉","彰化縣花壇鄉","彰化縣芳苑鄉","彰化縣員林市","彰化縣埔心鄉","彰化縣埔鹽鄉","彰化縣埤頭鄉","彰化縣鹿港鎮","彰化縣溪州鄉","彰化縣溪湖鎮","彰化縣彰化市","彰化縣福興鄉","彰化縣線西鄉","新竹市北區","新竹市東區","新竹市香山區","雲林縣二崙鄉","雲林縣口湖鄉","雲林縣土庫鎮","雲林縣大埤鄉","雲林縣元長鄉","雲林縣斗六市","雲林縣斗南鎮","雲林縣水林鄉","雲林縣北港鎮","雲林縣古坑鄉","雲林縣四湖鄉","雲林縣西螺鎮","雲林縣東勢鄉","雲林縣林內鄉","雲林縣虎尾鎮","雲林縣崙背鄉","雲林縣麥寮鄉","雲林縣莿桐鄉","雲林縣臺西鄉","雲林縣褒忠鄉","嘉義縣大林鎮","嘉義縣大埔鄉","嘉義縣中埔鄉","嘉義縣六腳鄉","嘉義縣太保市","嘉義縣水上鄉","嘉義縣布袋鎮","嘉義縣民雄鄉","嘉義縣朴子市","嘉義縣竹崎鄉","嘉義縣東石鄉","嘉義縣阿里山鄉","嘉義縣梅山鄉","嘉義縣鹿草鄉","嘉義縣番路鄉","嘉義縣新港鄉","嘉義縣溪口鄉","嘉義縣義竹鄉","屏東縣九如鄉","屏東縣三地門鄉","屏東縣內埔鄉","屏東縣竹田鄉","屏東縣牡丹鄉","屏東縣車城鄉","屏東縣里港鄉","屏東縣佳冬鄉","屏東縣來義鄉","屏東縣東港鎮","屏東縣枋山鄉","屏東縣枋寮鄉","屏東縣林邊鄉","屏東縣長治鄉","屏東縣南州鄉","屏東縣屏東市","屏東縣恆春鎮","屏東縣春日鄉","屏東縣崁頂鄉","屏東縣泰武鄉","屏東縣琉球鄉","屏東縣高樹鄉","屏東縣新埤鄉","屏東縣新園鄉","屏東縣獅子鄉","屏東縣萬丹鄉","屏東縣萬巒鄉","屏東縣滿州鄉","屏東縣瑪家鄉","屏東縣潮州鎮","屏東縣霧臺鄉","屏東縣麟洛鄉","屏東縣鹽埔鄉","花蓮縣玉里鎮","花蓮縣光復鄉","花蓮縣吉安鄉","花蓮縣秀林鄉","花蓮縣卓溪鄉","花蓮縣花蓮市","花蓮縣富里鄉","花蓮縣新城鄉","花蓮縣瑞穗鄉","花蓮縣萬榮鄉","花蓮縣壽豐鄉","花蓮縣鳳林鎮","花蓮縣豐濱鄉","臺東縣大武鄉","臺東縣太麻里鄉","臺東縣成功鎮","臺東縣池上鄉","臺東縣卑南鄉","臺東縣延平鄉","臺東縣東河鄉","臺東縣金峰鄉","臺東縣長濱鄉","臺東縣海端鄉","臺東縣鹿野鄉","臺東縣達仁鄉","臺東縣綠島鄉","臺東縣臺東市","臺東縣關山鎮","臺東縣蘭嶼鄉","金門縣金沙鎮","金門縣金城鎮","金門縣金湖鎮","金門縣金寧鄉","金門縣烈嶼鄉","金門縣烏坵鄉","澎湖縣七美鄉","澎湖縣白沙鄉","澎湖縣西嶼鄉","澎湖縣馬公市","澎湖縣望安鄉","澎湖縣湖西鄉","連江縣北竿鄉","連江縣東引鄉","連江縣南竿鄉","連江縣莒光鄉"].includes(d.district)||!['30 天內','90 天內','半年內','先了解'].includes(d.timing)||!channels.includes(d.channel))return null
- return {version:1,side:s,district:d.district,price,rooms,area,timing:d.timing,must:d.must,flex:d.flex,follow:d.follow===true,channel:d.channel}
+ return {version:1,side:s,district:d.district,price,rooms,area,timing:d.timing,must:d.must,flex:d.flex,follow:d.follow===true,channel:d.channel,...(/^LX-[A-F0-9]{10}$/.test(campaignTag)&&d.channel===referrer?{campaign:campaignTag}:{})}
 }
 function card(d){
  const buy=d.side==='買方'
- return ['里序｜'+d.side+'需求卡',(['大安區','信義區','松山區'].includes(d.district)?'臺北市':'')+d.district+' · '+d.rooms+' 房 · '+(buy?'至少 ':'')+d.area+' 坪（不含車位）',(buy?'預算上限 ':'期望售價 ')+fmt(d.price)+' 萬元（不含車位）','時程｜'+d.timing,(buy?'要守住｜':'主要卡點｜')+d.must,'取捨｜'+d.flex,'來源｜'+d.channel,'顧問建議｜'+(d.follow?'希望收到':'暫不需要'),'本卡僅表達偏好，不屬刊登、委託或行銷授權。'].join('\n')
+ return ['里序｜'+d.side+'需求卡',(['大安區','信義區','松山區'].includes(d.district)?'臺北市':'')+d.district+' · '+d.rooms+' 房 · '+(buy?'至少 ':'')+d.area+' 坪（不含車位）',(buy?'預算上限 ':'期望售價 ')+fmt(d.price)+' 萬元（不含車位）','時程｜'+d.timing,(buy?'要守住｜':'主要卡點｜')+d.must,'取捨｜'+d.flex,'來源｜'+d.channel,'顧問建議｜'+(d.follow?'希望收到':'暫不需要'),'本卡僅表達偏好，不屬刊登、委託或行銷授權。',...(d.campaign?['活動｜'+d.campaign]:[])].join('\n')
 }
 function choose(s){
  side=s
@@ -180,5 +181,5 @@ $('download').onclick=()=>{
  a.href=URL.createObjectURL(blob);a.download='里序-'+side+'需求卡.json';document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(a.href),10000);txt('status','已請瀏覽器下載需求卡。若要請顧問協助，請自行交付檔案。')
 }
-choose('買方')
+choose(new URLSearchParams(location.search).get('side')==='屋主'?'屋主':'買方')
 </script></body></html>

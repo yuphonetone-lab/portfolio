@@ -3,28 +3,68 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f6f6f1;color:#203432;font:16px/1.85 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}a{color:#066152;text-underline-offset:.25em;text-decoration-color:#79afa3}a:hover{color:#a14121}main{width:min(1130px,94%);margin:0 auto;display:grid;grid-template-columns:213px minmax(0,1fr);gap:44px;align-items:start}aside{position:sticky;top:30px;margin-top:18px;max-height:94vh;overflow:auto}aside b{display:block;font-size:23px;letter-spacing:.05em;color:#0b5448;border-bottom:1px solid #bfcfc9;padding-bottom:18px;margin-bottom:18px}aside a{display:block;text-decoration:none;padding:8px 0;color:#425853;font-size:15px}aside .cta{margin-top:23px;background:#0c5648;padding:11px 16px;color:white;border-radius:7px;text-align:center;font-weight:600}aside .cta:hover{background:#103933;color:white}article{min-width:0;background:white;padding:0 clamp(24px,4vw,58px);margin:26px 0 80px;border:1px solid #dfe4df}
 section{padding:42px 0;border-bottom:1px solid #d4dfda}h1,h2,h3,p{margin:0}h1{font-size:38px;letter-spacing:.015em;line-height:1.35;color:#0a483d}h2{font-size:27px;color:#0a483d;line-height:1.5;margin-bottom:17px}h3{font-size:19px;color:#0b584b;margin:25px 0 8px}p{margin:12px 0}ul,ol{padding-left:1.38em}li{margin:10px 0}li::marker{color:#0d6755;font-weight:700}.small,small{color:#566967;font-size:14px;line-height:1.75}.lead{font-size:21px;line-height:1.65;font-weight:600;margin:25px 0 15px}.take{background:#eaf3ed;color:#173e34;padding:19px 22px;border-radius:9px;margin:20px 0}.warn{color:#89421e;background:#fff3e5}table{font-size:15px;width:100%;border-collapse:collapse;line-height:1.68}td,th{padding:12px 11px;border-bottom:1px solid #dbe4df;text-align:left;vertical-align:top}td:first-child{font-weight:600;color:#0b5548}th{color:#3d514b;font-weight:600;background:#f0f4f0;white-space:nowrap}tr:last-of-type td{border-bottom:0}.scroll{overflow:auto;margin:16px 0}.wide{min-width:625px}.numeric td,.numeric th{text-align:right;white-space:nowrap}.numeric td:first-child,.numeric th:first-child{text-align:left}.numeric .base{background:#e9f2ed}.numeric b{color:#9c361d}.case{background:#0d473e;color:white;padding:21px 24px;border-radius:10px}.case a{color:#c7ead8}.case b{font-size:20px}.case p{color:#e2eee6;font-size:15px}.case p:last-child{margin-bottom:0}code{font-family:Consolas,monospace;font-size:.91em;background:#f0f4f0;padding:.05em .28em;overflow-wrap:anywhere}summary{cursor:pointer;color:#075a4a;font-weight:700}strong{color:#0b5145}.jump a{white-space:nowrap}.jump td:first-child{width:19%}.jump td:nth-child(2){width:44%}.end{font-size:14px;color:#52615c;padding:18px 0 26px}button{padding:9px 0;background:none;border:0;color:#3a6159;font:inherit;font-size:14px;cursor:pointer}
 @media(max-width:900px){main{display:block;width:100%}aside{position:static;margin:15px 18px}aside a{display:inline-block;margin-right:16px;padding:3px 0}aside b{font-size:19px;margin:0 0 8px;padding:0 0 8px}aside .cta{padding:6px 12px;margin-top:8px}article{margin:0;padding:0 19px}section{padding:30px 0}h1{font-size:30px}h2{font-size:24px}.lead{font-size:19px}th,td{padding:9px 7px}.scroll{font-size:14px}.jump td:first-child{width:auto}.jump td:nth-child(2){width:auto}.jump td{font-size:14px}.case,.take{padding:16px}body{font-size:15px}}
+.case code{color:#132f2c;background:#e2f2ec;border-radius:3px}.jump td:first-child{min-width:104px}.jump a{display:inline-block}#changes .take a{display:inline-block;margin:.16em 0}
+@media screen and (max-width:690px){
+ :is(#changes,#evidence) table,:is(#changes,#evidence) tbody,:is(#changes,#evidence) tr,:is(#changes,#evidence) td{display:block;min-width:0;width:auto}
+ :is(#changes,#evidence) thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ :is(#changes,#evidence) tr{border-bottom:1px solid #ccdcd6;padding:12px 0}
+ :is(#changes,#evidence) td{border:none;padding:5px 0;font-size:15px}
+ :is(#changes,#evidence) td:first-child{color:#0b5548;font-size:17px}
+ #changes td:first-child br{display:none}#changes td:first-child{display:flex;gap:12px;flex-wrap:wrap}
+ #changes td:nth-child(2):before{content:"原有基礎與缺口"}#changes td:nth-child(3):before{content:"新版操作"}#changes td:nth-child(4):before{content:"需要真人判斷"}
+ #changes td:not(:first-child):before{display:block;font-size:13px;color:#177361;font-weight:650;margin-bottom:3px}
+ #changes td:nth-child(3){background:#f0f7f4;border-radius:7px;padding:10px;margin:5px 0}
+ #evidence td:last-child{color:#0d564a;border-left:3px solid #bad9ce;padding-left:10px}
+ .jump td a{padding:3px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{@page{size:A4;margin:14mm 15mm}*{print-color-adjust:exact}body{font-size:10pt;line-height:1.53;background:white}main{display:block;width:100%}aside{display:none}article{margin:0;padding:0;border:0}section{break-before:page;padding:0;border:0}section:first-child{break-before:auto}table{font-size:9.5pt;line-height:1.5}tr,.take,.case{break-inside:avoid}th,td{padding:7px}h1{font-size:24pt}h2{font-size:19pt;margin-bottom:10px}h3{font-size:13pt;margin:15px 0 5px}.lead{font-size:13pt}.small,.case p,.end{font-size:9pt}.scroll{overflow:visible}li,p{margin:7px 0}.take,.case{padding:12px 16px;margin:12px 0}.wide{min-width:0}}
 </style></head><body><main><aside><b>里序　研究筆記</b>
-<a href="#evidence">影片內容與證據</a><a href="#plan">雙向獲客策略</a><a href="#process">銷售工作流程</a><a href="#agents">團隊與專案分工</a><a href="#scripts">實用邀約與回訪</a><a href="#workflow">原片的六種職能</a><a href="#finance">一年要成交幾件</a><a href="#legal">開業與資料限制</a><a href="#sources">平台資料與授權</a><a href="#build">App 技術設計</a><a href="#pilot">試辦與合作決策</a>
+<a href="#evidence">影片內容與證據</a><a href="#changes">舊版缺口與新版操作</a><a href="#plan">雙向獲客策略</a><a href="#process">銷售工作流程</a><a href="#agents">團隊與專案分工</a><a href="#scripts">實用邀約與回訪</a><a href="#finance">一年要成交幾件</a><a href="#legal">開業與資料限制</a><a href="#sources">平台資料與授權</a><a href="#build">App 技術設計</a><a href="#pilot">試辦與合作決策</a>
 <a class="cta" href="index.html">開啟房仲工作台</a><button id="print">列印或另存 PDF</button></aside><article>
-<section id="evidence"><h1>一人房仲公司可行嗎？</h1>
-<p class="small">2026 年 12 月 31 日 ｜ 台灣成屋買賣仲介 ｜ 影片查核、營運試算與產品設計</p>
+<section id="evidence"><h1>一人房仲公司，從獲客到收款</h1>
+<p class="small">2026 年 12 月 31 日 ｜ 台灣成屋交易與土地初篩 ｜ 影片查核、營運試算與產品設計</p>
 <p class="lead">如果已有經紀人資格、穩定案源和客戶，一人能把查資料、做提案、排回訪的時間壓下來。若缺的是委託與信任，先別把錢花在六套 AI 上。</p>
 <p>這場直播同時介紹 MyGo 的資料工具與合作模式。服務能否複製，取決於三件事。第一，哪些資料可以合法查詢和保存。第二，誰提供案件、談判、帶看和成交支援。第三，扣完聯賣與平台分潤後，錢何時會入帳。</p>
 <h3>回到你貼的那一場</h3>
-<p>我核對了<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ">小薇愛買房 Jill Loves Houses 的指定直播</a>、完整說明欄及多個回看畫面。先抽看直播，隔日再查核 2 小時 34 分 12 秒的回放。當時無可用字幕，以下依畫面抽查與簡介整理，並非全片逐字轉錄。時間從當時的直播起點算起，日後若剪輯可能移動。</p>
-<div class="scroll"><table class="jump"><thead><tr><th>回看位置</th><th>原片畫面</th><th>判讀</th></tr></thead><tbody>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=732s">12:12</a> 至 <a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=2222s">37:02</a></td><td>白板分列買方、賣方、自媒體、人脈及物件等關係。</td><td>經營客源仍是核心，不能從板書數字推估成交率。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=2599s">43:19</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=2974s">49:34</a></td><td>先展示 MyGo 商學苑的活動列表，再切到 MyGoBigData 產品首頁。</td><td>合作體系與資料產品要分開確認權利和價格。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=3119s">51:59</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=3348s">55:48</a></td><td>地圖有彩色區域、左側篩選欄和多個綠色聚合點。</td><td>可重做地圖和篩選，圖資、更新和查詢權需另取得。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=3570s">59:30</a></td><td>查詢清單列有部分遮蔽的身分欄位及分析按鈕。</td><td>畫面能查到資料，不代表可匯出、擴充名單或直接行銷。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=3948s">1:05:48</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=4110s">1:08:30</a></td><td>「商機組合」有多種查詢範本。選定臺北市中山區後，顯示符合 32 筆，還能按面積級距篩選。</td><td>32 筆是當次條件結果。賣方意願、聯絡權限和成交可能性仍待查。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=5553s">1:32:33</a></td><td>AI 對話與試算表並列，提示提到 MyGoBigData MCP。</td><td>可見對話與資料處理。畫面無法證明端點可公開存取或結果已核實。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=7401s">2:03:21</a></td><td>白板將 FB、LINE 等管道連向後續接觸。</td><td>可從每個來源追到需求確認、帶看與實收，正好檢驗獲客是否有效。</td></tr>
-<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&t=8326s">2:18:46</a></td><td>板書把每月 5,000 元和 MCP 並列，另有廣告費字樣。</td><td>未確認方案、期間、含稅與點數，不能直接視為正式報價。以此為情境，若原預算未包含，每年再加 6 萬元。</td></tr>
+<p><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ">小薇愛買房 Jill Loves Houses 指定回放</a>長 2 小時 34 分 12 秒。查核時未提供可用字幕或逐字稿。下表按時段抽查畫面，搭配說明欄與<a href="https://www.mygo.com/pe/events/t/1">主辦方講座資料</a>整理，未逐句核實完整口述。右欄是里序的操作建議，時間可能隨影片剪輯改變。</p>
+<div class="scroll"><table class="jump"><thead><tr><th>回看位置</th><th>原片畫面</th><th>對工作的意義</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=239s">03:59</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=583s">09:43</a></td><td>開場桌面與白板，出現客戶及比例。</td><td>只將板書當作討論脈絡，實際轉換率由自己追蹤。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=732s">12:12</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=1405s">23:25</a></td><td>買方、賣方、客戶、個人品牌和自媒體的關聯。</td><td>每個內容主題配置來源碼。評估指標從觸及追到回款。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=2037s">33:57</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=2222s">37:02</a></td><td>白板連起買方、好物件、人脈與案件。</td><td>需求先行，記下必需和可讓步的條件。查無物件也留下下一步。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=2397s">39:57</a></td><td>土地、資金、合建及委建等合作討論。</td><td>合作要記角色、授權及履約日。不能從板書推定承諾。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=2599s">43:19</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=2768s">46:08</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=2974s">49:34</a></td><td>商學苑活動、家族資產管理辦公室與 MyGoBigData 首頁。</td><td>把教育、專業轉介、聯賣和資料服務分開核對權利及費用。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=3119s">51:59</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=3348s">55:48</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=3803s">1:03:23</a></td><td>彩色地圖圖層、篩選欄與聚合點。</td><td>里序以縣市統計往下查行政區。圖層不代表權屬或可聯絡對象。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=3570s">59:30</a></td><td>查詢結果有遮蔽的身分欄位及分析按鈕。</td><td>資料使用範圍與行銷聯絡必須分開核實。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=3948s">1:05:48</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=4110s">1:08:30</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=4337s">1:12:17</a></td><td>商機組合可按地區及面積篩選，畫面中的中山區查詢曾顯示 32 筆。</td><td>影像中的筆數只對應當次資料和條件。里序範例使用另一批公開成交。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=4626s">1:17:06</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=4991s">1:23:11</a></td><td>都市計畫查詢，接著回到白板。</td><td>逐項記查詢出處、日期和矛盾。申報時分區不能代替現行使用管制。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=5285s">1:28:05</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=5553s">1:32:33</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=5950s">1:39:10</a></td><td>ChatGPT、提及 MyGoBigData MCP 的對話及土地資料試算表。</td><td>把可核對的結果交給人員。商業服務端點與授權無法從投影畫面取得。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=6309s">1:45:09</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=6865s">1:54:25</a></td><td>白板提到簽合約，之後進入問答畫面。</td><td>在派工、帶看、出價與簽約之間設覆核點，保留授權與文件依據。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=7170s">1:59:30</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=7401s">2:03:21</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=7441s">2:04:01</a></td><td>廣告、Facebook 和 LINE 的接觸路徑。</td><td>一張活動需求卡連回第一來源，由顧客選擇是否請顧問提供建議。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=7715s">2:08:35</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=8118s">2:15:18</a></td><td>馬來西亞建案影像及平面圖，之後切至講座內容。</td><td>海外轉介另記所在地、幣別與合作權限，避免套用台灣成屋資料。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=8326s">2:18:46</a></td><td>板書把 5,000 元和 MCP 並列，另提廣告費。</td><td>方案、點數與稅費待業者報價。若假設月費增加 5,000 元，每年會多支出 6 萬元。</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=8696s">2:24:56</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=8990s">2:29:50</a>、<a href="https://www.youtube.com/watch?v=JLj5dccYWPQ&amp;t=9197s">2:33:17</a></td><td>YouTube Shorts 影片格與尾段結束畫面。</td><td>每次發片後分開記實際成效和成本，下一輪用需求品質和實收比較。</td></tr>
 
 </tbody></table></div>
-<div class="take"><strong>這場直播賣的是什麼？</strong> 說明欄列了商機資料採購、國內外新案合作、國內代開發、成屋聯賣、家族資產管理及行銷公關外包，還涉及加盟。這些支援需要人與契約。<a href="https://www.mygo.com/pe/event/seq/101103">同名官方講座</a>也把取得委託、談判及成交留給經營者。未取得正式報價、個案結算單或長期成交紀錄，無從驗證獲利承諾。</div>
+<div class="take"><strong>還有哪些外部服務？</strong> 說明欄列了商機資料採購、國內外新案合作、國內代開發、成屋聯賣、家族資產管理及行銷公關外包，還涉及加盟。這些支援需要人與契約。<a href="https://www.mygo.com/pe/events/t/1">同名官方講座</a>也把取得委託、談判及成交留給經營者。未取得正式報價、個案結算單或長期成交紀錄，無從驗證獲利承諾。</div>
+</section>
+<section id="changes"><span id="workflow"></span><h2>從影片到工作台，六項分工補了什麼？</h2>
+<p class="lead">保留原有的實價比對、交易文件與真人覆核。這次把前端獲客、合作管理和最後一筆收款接到同一個案件。以下是依說明欄六種職能設計的里序流程。</p>
+<div class="take"><strong>直接試用</strong>　<a href="index.html?demo=1&amp;guide=1">跟著影片操作 11 個步驟</a>　<a href="index.html?demo=1&amp;case=1">看買方案件</a>　<a href="index.html?demo=1&amp;sheet=homes">查住宅</a>　<a href="index.html?demo=1&amp;sheet=plots">查土地</a>　<a href="#mcp">連接自己的 AI 工具</a></div>
+<div class="scroll"><table class="wide"><thead><tr><th>職能與分工</th><th>舊版優點與缺口</th><th>現在可以做的工作</th><th>真人要做的判斷</th></tr></thead><tbody>
+<tr><td><span>商機開發</span><br><small>方晴、顧言</small></td><td>能整理授權線索，地圖僅有局部示意，查詢後難追蹤異動。</td><td>從全台縣市看住宅、土地與自有供需，往下選區域。保存商機組合，和下一批比較新增、調價及移出。</td><td>核對資料來源、有效日、重刊與聯絡依據。移出不代表已成交。</td></tr>
+<tr><td><span>產權調查</span><br><small>郭界、杜真</small></td><td>已有四項權利核對，缺乏分區、災害、異常與複查線索。</td><td>參考 <a href="https://www.mygobigdata.com/mcp#faq">MyGo 公開工具目錄</a>整理 18 類查證，記出處、異常及複查日。</td><td>取用有授權的最新正本，處理矛盾與期限。工具目錄不含私人資料權限。</td></tr>
+<tr><td><span>行情分析</span><br><small>陸謙</small></td><td>住宅已有可比價格，土地與跨批次製表不足。</td><td>在房地工作表按句型查詢、核對明細、匯出 CSV、交辦查證。另附四個本機 MCP 工具。</td><td>區分已成交和在售。查不到同路段時，查屋況與同棟證據，再談價金。</td></tr>
+<tr><td><span>配對銷售</span><br><small>林知、許合、溫言</small></td><td>能試算兩套出價，未逐屋記錄買方的必要條件。</td><td>依物件核實必要條件，資料改變會重新檢查。案件總覽集中查看阻礙、工作與下一步。</td><td>補足未知條件、履約文件和貸款依據。每次改價或換屋須再核對。</td></tr>
+<tr><td><span>廣告行銷</span><br><small>何映、沈安</small></td><td>有文字稿與匿名需求卡，缺少版本、內容成效及下架追蹤。</td><td>為社群、短影音、講座與 LINE 留底稿，連回來源成效。物件廣告另記審核、實際刊登及下架。</td><td>自行確認內容、簽章與通路。客戶交回卡片後再核對同意範圍。</td></tr>
+<tr><td><span>業務秘書</span><br><small>周衡、程行、葉庭、邱寧</small></td><td>七日清單與交屋追蹤分開，難以快速向屋主說明。</td><td>依案派工、追蹤交付、待補文件與回訪。屋主週報整理近七天帶看、當下配對和建議。</td><td>確認時程及敏感資訊後再分享，真人完成帶看、協商、簽約及點交。</td></tr>
+<tr><td><span>經營者</span><br><small>羅盈、江禾</small></td><td>有年度試算，缺少合作驗收、分次收款與最差情境。</td><td>另列六類外部合作，核對授權、交付與款項。對照零成交、少兩件、延遲入帳及工具加價的現金缺口。</td><td>確認合約和對帳單。已簽約、已入帳及可支配現金分別核實。</td></tr>
+</tbody></table></div>
+<div class="case"><b>三分鐘演練　林小姐選哪個交屋日？</b><p>開啟<a href="index.html?demo=1&amp;case=1">林小姐的案件總覽</a>，檢查待補項目，再開「出價比較」帶入練習數字。假設有現金 1,000 萬元，貸款 2,250 萬元，另留費用 50 萬元。</p><p>甲案 3,280 萬元，現金還差 80 萬元。乙案 3,150 萬元，餘 50 萬元，但晚 61 天交屋。先核對這兩個月的居住安排、銀行核貸條件和產權，再決定是否正式出價。練習數字只用來說明流程。</p></div>
+<h3>哪些數字是真的</h3>
+<p>練習區的 12 件物件、客戶、格局與點位均為虛構。縣市統計與工作表使用<a href="https://data.gov.tw/dataset/18703">內政部地政司 2026 年前三季發布的實價批次資料</a>及<a href="https://data.gov.tw/dataset/25119">12 月下載的本期批次</a>，按<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>整理。22 縣市共讀取 235,521 筆，保留 29,870 筆住宅房地交易，涵蓋 21 縣市，最晚交易日期為 2026 年 11 月 30 日。連江縣無符合的住宅紀錄。另保留全 22 縣市土地 12,772 筆，最晚交易日期為 12 月 8 日。批次不連續，不能推論市占或全市場漲跌。</p>
+<p class="small">住宅保留路段，排除有備註、無法拆分車位等交易。比價再限定近 365 天、同區同類、面積差 25% 內、屋齡差 10 年內，優先用至少三筆同路段案例。同區可比不足三筆不報中位數。土地取可辨分區及單價、無備註、交易筆數為單一土地且無建物和車位的紀錄，只呈現地段，仍須查持分及現行用途。</p>
+<p class="small">資料中心可載入內政部買賣 ZIP 或縣市買賣主檔，例如 A_lvr_land_A.csv。一次至多 60 份，合計 128 MB 內。選取同縣市多期資料會合併去重。住宅與土地分別替換有合格樣本的整個縣市，其他縣市恢復內建值，只在本分頁生效。若只選一期，可比紀錄可能變少。</p>
 </section>
 <section id="plan"><h2>先賣一次有用的判斷，再談委託</h2>
 <p class="lead">選一個熟悉的微商圈，替買方找出「值得跑一趟的三間房」，替屋主確認「什麼條件真的會讓買方出價」。兩邊的回饋都用來改進下一次選案。</p>
@@ -38,7 +78,7 @@ section{padding:42px 0;border-bottom:1px solid #d4dfda}h1,h2,h3,p{margin:0}h1{fo
 <h3>創造屋主願意回應的理由</h3>
 <p>每週把「已確認、仍在找、沒有適合委託」的買方依區域整理。先問缺口出在價格、格局、樓層或交屋日。若有數組卡在同一條件，就寫一份不暴露個人的選屋分析，邀請有興趣的屋主主動試算。切勿把資料庫筆數說成真實買方。</p>
 <p>屋主可選「集中帶看」、「保留議價空間」或「先整理再曝光」。第一次諮詢先提供三個可比案例、預計工作表和可能影響淨收的項目。沒有足夠的比較資料就明說，對委託的要求排在有用的回答之後。</p>
-<div class="take"><strong>低壓的交換方式</strong>　入口頁不收姓名、電話或門牌，先顯示建議。顧客若願意，自己把需求卡交給顧問。顧問在工作台匯入，核實是否同一人及可聯絡範圍。連結目前是本機檔案，正式對外需另行部署入口並加入公司告知。</div></section>
+<div class="take"><strong>低壓的交換方式</strong>　入口頁不收姓名、電話或門牌，先顯示建議。顧客若願意，自己把需求卡交給顧問。顧問在工作台匯入，核實是否同一人及可聯絡範圍。可先用<a href="Intake.html">線上需求入口</a>，正式對外請提供公司告知、回傳和撤回方式。</div></section>
 <section id="process"><h2>一筆案件從首次接觸到轉介紹</h2>
 <p>下表是建議的服務時限和交付標準。先釐清雙方各自要做的決定，再安排跟進，避免每一次聯絡都只問「還有考慮嗎」。</p>
 <div class="scroll"><table class="wide"><thead><tr><th>時點</th><th>主責與行動</th><th>真人查核後才推進</th></tr></thead><tbody>
@@ -71,21 +111,7 @@ C【　】萬，有電梯，管理費每月【　】元。<br>
 <p>【稱呼】您好，水電和管理費交接都順利嗎？有遺漏請告訴我。若朋友也在信義安和找房，歡迎把這段轉給他。他可以直接傳「兩房比較」給我，索取看屋比較表。不用提供朋友的姓名或電話。</p>
 <div class="take"><strong>行銷訊息請附上落款與免費拒收方式。</strong>【加盟品牌，如適用】｜【公司或商號登記全名】｜【姓名及聯絡方式】。如不想再收到房屋推薦，請在 LINE 回覆「停止」，我會立即停止行銷。</div>
 </section>
-<section id="workflow"><h2>影片中的六種職能，如何分給團隊</h2>
-<p>以下按影片說明欄的六種職能反推。右兩欄是設計方案。原片可確認地圖和資料篩選，現有證據不足以證實六個代理會在無人監督下完成整筆交易。</p>
-<div class="scroll"><table class="wide"><thead><tr><th>分工</th><th>原型已可操作</th><th>正式產品如何做</th><th>通過條件</th></tr></thead><tbody>
-<tr><td>商機開發</td><td>依區域、預算、坪數、委託與缺件篩選示範物件。</td><td>自有物件接授權圖層，查詢結果附來源與時間。</td><td>每筆能說出命中原因，未授權不查。</td></tr>
-<tr><td>產權調查</td><td>標示部、所有權、他項及限制登記的人工核對清單。</td><td>核准調閱後抽取欄位與原文頁碼，標記過期或缺漏。</td><td>需專人比對最新文件，不能自動判定無負擔。</td></tr>
-<tr><td>行情分析</td><td>用公開成交資料算每坪開價、可比案例中位數與價差。</td><td>依小區、樓層、屋齡、車位與特殊交易改善樣本。</td><td>顯示樣本及排除理由，缺資料時停止推估。</td></tr>
-<tr><td>配對銷售</td><td>買方硬條件比對，產生含預算差額的內部提案。</td><td>模型將對話轉為需求，數字交給程式算，買方確認後存檔。</td><td>有效委託且允許聯絡，不能自行放寬預算。</td></tr>
-<tr><td>廣告行銷</td><td>有委託才產生文字範本，可編修及複製內部稿。</td><td>以核實欄位生成文案，保存版本、簽章證明、通路及下架狀態。</td><td>未簽章不得發布，修改內容須重新審核。</td></tr>
-<tr><td>業務秘書</td><td>排回訪、勾完成、列出七日內到期的委託和待辦。</td><td>排程服務處理回訪、逾期和失效通知，記錄處理結果。</td><td>同一事件只建一次任務，拒收立即封鎖行銷。</td></tr>
-</tbody></table></div>
-<div class="case"><b>自己走一遍「安和靜巷三房」</b><p>開啟<a href="index.html">里序工作台</a>，先開啟獨立練習區，再進「工作助理」選這件虛構物件。開價 3,280 萬、34.6 坪，每坪約 94.8 萬。以查核日為準，14 筆同區比較案例（同路段 0 筆）的每坪中位數為 87.1 萬，開價高約 8.8%。</p><p>有兩組買方符合條件，但他項及限制登記尚待查。先點「查核」，再從「客戶配對」選林小姐擬提案、排回訪。改選「民生樹海兩房」，查看無委託時如何擋下文案。最後試試「產生 AI 提示詞」，它會跳過案名、路段及買方代稱，不會自動上傳。</p></div>
-<h3>哪些數字是真的</h3>
-<p>僅在獨立練習區提供的 12 件物件、買方、格局和地圖點位均為虛構。內建行情取自<a href="https://data.gov.tw/dataset/18703">內政部地政司 2026 年前三季發布的實價批次資料</a>，按<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>整理。另含<a href="https://data.gov.tw/dataset/25119">12 月下載的本期批次</a>。22 縣市共讀取 235,521 筆，保留 29,870 筆住宅房地交易，涵蓋 21 縣市。連江縣無符合樣本。各期分別保留 8,596、9,713、10,455、1,106 筆。交易日期最晚為 2026 年 11 月 30 日。資料非逐月完整，不能用來推算市占、完整成交量或漲跌幅。發布季與實際交易日期可能不同。</p>
-<p class="small">保留路段，排除非空備註和無法拆分車位的交易等。比價再限定最近 365 天、同區同類、面積差 25% 內、交易時屋齡差 10 年內。少於三筆不顯示中位數，隨日期推移樣本會減少。屬保守初篩，區內地段和樓層差仍大，不能據此斷定開價過高。可在資料中心改載<a href="https://data.gov.tw/dataset/25119">最新買賣 CSV</a>，當次替換臺北市大安、信義、松山三區。全台更新方式見系統包內手冊。</p>
-</section>
+
 <section id="finance"><h2>每年要成交幾件，才撐得住？</h2>
 <p>以下是可修改的經營假設，並非直播報價、MyGo 抽成或全台平均值。全部以新台幣計，成交按年均勻排程，假設沒有期初應收。可在工作台的「營運試算」改成自己的條件。</p>
 <div class="take"><strong>一件貢獻 19.6 萬元。</strong> 1,800 萬成交價 × 全案實收 2% × 公司自留 60% ＝ 21.6 萬元。再扣每件 2 萬元變動支出。每月固定支出 4 萬，全年 48 萬，營業打平需 3 件。再加業主每月提領 5 萬，全年合計 108 萬，須 6 件才足以支應。</div>
@@ -140,8 +166,8 @@ C【　】萬，有電梯，管理費每月【　】元。<br>
 <p class="small">客戶資料依<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?Pcode=I0050021">個資法第 8、9、19、20 條</a>核對來源、合法依據、告知與使用目的。<a href="https://www.pdpc.gov.tw/News_Content/102/1089/">公開資料仍有利用限制</a>。行銷須表明公司或商號，加盟另列品牌，提供免費拒收方式。拒收立即停發，參與聯賣時<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060136">七日內通知聯賣業者</a>。</p>
 </section>
 <section id="build"><h2>把分工落成可運作的系統</h2>
-<p>先用同一份資料、不同職務權限及明確的交接條件。每個角色收到案件代碼、階段、當次必要事實與任務，輸出依據、未知項目、建議動作及下一位覆核者。資料更新後，舊建議須重算或撤回。</p>
-<div class="case"><b>試跑一筆派工</b><p>開啟<a href="index.html?demo=1">營業中心獨立練習區</a>。示範買方林小姐已到配對階段，按「派工」會建立九項內部工作。重按不會重複產生同一待審項。點杜真的「覆核」，輸入「補查他項權利，完成前不對外提案」，勾選同步建立待辦。到「案件追蹤」查看結果。</p><p>「確認結案」只關閉該項內部工作。要推進銷售階段，回到「銷售案件」按「進度」，檢查物件、回饋及證據。這兩種完成狀態刻意分開。</p></div>
+<p>16 個角色共用同一份案件紀錄，依工作階段分派，真人負責確認和交接。每個角色收到案件代碼、階段、當次必要事實與任務，輸出依據、未知項目、建議動作及下一位覆核者。資料更新後，舊建議須重算或撤回。</p>
+<div class="case"><b>試跑一筆派工</b><p>開啟<a href="index.html?demo=1">營業中心獨立練習區</a>。示範買方林小姐已到配對階段，在尚未派工的案例按「派工」，會依當下條件建立多項內部工作。重按不會重複產生同一待審項。點杜真的「覆核」，輸入「補查他項權利，完成前不對外提案」，勾選同步建立待辦。到「案件追蹤」查看結果。</p><p>「確認結案」只關閉該項內部工作。要推進銷售階段，回到「銷售案件」按「進度」，檢查物件、回饋及證據。這兩種完成狀態刻意分開。</p></div>
 <h3>從需求到交屋的操作路徑</h3>
 <ol><li>用 HTTPS 網頁版時，第一次請在自己的瀏覽器建立保險箱。先備份再換裝置，換瀏覽器請建立新的保險箱後還原。每次工作結束記得鎖定。單檔版與服務版的資料彼此獨立。</li>
 <li>選「主動開發」，選地區、房型，依有足夠案例的路段產生社區選題。把帶有來源參數的需求卡給主動詢問的客戶，答完由客戶自行交回。匯入後再核對目的、聯絡意願與記錄編號。</li>
@@ -154,13 +180,18 @@ C【　】萬，有電梯，管理費每月【　】元。<br>
 <p>第一步請承辦核實總價與權狀是否含車位、實際登記用途、管理修繕及同棟成交。若買方仍有意願，分別談「價格維持，交屋前完成約定修繕」和「以書面估價調整價金，列清點交範圍」。若短期內找不到同棟證據，就暫不提出精確目標價。<a href="https://buy.yungching.com.tw/">永慶公開頁面</a>另見辦公、店面與住宅混列，這次未取得同條件可核對的第二站物件，故未計入。</p></div>
 <h3>系統邊界</h3>
 <div class="scroll"><table class="wide"><thead><tr><th>元件</th><th>已交付</th><th>正式商用前要補齊</th></tr></thead><tbody>
-<tr><td>顧客入口</td><td>買賣方情境選擇、即時計算、來源參數、下載需求卡，手動匯入並確認。</td><td>獨立公開站、公司身分及告知、同意證據、防濫用、撤回管道。顧客區不可接觸內部案件。</td></tr>
+<tr><td>顧客入口</td><td>買賣方情境選擇、即時計算、來源參數、下載需求卡，手動匯入並確認。</td><td>獨立公司網域、身分及告知、同意證據、防濫用與撤回管道。顧客區不可接觸內部案件。</td></tr>
 <tr><td>案件資料</td><td>HTTPS 網頁版以密碼在本瀏覽器加密保存，單檔模式使用未加密瀏覽器儲存。本機服務另有隨機登入碼、加密檔案、上一版備份與版本衝突檢查。</td><td>多使用者權限、裝置控管、備份復原演練、案件隔離、不可任意改寫的稽核紀錄與留存政策。</td></tr>
-<tr><td>多角色作業</td><td>依階段派工，規則先計算，逐項人工審閱，選配本機 Ollama 補充建議。</td><td>先做歷史資料盲測、按職務決定可用工具；錯誤、缺漏與無權限分開記錄。付費查詢前顯示金額並確認。</td></tr>
-<tr><td>外部工具</td><td>公開成交檔可換期。外部線索讀取授權檔案，未直連私有資料庫。示意地圖不做精準定位。</td><td>洽簽 MCP 權限或合法替代資料源，授權地圖與定位。LINE 官方帳號另設簽章驗證、拒收攔截及人工核准。</td></tr>
+<tr><td>多角色作業</td><td>依階段派工，規則先計算，逐項人工審閱，選配本機 Ollama 補充建議。</td><td>先做歷史資料盲測、按職務決定可用工具。錯誤、缺漏與無權限分開記錄。付費查詢前顯示金額並確認。</td></tr>
+<tr><td>外部工具</td><td>可載入官方買賣 ZIP 和授權檔，另有本機 MCP。縣市地圖用於統計，練習點位均為虛構。</td><td>洽簽 MCP 權限或合法替代資料源，授權地圖與定位。LINE 官方帳號另設簽章驗證、拒收攔截及人工核准。</td></tr>
 </tbody></table></div>
+<h3 id="mcp">讓自己的 AI 查公開成交</h3>
+<div class="case"><b>先試網頁，或用自己的桌面工具呼叫</b>
+<p>開啟<a href="index.html?demo=1&amp;sheet=plots">土地查詢</a>，用「桃園市中壢區 土地 50 到 150 坪」核對資料日期與結果。若有支援 <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/transports">MCP stdio</a> 的桌面程式，可<a href="./Lixu-MCP.zip" download>下載里序本機查詢工具包</a>，完整解壓後依 MCP.md 設定。</p>
+<ol><li>安裝 Node.js 22.15 以上，在解壓後的目錄執行 <code>node --test test-mcp.cjs</code>。</li><li>客戶端選 stdio，執行檔填 <code>node</code>，參數填 <code>lixu-mcp.cjs</code> 的完整路徑。</li><li>重新連線，確認出現區域、房地查詢、住宅比價和營運試算四個唯讀工具。先用上方同一查詢核對。兩邊須採相同時間和公開批次。</li></ol>
+<p class="small">本機工具只讀隨附的內政部成交批次和查詢條件。無法讀取本瀏覽器的保險箱、臨時匯入檔、謄本或 MyGo 付費資料。桌面程式可能將文字送給模型供應商，勿輸入個人或機密資料。</p></div>
 <h3>工程交接</h3>
-<p>服務版使用 Node.js 與本機 JSON。<code>POST /api/login</code> 取得本次登入權限，<code>GET /api/state</code> 讀取版本及狀態，<code>PUT /api/state</code> 比對版本後原子寫入；衝突回 409，先下載備份。<code>POST /api/brief</code> 僅在手動確認後請求<a href="https://docs.ollama.com/api/generate">本機模型</a>。模型只補充文字建議，不動價格、權限與案件狀態。</p>
+<p>服務版使用 Node.js 與本機 JSON。<code>POST /api/login</code> 取得本次登入權限，<code>GET /api/state</code> 讀取版本及狀態，<code>PUT /api/state</code> 比對版本後原子寫入。衝突回 409，先下載備份。<code>POST /api/brief</code> 僅在手動確認後請求<a href="https://docs.ollama.com/api/generate">本機模型</a>。模型只補充文字建議，不動價格、權限與案件狀態。</p>
 <p class="small">本版未提供定時背景工作、多人協作、電子簽章、正式金流或自動投放。模型未安裝時仍可完整試跑規則派工。舊檔備份與匯出檔均含內部紀錄，請妥善保管。</p></section>
 <section id="pilot"><h2>用 30 天驗證值不值得再投資</h2>
 <p class="lead">先測一個住宅商圈，衡量每小時能完成多少有效訪談、合格帶看與實收。前 30 天可以驗證流程，成交回款需追到同一批客戶走完週期。</p>
