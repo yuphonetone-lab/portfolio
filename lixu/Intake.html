@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hxm7xaxsbTAVGUAE1AllFHzDL0bn/9gSB4lKwLIPMi8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dwXBkAq5vZhDNbybJZL+yQxJb8hsaj/yY3D7x6q5M4s='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'; base-uri 'none'">
@@ -172,18 +172,28 @@ function update(){
  $('tools').hidden=!p;$('copytext').value=p?card(p):''
 }
 $('buy').onclick=()=>choose('買方');$('sell').onclick=()=>choose('屋主')
-$('clear').onclick=()=>{draft[side]=base();choose(side);form.elements.price.focus()}
-form.oninput=update;form.onchange=update
+const editedCards=new Set()
+for(const link of [$('goHome'),$('brandHome')])link.onclick=e=>{
+ if(!editedCards.size||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return
+ if(!window.confirm([...editedCards].join('、')+'需求卡還沒複製或下載。回首頁會清除這些填寫內容，確定離開嗎？'))e.preventDefault()
+}
+$('clear').onclick=()=>{editedCards.delete(side);draft[side]=base();choose(side);form.elements.price.focus()}
+form.oninput=form.onchange=()=>{editedCards.add(side);update()}
 form.onsubmit=e=>{e.preventDefault();update();if(!payload(side,draft[side]))return;$('summary').focus({preventScroll:true});$('summary').scrollIntoView({block:'start'})}
 $('copy').onclick=async()=>{
  update();const p=payload(side,draft[side]);if(!p)return
- try{await navigator.clipboard.writeText(card(p));txt('status','已複製到剪貼簿，尚未傳送。')}
+ try{
+  await navigator.clipboard.writeText(card(p))
+  const latest=payload(p.side,draft[p.side])
+  if(latest&&card(p)===card(latest))editedCards.delete(p.side)
+  txt('status','已複製到剪貼簿，尚未傳送。')
+ }
  catch{$('details').open=true;$('copytext').focus();$('copytext').select();txt('status','已選取文字，請用裝置的複製功能。')}
 }
 $('download').onclick=()=>{
  update();let p=payload(side,draft[side]);if(!p)return
  let blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json;charset=utf-8'}),a=document.createElement('a')
- a.href=URL.createObjectURL(blob);a.download='里序-'+side+'需求卡.json';document.body.append(a);a.click();a.remove()
+ a.href=URL.createObjectURL(blob);a.download='里序-'+side+'需求卡.json';document.body.append(a);a.click();a.remove();editedCards.delete(p.side)
  setTimeout(()=>URL.revokeObjectURL(a.href),10000);txt('status','已請瀏覽器下載需求卡。若要請顧問協助，請自行交付檔案。')
 }
 choose(new URLSearchParams(location.search).get('side')==='屋主'?'屋主':'買方')
