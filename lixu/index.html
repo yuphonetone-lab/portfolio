@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; script-src 'sha256-RaRyM8812nisHHDYy3vvHkSuCNHc4N2mPCZYvjQLziQ='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>里序 · 一人房仲工作台</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; script-src 'sha256-9ght1Kgnybrex7WrJE9ksBNzmGiLRdxIr8EutHLOaRA='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>里序 · 一人房仲工作台</title>
 <meta name="theme-color" content="#094b40"><style>*{box-sizing:border-box} :root{--ink:#1a302e;--teal:#096151;--deep:#0c453d;--fog:#e7f3ed;--rust:#bc4b25;--line:#dfe6e2;--grey:#536764;--shadow:0 5px 18px #18333222;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:#b0c4be transparent;scrollbar-width:thin;accent-color:var(--teal);caret-color:var(--teal)}::selection{background:#b6e5d8;color:#0f322c}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:#f4f6f3}
 h1,h2,h3,p,dl{margin:0}h1{font-size:24px;line-height:1.4;letter-spacing:.015em}h2{font-size:21px}h3{font-size:17px}p{color:var(--grey);line-height:1.78;margin:9px 0 16px;overflow-wrap:anywhere}strong{font-size:16px}small,.small{font-size:13px;color:var(--grey)}a{color:var(--teal);text-underline-offset:3px}a svg{vertical-align:middle}svg{flex-shrink:0}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #cdd8d4;border-radius:8px;min-width:0;padding:9px 11px}button,select,summary{cursor:pointer}input::placeholder{color:#637572}button{border:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.45;font-size:14px;font-weight:600;transition:background .14s,color .14s,box-shadow .15s}button:hover{background:#f0f5f3;color:var(--teal)}button:active{opacity:.82}button:disabled,input:disabled{opacity:.55;cursor:default} :focus-visible{outline:3px solid #4798ba;outline-offset:2px}input:focus,textarea:focus,select:focus{border-color:var(--teal)}input:user-invalid,#fin input:invalid{border-color:#ad4020;background:#fff3ec}
 .primary{background:var(--teal);color:white;padding:11px 16px}.primary:hover{background:#08463d;color:white}.outline{border:1px solid #cbd8d4}.plain{color:#465c58;background:transparent}.square{width:40px;height:40px;padding:0;flex:none}.row,.infoLine,.toolbar,.actions,.logo,header,nav,.entry,.search>div,.buyer,.pick,.signals,.chips,.mapTop,.tick,.switch,.intro,.panelTop,.sort{display:flex;align-items:center;gap:10px}.row,.panelTop{justify-content:space-between}.wrap,.toolbar{flex-wrap:wrap}.grow{flex:1;min-width:0}.end{justify-content:flex-end}
@@ -540,7 +540,7 @@ const prop=id=>store.props.find(p=>p.id===Number(id)),buyer=id=>store.buyers.fin
 const priceUnit=p=>p.price/p.area
 const basicFit=(p,b)=>b&&b.district===p.district&&p.price<=b.budget&&p.rooms>=b.rooms&&p.area>=b.area&&land(p)===(b.kind==='土地')
 const fit=(p,b)=>basicFit(p,b)&&!hardBlock(p,b)
-const matches=p=>store.buyers.filter(b=>b.allow&&store.pipeline?.some(r=>r.bid===b.id&&active(r)&&r.stage>=1)&&fit(p,b)),need=p=>p.check.filter(x=>!x).length
+const matches=p=>store.buyers.filter(b=>b.allow&&store.pipeline?.some(r=>r.bid===b.id&&active(r)&&contact(r)&&r.stage>=1)&&fit(p,b)),need=p=>p.check.filter(x=>!x).length
 const short=p=>land(p)?'土地 · '+p.area+' 坪':p.rooms+' 房 · '+p.area+' 坪 · '+p.age+' 年'
 const btt=(act,label,cls='',ico='',id='',more='')=>'<button type="button" class="'+cls+'" data-a="'+act+'" data-id="'+id+'" '+more+'>'+(ico?icon(ico):'')+label+'</button>'
 const ib=(act,ico,aria,id='',cls='')=>btt(act,'',cls+' square',ico,id,'aria-label="'+aria+'" title="'+aria+'"')
@@ -573,6 +573,23 @@ function substantiveEdit(el){
  return !!form||['mediaCopy','cardText'].includes(el.id)
 }
 panel.addEventListener('input',e=>{if(substantiveEdit(e.target))panelEdited=true})
+function panelMayClose(destination='關閉'){
+ if(panel.inert)return false
+ if(!panel.open||!panelEdited)return true
+ return typeof window.confirm==='function'&&window.confirm('這張表單有尚未儲存的修改。確定放棄修改並'+destination+'嗎？')
+}
+function dismissPanel(){
+ if(!panel.open||!panelMayClose())return false
+ panelEdited=false;pendingIntake=null;panel.close()
+ return true
+}
+panel.addEventListener('cancel',e=>{
+ if(e.defaultPrevented)return
+ e.preventDefault();dismissPanel()
+})
+window.addEventListener('beforeunload',e=>{
+ if(panel.open&&panelEdited){e.preventDefault();e.returnValue=true}
+})
 function show(title,html,wide=false){
  panelEdited=false
  document.body.appendChild($('#toast'));panel.className=wide?'wide':''
@@ -797,7 +814,7 @@ function refresh(){
 function go(k){page=k;panel.close();render();main.scrollTop=0}
 function returnHome(){
  if(webVault&&!vaultReady()||service&&!token)return
- if(panel.open&&panelEdited&&typeof window.confirm==='function'&&!window.confirm('這張表單有尚未儲存的修改。確定放棄修改並回首頁嗎？'))return
+ if(!panelMayClose('回首頁'))return
  officeTab='today';dayScope='today';mobileList=false;panelEdited=false;pendingIntake=null
  if(panel.open&&panel.replaceChildren){
   const notice=$('#toast')
@@ -813,6 +830,7 @@ function returnHome(){
  return true
 }
 function handle(a,id,el){
+ if(el?.closest?.('form[data-form="progress"], #visitSheet')&&!['home','close'].includes(a)&&!panelMayClose('前往其他步驟'))return
  const n=+id,p=prop(n)
  switch(a){
  case 'reviewExample':queryPanel(queryExamples[5],true);break
@@ -836,7 +854,7 @@ function handle(a,id,el){
  case 'home':returnHome();break
  case 'nav':if(id==='office'){returnHome();break}if(id==='map')mapView='atlas';go(id);break
  case 'data':dataCenter();break
- case 'close':panel.close();break
+ case 'close':dismissPanel();break
  case 'filter':filterForm();break
  case 'combo':panel.close();if(!id){filter={};$('#q').value=''}else filter.combo=filter.combo===id?'':id;center();results();break
  case 'mark':filter.mark=!filter.mark;results();break
@@ -883,7 +901,7 @@ function handle(a,id,el){
  }
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-a]');if(el)handle(el.dataset.a,el.dataset.id,el)})
-panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()})
+panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)dismissPanel()})
 panel.addEventListener('submit',e=>{
  if(e.target.id!=='editform')return
  e.preventDefault()
@@ -914,7 +932,7 @@ panel.addEventListener('submit',e=>{
  if(changedCap&&typeof window.confirm==='function'&&!window.confirm('隨售車位或總預算有異動，是否已和買方核對？'))return
  if(v.parkingCap)rec.parkingCap=+v.parkingCap;else{delete rec.parkingCap;if(b)delete b.parkingCap}
  Object.assign(rec,{budget:+v.budget,rooms:+v.rooms||0,area:+v.area,allow:!!v.allow})
- if(b){clearDrafts(0,id);Object.assign(b,rec);for(let r of store.pipeline.filter(r=>r.bid===id)){if(r.allow&&!b.allow)store.tasks.unshift({id:now(),name:'杜真 · 確認拒收、通路與聯賣方同步狀態',pid:r.pid,bid:id,date:dt(),done:false})
+ if(b){clearDrafts(0,id);Object.assign(b,rec);for(let r of store.pipeline.filter(r=>r.bid===id&&!r.sameSale)){if(r.allow&&!b.allow)store.tasks.unshift({id:now(),name:'杜真 · 確認拒收、通路與聯賣方同步狀態',pid:r.pid,bid:id,date:dt(),done:false})
  if(changedCap){if(r.quotes)r.quotes.stale=true;r.events.unshift(dt()+' · 已與買方重核隨售車位及總預算')}
  r.basis=v.basis||'';if(!b.allow||r.stage<5)retireJobs(r);if(r.pid&&r.stage<5&&(!prop(r.pid)||!basicFit(prop(r.pid),b))){r.pid=0;r.stage=Math.min(1,r.stage);r.offer=0;delete r.quotes;r.events.unshift(dt()+' 需求變更，重新配對')}}}else {store.buyers.unshift(rec);store.pipeline.unshift({id:rec.id,bid:rec.id,pid:0,side:'買方',basis:v.basis||'',name:rec.name,channel:'自然來訊',timing:'先了解',must:'待訪談',flex:'待確認',stage:0,net:0,created:dt(),due:dt(),events:[]})}
  store.pipeline.forEach(linked);bid=rec.id;save(rec.name+(rec.allow?' · 儲存需求':' · 停止聯絡'));go('buyers')
@@ -989,7 +1007,7 @@ const team=[
 ['江禾','售後顧問','獲客','交屋後關懷','處理交屋缺失，先徵得意願，再請滿意客戶自行轉分享需求卡。','售後問題與轉介紹邀請','沈安','已解決問題與有效轉介'],
 ['顧言','資料管理','營運','資料品質與備份','檢查重複、來源缺漏、過期資料與權限，定期驗證可還原性。','異常報告和備份提醒','周衡','重複件數與復原測試']
 ].map(([name,role,group,project,job,output,to,kpi],i)=>({i,name,role,group,project,job,output,to,kpi}))
-const sources=['社區內容','轉介紹','開放看屋','付費廣告','自然來訊','LINE','Facebook','YouTube','講座'],timings=['30 天內','90 天內','半年內','先了解'],stages=['新需求','需求確認','配對／委託','已帶看','議價中','已成交','售後'],isBuy=r=>r.side==='買方',contact=r=>isBuy(r)?!!buyer(r.bid)?.allow:r.allow
+const sources=['社區內容','轉介紹','開放看屋','付費廣告','自然來訊','LINE','Facebook','YouTube','講座'],timings=['30 天內','90 天內','半年內','先了解'],stages=['新需求','需求確認','配對／委託','已帶看','議價中','已成交','售後'],isBuy=r=>r.side==='買方',contact=r=>!r.lost&&(!!r.won||!prop(r.pid)?.sold)&&(isBuy(r)?!!buyer(r.bid)?.allow:r.allow)
 const leads=()=>store.pipeline,deal=id=>leads().find(r=>r.id===Number(id)),active=r=>!r.lost&&!r.won
 function prep(){
  if(!Object.hasOwn(store.fin,'conversion'))store.fin.conversion=seedFin.conversion
@@ -1001,7 +1019,7 @@ function prep(){
  }
  store.jobs??=[]
 }
-function linked(r){if(!isBuy(r))return r;let b=buyer(r.bid);if(b)Object.assign(r,{name:b.name,district:b.district,area:b.area,rooms:b.rooms,price:b.budget,allow:b.allow});return r}
+function linked(r){if(!isBuy(r)||r.sameSale)return r;let b=buyer(r.bid);if(b)Object.assign(r,{name:b.name,district:b.district,area:b.area,rooms:b.rooms,price:b.budget,allow:b.allow});return r}
 const shortList=r=>store.props.filter(p=>valid(p)&&fit(p,buyer(r.bid))).sort((a,b)=>a.price-b.price)
 function assignee(r){
  if(r.lost)return 15
@@ -1027,6 +1045,14 @@ function nextMove(r){
  return ['確認預算、期限及決策條件',isBuy(r)?(shortList(r).length?'選定候選物件並說明取捨':'確認可讓步條件，記錄庫存缺口'):'確認委託範圍與屋主可交屋日','排帶看，先查證不可退讓條件','記錄最大疑慮及出價前提','核對出價、交屋條件與簽章'][r.stage]
 }
 const pool=()=>leads().map(linked).filter(r=>active(r)&&isBuy(r)&&r.stage>=1&&contact(r)&&buyer(r.bid)?.kind==='住宅')
+function visitAdvice(r){
+ const v=r.visits?.filter(x=>x.pid===r.pid).sort((a,b)=>b.when.localeCompare(a.when))[0]
+ const problems=viewingIssues(r)
+ const caution=problems.length?'先暫停安排帶看。'+problems.join('。')+'。':''
+ if(v)return caution+'最近一次帶看 '+v.when.replace('T',' ')+'。滿意「'+v.like+'」，顧慮「'+v.concern+'」。原訂 '+v.due+' 回覆「'+v.next+'」。請核對是否已完成。'
+ if(problems.length)return caution
+ return '已核實本案條件。實際帶看後記錄滿意處、顧慮和下次回覆日。'
+}
 function resultFor(i,r){
  let p=prop(r.pid),b=buyer(r.bid),t=team[i],hits=b?shortList(r):[],group=pool().filter(x=>x.district===r.district),s=summaryForSafe(p)
  const msg=[
@@ -1039,8 +1065,8 @@ function resultFor(i,r){
  s?s[1][1]:'缺少標的，先補物件和委託文件。',
  s?s[2][1]+' '+source(p.district)+'。':'沒有關聯物件，無法比價。',
  !contact(r)?'暫停配對。':b?('符合基本條件 '+hits.length+' 件。'+hits.slice(0,3).map(a=>a.title+' '+num(a.price)+'萬').join('、')+'。通勤及屋況待查。'):p&&valid(p)?'有 '+matches(p).length+' 組符合基本條件，僅供內部。':'須有有效委託。',
- (viewingIssues(r).length?'暫停安排帶看。'+viewingIssues(r).join('。')+'。':'')+'帶看前先驗證「'+r.must+'」。結束後記下最滿意、最擔心與下一步。'+(r.feedback?'已記錄「'+r.feedback+'」。':'尚缺回饋。'),
- quoteInsight(r).note+(r.offer?'已記錄出價 '+num(r.offer)+' 萬，須核對正式要約。':'尚無正式出價資料。'),
+ visitAdvice(r),
+ quoteInsight(r).note+(r.offer?'已記錄出價 '+num(r.offer,4)+' 萬（含車位），須核對正式要約。':'尚無正式出價資料。'),
  [!contact(r)?'不可主動聯絡':'聯絡目的待複核',p&&valid(p)?'委託日期有效':'未確認有效委託',p&&rightsIssue(p)?'仍有產權待核項目':'仍須查核原始文件','不得自動刊登或簽章'].join('。'),
  '請核對身分、委託及說明書簽章、貸款及過戶時點、點交表和鑰匙。由真人逐項辦理。',
  '此案實收淨貢獻 '+num(r.net||0)+' 元，未扣來源成本。'+(r.account?'未收 '+num(r.account.open)+' 元。':'未登錄分潤明細。')+'試算全公司含提領年度損平 '+(simulate(store.fin).target??'無法計算')+' 件。',
@@ -1051,6 +1077,7 @@ function resultFor(i,r){
 }
 function summaryForSafe(p){return p?summaryFor(p).rows:null}
 function dispatch(r,batch=false){
+ if(r.sameSale)return batch?0:saleReview(r.id)
  linked(r)
  const ids=[0,3,15,...(r.won?[12,13,...(contact(r)?[14]:[])]:r.lost?[]:!contact(r)?[11]:[isBuy(r)?4:5,...(r.pid?[6,7]:[]),...(r.stage<=1?[1,2]:[]),8,...(r.stage>=2?[9]:[]),...(r.stage>=3?[10]:[]),...(r.stage===4?[12]:[]),11])]
  let count=0
@@ -1096,10 +1123,10 @@ function retireJobs(r){for(let j of store.jobs.filter(j=>j.rid===r.id&&!j.done))
 function office(){
  prep();leads().forEach(linked)
  const tabs=[['today','今日營運'],['list','銷售案件'],['radar','主動開發'],['gap','反向找房'],['jobs','交付覆核 '+store.jobs.filter(j=>!j.done).length],['team','團隊分工'],['growth','來源成效'],['partners','合作專案']]
- let rows=leads().filter(r=>stageView==='all'||(stageView==='ongoing'?active(r):stageView==='done'?r.won:stageView==='lost'?r.lost:r.stage===+stageView&&active(r))).sort((a,b)=>Number(contact(b))-Number(contact(a))||a.due.localeCompare(b.due))
+ let rows=leads().filter(r=>stageView==='all'||(stageView==='ongoing'?active(r):stageView==='done'?r.won||!!r.sameSale:stageView==='lost'?r.lost&&!r.sameSale:r.stage===+stageView&&active(r))).sort((a,b)=>Number(contact(b))-Number(contact(a))||a.due.localeCompare(b.due))
  let offers=store.props.filter(valid).length,urg=leads().filter(r=>active(r)&&contact(r)&&r.due<=dt()).length
  let board='<section class="box"><div class="row wrap"><h2>下一步工作</h2><div class="toolbar">'+btt('morning','周衡晨會','outline','clock')+''+select('stageView',[['ongoing','進行中'],...stages.slice(0,5).map((s,i)=>[i,s]),['done','成交及售後'],['lost','已封存'],['all','所有案件']],stageView)+'</div></div><p>可聯絡的案件按約定日期排序。點「派工」會產生該案所需的內部工作，同一項不會重複待審。</p>'+
- (rows.map(r=>'<div class="entry deal"><div class="grow"><div class="meta"><strong>'+E(r.name)+'</strong><em class="'+(contact(r)?'good':'warn')+'">'+(r.lost?'封存':stages[r.stage])+'</em><small>'+r.side+' · '+r.channel+'</small></div><p>'+r.district+'　'+num(r.price)+' 萬　'+r.rooms+' 房　'+r.area+' 坪　'+(r.demo?'示範':'自建')+'</p><div class="next">'+nextCase(r).who+'　'+E(nextCase(r).note)+'</div>'+caseActions(r)+'</div><div class="workact"><small class="'+(active(r)&&r.due<=dt()&&contact(r)?'danger':'')+'">'+(contact(r)?r.due:'暫停聯絡')+'</small><div>'+btt('flow','進度','outline','',r.id)+btt('dispatch','派工','primary','',r.id)+'</div></div></div>').join('')||noData('沒有此狀態的案件'))+'</section>'
+ (rows.map(r=>'<div class="entry deal"><div class="grow"><div class="meta"><strong>'+E(r.name)+'</strong><em class="'+(contact(r)?'good':'warn')+'">'+saleMark(r)+'</em><small>'+r.side+' · '+r.channel+'</small></div><p>'+r.district+'　'+num(r.price)+' 萬　'+r.rooms+' 房　'+r.area+' 坪　'+(r.demo?'示範':'自建')+'</p><div class="next">'+nextCase(r).who+'　'+E(nextCase(r).note)+'</div>'+caseActions(r)+'</div><div class="workact"><small class="'+(active(r)&&r.due<=dt()&&contact(r)?'danger':'')+'">'+(contact(r)?r.due:'暫停聯絡')+'</small><div>'+(r.sameSale?btt('saleReview','查併案','outline','',r.id):btt('flow','進度','outline','',r.id)+btt('dispatch','派工','primary','',r.id))+'</div></div></div>').join('')||noData('沒有此狀態的案件'))+'</section>'
  main.innerHTML='<article class="company"><div class="leadHead"><div><h1>營業中心　<em class="good">'+(demoMode?'獨立練習區':service?'本機加密工作區':webVault?'瀏覽器加密工作區':'單檔工作區 · 未加密')+'</em></h1><p>今天到期或逾期 '+urg+' 案　·　有效委託 '+offers+' 件　·　'+pool().length+' 組已確認住宅買方</p></div><div class="toolbar">'+btt('playbook','跟著影片操作','outline','work')+((service||webVault)?btt('lock','鎖定','outline'):'')+btt('query','房地工作表','outline','search')+btt('market','查行情','outline')+btt('intake','匯入需求卡','outline','file')+'<a class="portal" href="'+workspaceLink('./Intake.html')+'" target="_blank" rel="noopener">買賣方入口 '+icon('out',15)+'</a></div></div>'+(demoMode?'<p class="note">本頁含虛構案件，與業務資料分開。<a href="./index.html">回業務工作區</a></p>':'')+'<div class="tabs officeTabs">'+tabs.map(([k,l])=>btt('officeTab',l,officeTab===k?'sel':'','',k)).join('')+'</div>'+({today:todayView,list:()=>leads().length?board:firstRun()+'<div class="toolbar"><a class="portal" href="./index.html?demo=1" target="_blank" rel="noopener">開啟獨立練習區</a><a class="portal" href="'+workspaceLink('./Study.html')+'" target="_blank" rel="noopener">銷售流程與分工</a>'+btt('recover','還原加密備份','outline')+'</div>',radar:radarView,team:teamView,jobs:jobsView,growth:growthView,gap:gapView,partners:partnersView})[officeTab]()+'</article>'
  if(officeTab==='today')wireFinder()
  if(officeTab==='radar')wireRadar()
@@ -1118,7 +1145,7 @@ function growthView(){
  let a=leads().filter(x=>x.channel===c),n=a.filter(x=>x.stage>=1).length,v=a.filter(x=>x.stage>=3||x.visits?.length).length,w=a.filter(x=>x.won),ad=(store.expenses[c]||0)+campaignCosts(c),net=w.reduce((s,x)=>s+x.net,0)-ad
  return [c,a.length,n,v,w.length,num(ad),n?num(ad/n):'—',w.length?num(ad/w.length):'—',num(net)]
  })
- return campaignsView()+cashDesk()+'<section class="box"><div class="row wrap"><h2>從來源追到實收</h2>'+btt('cost','編輯獲客支出','outline','edit')+'</div><p>累計口徑，歸給第一次來源。投入含活動費與其他來源支出，請勿重複填列。每案只算一次，封存保留原有進度。含示範案件時僅供試算。</p>'+table(['來源','進件','確認','帶看','成交','投入元','每組確認元','每件成交元','淨貢獻元'],r)+alertTxt('淨貢獻為已成交案分潤實收減單件支出，再減管道投入。沒有成交時，單件成交成本未知。樣本少請先比較需求品質與帶看回饋。')+'<p>業務區與練習區分開計算。個別通路若連續兩輪只有填單、沒有確認需求，先檢查誘因和訪談，再加預算。</p></section>'
+ return campaignsView()+cashDesk()+'<section class="box"><div class="row wrap"><h2>從來源追到實收</h2>'+btt('cost','編輯獲客支出','outline','edit')+'</div><p>累計口徑，歸給第一次來源。投入含活動費與其他來源支出，請勿重複填列。同一成交只歸記帳主案，併案保留各自原有進度及第一來源。含示範案件時僅供試算。</p>'+table(['來源','進件','確認','帶看','成交','投入元','每組確認元','每件成交元','淨貢獻元'],r)+alertTxt('淨貢獻為已成交案分潤實收減單件支出，再減管道投入。沒有成交時，單件成交成本未知。樣本少請先比較需求品質與帶看回饋。')+'<p>業務區與練習區分開計算。個別通路若連續兩輪只有填單、沒有確認需求，先檢查誘因和訪談，再加預算。</p></section>'
 }
 function cardFrom(v){
  const within=(n,m)=>Number.isInteger(n)&&n>0&&n<=m
@@ -1133,17 +1160,22 @@ function leadForm(v={},from=false){
  pendingIntake=from?v:null
  form('新增銷售案件','lead',(from?'<div class="full">'+alertTxt('需求卡意願為「'+(v.follow?'希望收到顧問建議':'暫不需要顧問建議')+'」。這不構成行銷授權。'+(v.parkingCap?'買方要求隨售車位，含車位上限 '+num(v.parkingCap)+' 萬元。':'')+(v.campaign?(verifiedCampaign(v)?'活動為「'+E(verifiedCampaign(v).topic)+'」。更動來源將取消活動歸屬。':'此活動不在目前工作區或來源不同。只按第一來源計算。'):'')+(v.piece?(verifiedPiece(v)?'回卡版本為'+mediaLabels[verifiedPiece(v).fmt]+' '+E(v.piece)+'。':'版本未核對，不計入版本成效。'):'')+(similar?'找到相同區域、價格、房數及面積的案件，請先排除重複。':''))+'</div>':'')+
  field('案件代稱',input('name',v.name||''),'full')+field('角色',select('side',['買方','屋主'],v.side))+field('第一來源',select('channel',sources,v.channel))+receiveField()+field('行政區',select('district',districts,v.district))+field('預計時間',select('timing',timings,v.timing||'先了解'))+field('房地預算或期望售價（萬，不含車位）',number('price',v.price,999999,1))+capInput(v.parkingCap)+field('房數',number('rooms',v.rooms,20,1))+field('面積（坪）',number('area',v.area,99999,0.01,0.01))+field('下次檢查日',input('due',dt(),'date','required'))+field('最重視或最擔心的事',input('must',v.must),'full')+field('能接受的調整',input('flex',v.flex),'full')+checkbox('allow','已另行確認聯絡依據及意願')+permissionField(v)+(similar?'<label class="tick"><input type="checkbox" name="unique" required>已確認為不同案件</label>':'')+'<p class="small full">使用代稱，勿輸入個資。買方會同步建立住宅配對資料，屋主可從案件總覽建立對應物件，再另行登記委託。</p>','建立案件')
+ if(from)panelEdited=true
  const e=$('#editform').elements
  if(e?.received)$('#receivedNow').onclick=()=>fillMinute(e.received)
  if(e?.parkingCap){const toggle=()=>{e.parkingCap.disabled=e.side.value!=='買方';e.parkingCap.closest('label').hidden=e.parkingCap.disabled};e.side.onchange=toggle;toggle()}
 }
 function flow(id){
+ if(deal(id)?.sameSale)return saleReview(id)
  let r=linked(deal(id)),p=prop(r.pid),buy=isBuy(r),hits=buy?shortList(r):[],ps=store.props.filter(a=>a.id===r.pid||(!buy?a.district===r.district:hits.includes(a)))
  let options=[[r.stage,stages[r.stage]]];if(!r.lost&&r.stage<6)options.push([r.stage+1,'推進至 '+stages[r.stage+1]])
- let content='<div class="full"><p>'+r.side+' · '+r.channel+'　'+r.district+' '+r.rooms+' 房 '+r.area+' 坪 '+num(r.price)+' 萬<br>重點　'+E(r.must)+'<br>可調整　'+E(r.flex)+'　·　'+r.timing+'</p><div class="priority">'+E(nextCase(r).note)+'</div>'+
+ const step=nextCase(r)
+ const shortcuts=(step.act!=='flow'&&step.act!=='closing'?btt(step.act,E(step.label),'outline','',step.id):'')+(p?btt('closing',step.act==='closing'?E(step.label):'交易文件','outline','',r.id):'')
+ const guidance=r.won?'本案已成交，物件固定。收款異動請至「結算與分潤」。':p?'已連結「'+E(p.title)+'」。請按上方提示處理，再核對本次進度。':'選好物件後，先保留目前階段並儲存，再進入「交易文件」核對。'
+ let content='<div class="full"><p>'+r.side+' · '+r.channel+'　'+r.district+' '+r.rooms+' 房 '+r.area+' 坪 '+num(r.price)+' 萬<br>重點　'+E(r.must)+'<br>可調整　'+E(r.flex)+'　·　'+r.timing+'</p><div class="priority">'+E(step.note)+'</div>'+(shortcuts?'<div class="toolbar">'+shortcuts+'</div>':'')+
  (buy&&contact(r)?'<p>符合基本條件 '+hits.length+' 件。依房地開價列前三件'+capNote(buyer(r.bid))+'，實際需求待逐案查核。</p>'+hits.slice(0,3).map(a=>'<div class="row entry">'+btt('open',E(a.title),'link','',a.id)+'<small>房地餘額 '+num(r.price-a.price)+' 萬 · '+(buyer(r.bid)?.parkingCap?E(spaceBalance(a,buyer(r.bid)))+' · ':'')+E(rightsIssue(a)||hardIssue(r,a)||'已留查核依據')+'</small></div>').join(''):'')+'</div>'+
- '<p class="small full">請先選物件並保留目前階段儲存。進入「交易文件」核對後再推進。</p>'+field('對應物件',select('pid',[[0,'尚未指定'],...ps.map(x=>[x.id,x.title+' · '+status(x)])],r.pid),'full')+field('案件階段',select('stage',options,r.stage))+field('下次檢查日',input('due',r.due,'date','required'))+field('本次回饋、阻礙或結案原因',input('feedback',r.feedback||'','text','maxlength="120"'),'full')+
- field('出價（萬元，含車位）',input('offer',r.offer||'','number','min="1" max="999999"'))+field('已入帳淨貢獻（元）'+(r.account?' · 由分潤明細計算':'')+'',number('net',r.net||0,999999999,-999999999))+
+ '<p class="small full">'+guidance+'</p>'+field('對應物件',select('pid',r.won&&p?[[p.id,p.title+' · '+status(p)]]:[[0,'尚未指定'],...ps.map(x=>[x.id,x.title+' · '+status(x)])],r.pid),'full')+field('案件階段',select('stage',options,r.stage))+field('下次檢查日',input('due',r.due,'date','required'))+field('本次回饋、阻礙或結案原因',input('feedback',r.feedback||'','text','maxlength="120"'),'full')+
+ field('出價（萬元，含車位）',input('offer',r.offer||'','number','min="1" max="999999" step="0.0001"'))+field('已入帳淨貢獻（元）'+(r.account?' · 由分潤明細計算':'')+'',number('net',r.net||0,999999999,-999999999))+
  checkbox('allow','確認可聯絡，取消即停止',contact(r))+permissionField(r)+(!r.won?checkbox('lost','封存案件',r.lost):'')+
  '<div class="full">'+checkbox('verified','本次推進已核對階段證據與必要文件')+'<p class="small">從帶看起，須有有效委託、完成查核並填回饋。議價要有出價，成交另須由真人完成相關簽章。確認框只作紀錄。</p>'+r.events.slice(0,5).map(h=>'<p class="small">'+E(h)+'</p>').join('')+'</div>'
  form(r.name+' · 案件進度','progress',content,'儲存進度',r.id)
@@ -1167,7 +1199,10 @@ function submitOffice(key,v,id){
  store.pipeline.unshift(r);stageView='ongoing';officeTab='list';save(r.name+' · 建立需求');pendingIntake=null
  }
  if(key==='progress'){
- let r=deal(id),p=prop(v.pid),next=+v.stage,adv=next!==r.stage
+ let r=deal(id)
+ if(!r||r.sameSale)return toast('請先核對同筆成交或重新開啟案件。')
+ if(r.won&&v.lost)return toast('已簽約紀錄不可轉入一般封存。')
+ let p=prop(v.pid),next=+v.stage,adv=next!==r.stage
  if(!Number.isInteger(next)||next<r.stage||next>Math.min(6,r.stage+1)||r.lost&&adv)return toast('請先重新開案，並依序更新階段')
  if(+v.pid&&(!p||!isBuy(r)&&p.district!==r.district))return toast('此物件不符案件條件')
  if(!r.won&&+v.pid!==r.pid&&r.stage>=3)return toast('帶看後不可直接改綁物件，請另建案件')
@@ -1185,7 +1220,8 @@ function submitOffice(key,v,id){
  if(adv&&next>=3&&next<=5&&liveAlerts(p).length)return toast('請先核對已失效廣告的下架狀態')
  if(adv&&next>=3&&next<=5&&closingItems(r).advert?.na&&p.ads?.some(a=>a.live&&!a.closed))return toast('已有刊登，請重新核對廣告簽章文件')
  if(adv&&next===6&&p.ads?.some(a=>a.live&&!a.closed))return toast('請先完成各通路廣告下架核對')
- if(next>=4&&!v.lost&&(!Number.isFinite(+v.offer)||+v.offer<=0))return toast('議價以後需記錄出價')
+ if(next>=4&&!v.lost&&!Number(v.offer))return toast('議價以後需記錄出價')
+ if(v.offer&&(!/^\d+(?:\.\d{1,4})?$/.test(String(v.offer))||+v.offer<1||+v.offer>999999))return toast('請按含車位總出價填寫，單位萬元，精確至元。')
  if(next>=4&&next<=5&&adv&&isBuy(r)&&buyer(r.bid)?.parkingCap&&+v.offer>buyer(r.bid).parkingCap)return toast('含車位出價已超過買方總預算。請確認本人指示及記錄後再推進。')
  if(r.won&&+v.pid!==r.pid)return toast('成交案不可變更物件')
  if(next===5&&adv&&leads().some(x=>x.won&&x.pid===+v.pid))return toast('此物件已計入另一成交案，請避免重複入帳')
@@ -1216,6 +1252,9 @@ function submitOffice(key,v,id){
 function officeAction(a,id){
  let i=+id,j=store.jobs.find(x=>x.id===i)
  switch(a){
+ case 'saleReview':saleReview(i);break
+ case 'saleBind':saleEdit(i);break
+ case 'saleUndo':saleEdit(i,true);break
  case 'rights':detail(i,1);break
  case 'ads':detail(i,3);break
  case 'feed':feedPanel();break
@@ -1301,7 +1340,7 @@ function permissionField(r){
 }
 function dueDocuments(){
  const due=[]
- for(const r of leads().filter(x=>!x.lost&&x.pid)){
+ for(const r of leads().filter(x=>(!x.lost||x.sameSale)&&x.pid)){
  const items=closingItems(r)
  for(const [,phase,rows] of closingGroups)for(const row of rows){
  const x=items[row[0]]
@@ -1311,15 +1350,17 @@ function dueDocuments(){
  return '<section class="box"><h3>已設期限的文件 · 逾期或七天內到期</h3>'+due.sort((a,b)=>a.date.localeCompare(b.date)).map(({r,date,label})=>'<div class="row entry"><div><strong>'+E(r.name)+'</strong> '+E(label)+'<p class="'+(date<dt()?'danger':'')+'">'+date+'</p></div>'+btt('closing','核對','outline','',r.id)+'</div>').join('')+'</section>'
 }
 function caseActions(r){
- return '<div class="toolbar casebtn">'+btt('caseDesk','案件總覽','link','',r.id)+(!r.pid&&!isBuy(r)&&active(r)?btt('seedProperty','建立屋主物件','link','',r.id):'')+(r.won?btt('account','結算與分潤','link','',r.id):'')+btt('offerSheet','出價比較','link','',r.id)+btt('closing','交易文件','link','',r.id)+btt('visits','帶看紀錄','link','',r.id)+(r.pid?btt('open','物件查核','link','',r.pid):'')+'</div>'
+ if(r.sameSale)return '<div class="toolbar casebtn">'+btt('caseDesk','案件總覽','link','',r.id)+btt('closing','交易文件','link','',r.id)+btt('visits','帶看紀錄','link','',r.id)+'</div>'
+ return '<div class="toolbar casebtn">'+saleButton(r,'link')+btt('caseDesk','案件總覽','link','',r.id)+(!r.pid&&!isBuy(r)&&active(r)?btt('seedProperty','建立屋主物件','link','',r.id):'')+(r.won?btt('account','結算與分潤','link','',r.id):'')+btt('offerSheet','出價比較','link','',r.id)+btt('closing','交易文件','link','',r.id)+btt('visits','帶看紀錄','link','',r.id)+(r.pid?btt('open','物件查核','link','',r.pid):'')+'</div>'
 }
 function visitPanel(id){
  const r=deal(id),p=prop(r.pid),visits=r.visits||[]
  const rows=visits.map(v=>[E(v.when.replace('T',' ')),E(v.place),E(v.like),E(v.concern),E(v.next),E(v.due)])
  const summary='<h3>帶看紀錄與跟進</h3>'+(rows.length?table(['時間','標的','優點','顧慮','待釐清','回覆日'],rows):'<p>尚無已完成帶看。</p>')
  const issues=viewingIssues(r,p),ready=!issues.length
+ const recheck=p&&isBuy(r)&&active(r)&&contact(r)&&valid(p)&&hardIssue(r,p)?criterionControl(buyer(r.bid),p,true):''
  show('程行 · '+r.name,summary+(rows.length?btt('printVisits','列印回饋表','outline'):'')+(ready?
- '<form id="visitSheet"><p>'+E(p.title)+'　完成現場帶看後，填寫顧客的真實回饋。儲存會安排下一筆內部待辦。</p><div class="grid">'+field('實際帶看時間',input('when','','datetime-local','required'),'full')+field('最滿意的地方',input('like'),'full')+field('最大顧慮',input('concern'),'full')+field('出價前要補的證據或下一步',input('next'),'full')+field('承諾回覆日',input('due',dt(1),'date','required'),'full')+'</div><button class="primary">儲存紀錄與待辦</button></form>':alertTxt('暫停帶看。'+E(issues.join('。')))+(p?btt('rights','查看產權','outline','',p.id):''))+'<div class="toolbar">'+btt('closing','交易文件','outline','',id)+btt('flow','案件進度','outline','',id)+'</div>',true)
+ '<form id="visitSheet"><p>'+E(p.title)+'　完成現場帶看後，填寫顧客的真實回饋。儲存會安排下一筆內部待辦。</p><div class="grid">'+field('實際帶看時間',input('when','','datetime-local','required'),'full')+field('最滿意的地方',input('like'),'full')+field('最大顧慮',input('concern'),'full')+field('出價前要補的證據或下一步',input('next'),'full')+field('承諾回覆日',input('due',dt(1),'date','required'),'full')+'</div><button class="primary">儲存紀錄與待辦</button></form>':alertTxt('暫停帶看。'+E(issues.join('。')))+recheck+(p&&rightsIssue(p)&&!p.sold?btt('rights','查看產權','outline','',p.id):''))+'<div class="toolbar">'+btt('closing','交易文件','outline','',id)+btt('flow','案件進度','outline','',id)+'</div>',true)
  if(rows.length)$('[data-a=printVisits]').onclick=()=>printSheet('帶看工作紀錄',summary)
  const f=$('#visitSheet')
  if(f)f.onsubmit=e=>{
@@ -1381,6 +1422,14 @@ const offerEngine=(()=>{
   const v=Number(s),denom=Math.round(1/step)
   if(!/^(?:\d+\.?\d*|\.\d+)$/.test(s)||!Number.isFinite(v)||v<min||v>max||Math.abs(Math.round(v*denom)/denom-v)>1e-9)throw Error('請確認「'+label+'」的數值與小數位數。')
   return v
+ }
+ function splitTotal(amount,part){
+  const total=clean('home',amount),parking=clean('parking',part)
+  if(total==='')throw Error('請先核對案件的含車位出價。')
+  if(parking==='')throw Error('請先填 A 的車位出價。確認沒有車位請填 0，未拆價時請保留空白。')
+  const homeYuan=Math.round(total*10000)-Math.round(parking*10000)
+  if(homeYuan<1)throw Error('車位出價不能等於或超過含車位總出價。')
+  return {home:homeYuan/10000,parking,total}
  }
  function calculate(input){
   const q=Object.fromEntries(spec.map(([k])=>[k,clean(k,input[k])]))
@@ -1448,7 +1497,7 @@ const offerEngine=(()=>{
    compare(pair,side,true)+'<p>'+explanation(side)+'</p><p>金額為新臺幣。待補欄位未納入計算，價格、稅費與條件以正式書面確認為準。本單不構成要約或承諾。</p>'
   return {title,html}
  }
- return {fields,clean,calculate,compare,explanation,sheet}
+ return {fields,clean,calculate,splitTotal,compare,explanation,sheet}
 })()
 
 function offerPanel(id){
@@ -1470,12 +1519,13 @@ function offerPanel(id){
   return field(v+' · '+label,ctl)
  }).join('')).join('')
  show('交易試算 · 兩案比較',
-  '<h3>'+E(p.title)+'</h3><p>物件開價 '+num(p.price,4)+' 萬（不含車位）　'+(r.offer?'案件出價 '+num(r.offer,4)+' 萬（請核對車位）':'尚未記錄案件出價')+'</p>'+
+  '<h3>'+E(p.title)+'</h3><p>物件開價 '+num(p.price,4)+' 萬（不含車位）　'+(r.offer?'案件出價 '+num(r.offer,4)+' 萬（含車位）':'尚未記錄案件出價')+'</p>'+
   alertTxt((stale?stale+' ':'')+'報價待確認。這裡只儲存草案，不更動案件出價、不對外發送。')+
   '<p class="small">以下金額為新臺幣萬元，月付為元。空白代表未知，沒有車位或費用請填 0。可只填一案。</p>'+
   (typeof demoMode!=='undefined'&&demoMode&&r.demo&&r.id===1&&p.id===1&&!saved?'<div class="toolbar">'+localButton('sample','帶入林小姐兩案範例')+'<small>虛構條件，按儲存才會保留。</small></div>':'')+
-  (r.offer?'<div class="toolbar">'+localButton('use','已確認不含車位，帶入 A 房地出價')+'</div>':'')+
-  '<div class="grid">'+inputs('common')+'</div><div class="tabs" id="oqTabs">'+localButton('buyer','買方現金及月付','sel')+localButton('seller','賣方淨收','')+'</div>'+
+  '<div class="grid">'+inputs('common')+'</div>'+
+  (r.offer?'<p class="small">先按原出價填寫 A 的車位金額，確認沒有車位填 0。未拆價時請保留空白。帶入時會先扣車位，不更改 B 案。</p><div class="toolbar">'+localButton('use','從案件總出價扣車位，帶入 A')+'</div>':'')+
+  '<div class="tabs" id="oqTabs">'+localButton('buyer','買方現金及月付','sel')+localButton('seller','賣方淨收','')+'</div>'+
   '<div id="oqBuyer"><p class="small">請依銀行提供的條件填寫，貸款比率以百分比表示。全額自備請填 0%。</p><div class="grid">'+inputs('buyer')+'</div></div>'+
   '<div id="oqSeller" hidden><p class="small">請分開填入清償貸款、稅費和服務費，勿重複扣款。</p><div class="grid">'+inputs('seller')+'</div></div>'+
   '<div id="oqResult" aria-live="polite"></div><div class="toolbar">'+localButton('save','儲存兩案','primary')+localButton('print','列印買方比較單')+'</div>'+
@@ -1530,9 +1580,15 @@ function offerPanel(id){
    choose('buyer');root.oninput();state.textContent='已填虛構範例。請往下核對資金、交屋日和月付，尚未儲存。';return
   }
   if(act==='use'){
-   const el=get('[name="oqA_home"]')
-   if(el.value&&!confirm('要用案件出價覆蓋 A 的房地金額嗎？'))return
-   el.value=r.offer;root.oninput();return
+   const el=get('[name="oqA_home"]'),space=get('[name="oqA_parking"]')
+   let parts
+   try{
+    if(!space.checkValidity()){space.reportValidity();return}
+    parts=offerEngine.splitTotal(r.offer,space.value)
+   }catch(err){state.textContent=err.message;space.focus?.();return toast(err.message)}
+   const summary='含車位 '+num(parts.total,4)+' 萬，減去車位 '+num(parts.parking,4)+' 萬，房地為 '+num(parts.home,4)+' 萬。'
+   if(!confirm(summary+'已核對車位拆價，將房地金額帶入 A 方案？'))return
+   el.value=parts.home;root.oninput();state.textContent=summary+'已帶入草案，請再儲存。';return
   }
   try{
    if(act==='save'){
@@ -1681,7 +1737,7 @@ function closingPanel(id) {
     '<div class="priority" id="closingCount" aria-live="polite"></div>' +
     '<div class="toolbar"><button type="button" class="primary" id="closingSave">儲存核對紀錄</button>' +
     '<button type="button" class="outline" id="closingPrint">儲存並列印</button></div>' +
-    '<p class="small" id="closingHint" role="status">完成編輯後請儲存，關閉視窗會捨棄未存的修改。</p>' +
+    '<p class="small" id="closingHint" role="status">完成編輯後請儲存。回案件進度或列印時會一併儲存。</p>' +
     sections + '<div class="toolbar"><button type="button" class="primary" id="closingSaveEnd">儲存核對紀錄</button></div>' +
     '<h3>官方文件與辦理依據</h3><p class="small">' + closingReferences() + '</p></div>', true)
 
@@ -1725,6 +1781,7 @@ function closingPanel(id) {
       } else if (!f.done.checked && !f.na?.checked) f.date.value = ''
     }
     changed = true
+    if (typeof panelEdited !== 'undefined') panelEdited = true
     $('#closingHint').textContent = '有未儲存的修改。回到案件進度或列印時也會儲存。'
     update()
   })
@@ -1762,8 +1819,10 @@ function closingPanel(id) {
     r.closing = { ...r.closing, [pid]: next }
     save('案件 ' + r.id + ' · 更新文件與交割核對紀錄')
     changed = false
+    if (typeof panelEdited !== 'undefined') panelEdited = false
     $('#closingHint').textContent = '已更新工作台。若出現儲存異常，請先備份。'
     update()
+    render()
     return true
   }
   $('#closingBack').addEventListener('click', () => { if (commit()) flow(r.id) })
@@ -1772,6 +1831,152 @@ function closingPanel(id) {
     btn.addEventListener('click', () => { if (commit()) toast('核對表已更新，未勾選的項目保留待辦') })
   }
   update()
+}
+
+;
+// A second case is never an additional sale. The original signed case owns
+// receipts and attribution. Link only after a human matches the exact property,
+// both mandates, written consent and signed transaction. Never infer a party.
+function saleAnchor(r,records=leads()){
+ if(!r?.pid)return null
+ const found=records.filter(x=>x.pid===r.pid&&x.won&&!x.lost&&x.stage>=5)
+ return found.length===1?found[0]:null
+}
+function saleRows(main,records=leads()){
+ return records.filter(x=>x.id!==main.id&&x.pid===main.pid&&(active(x)||x.sameSale?.main===main.id))
+}
+function saleMark(r){
+ return r.sameSale?'同筆成交 · 已併案':r.lost?'已封存':stages[r.stage]
+}
+function sameSaleChecks(main,other){
+ const gaps=[]
+ if(!main||!other||main.id===other.id||!main.won||main.stage<5||main.lost||!main.pid||main.pid!==other.pid||!prop(main.pid)?.sold||saleAnchor(other)?.id!==main.id)return ['先確認同一物件只有一筆已簽約主案。']
+ if(main.side===other.side||!['屋主','買方'].includes(other.side))gaps.push('兩張案件須分別是這筆成交的屋主與買方。')
+ if(other.won||other.stage>=5||other.account||other.net||other.lost&&!other.sameSale)gaps.push('對應案已有帳款、成交或一般封存紀錄。')
+ if(other.stage<1)gaps.push('請先確認對應案需求。')
+ if(saleRows(main).some(x=>x.id!==other.id&&x.sameSale))gaps.push('主案已登記另一張對應案，請先核對原關聯。')
+ for(const [r,name,n] of [[main,'主案',5],[other,'對應案',2]]){
+  const missing=closingMissing(r,n)
+  if(missing.length)gaps.push(name+'仍缺「'+missing[0]+'」等 '+missing.length+' 項。')
+  const both=closingItems(r).both
+  if(!both?.done||both.na)gaps.push(name+'的雙方書面同意須已核對，不可標為不適用。')
+ }
+ if((store.partners||[]).some(w=>w.rid===other.id&&!partnerClosed(w)))gaps.push('對應案有未結合作，請先核對交付、分潤與停止狀態。')
+ return gaps
+}
+function validSameSale(x,other,records){
+ const main=records.get(x?.main)
+ return !!(x&&main&&x.main!==other.id&&main.pid===x.pid&&main.won&&!main.lost&&main.stage>=5&&main.side!==other.side&&closingDate(x.on)&&safeKey(x.proof)&&x.checked===true)
+}
+function checkSaleLinks(s){
+ const ids=new Map(s.pipeline.map(r=>[r.id,r])),used=new Set(),sold=new Set(s.props.filter(x=>x.sold).map(p=>p.id))
+ for(const r of s.pipeline){
+  const link=r.sameSale
+  if(link!==undefined){
+   if(!validSameSale(link,r,ids)||!sold.has(link.pid)||r.pid!==link.pid||used.has(link.pid)||!r.lost||r.won||r.stage<1||r.stage>=5||r.net||r.account||saleAnchor(r,s.pipeline)?.id!==link.main)throw Error('同筆成交的關聯或帳款錯置')
+   used.add(link.pid)
+  }
+  if(r.saleChanges!==undefined){
+   if(!Array.isArray(r.saleChanges)||r.saleChanges.length>30)throw Error('同筆成交的更正資料錯誤')
+   for(const row of r.saleChanges)if(!validSameSale(row?.previous,r,ids)||!closingDate(row.on)||!safeKey(row.reason)||!safeKey(row.proof))throw Error('同筆成交的更正資料錯誤')
+  }
+ }
+}
+function bindSameSale(main,other,v){
+ if(!main||!other||deal(main.id)!==main||deal(other.id)!==other||other.sameSale)throw Error('請重新確認案件與原有關聯。')
+ const gaps=sameSaleChecks(main,other)
+ if(gaps.length)throw Error(gaps[0])
+ if(!v.checked||!v.terms||!safeKey(v.proof))throw Error('請核對雙方、簽約及帳款歸屬，並填入不含個資的比對憑據代碼。')
+ const ref=v.proof.trim()
+ if(other.saleChanges?.some(x=>x.previous.proof===ref||x.proof===ref))throw Error('更正後請用新憑據重新核對。')
+ other.sameSale={main:main.id,pid:main.pid,on:dt(),proof:ref,checked:true}
+ other.lost=true
+ retireJobs(other)
+ if(other.bid)clearDrafts(0,other.bid)
+ other.events.unshift(dt()+' · 同筆成交併入案件 '+main.id+'，原來源保留，不另計帳。')
+ main.events.unshift(dt()+' · 同筆成交已核對案件 '+other.id+'，本案為單一記帳主案。')
+ return other.sameSale
+}
+function undoSameSale(other,v){
+ const link=other?.sameSale,main=link&&deal(link.main)
+ if(!link||deal(other.id)!==other||!main||!v.checked||!safeKey(v.proof)||!safeKey(v.reason)||v.proof.trim()===link.proof)throw Error('請確認原關聯，填寫不同的更正憑據代碼與原因。')
+ const record={previous:link,on:dt(),reason:v.reason.trim(),proof:v.proof.trim()}
+ other.saleChanges=[record,...(other.saleChanges||[])].slice(0,30)
+ delete other.sameSale
+ // A correction cannot automatically resume contact or alter the original ledger.
+ other.lost=true
+ other.events.unshift(dt()+' · 解除同筆成交，保留封存。原因 '+record.reason)
+ main.events.unshift(dt()+' · 已解除案件 '+other.id+' 關聯，原成交與帳款不變。')
+ return record
+}
+function saleButton(r,cls='outline'){
+ if(!r?.pid||!prop(r.pid)?.sold)return ''
+ const a=saleAnchor(r)
+ if(!a||r.lost&&!r.sameSale)return ''
+ return btt('saleReview',r.sameSale?'查看併案':'同戶成交核對',cls,'',r.id)
+}
+function saleWork(add,today){
+ const map=new Map()
+ for(const r of leads())if(r.won&&!r.lost&&r.stage>=5)map.set(r.pid,map.has(r.pid)?null:r)
+ for(const r of leads()){
+  const main=map.get(r.pid)
+  if(!main||r.id===main.id)continue
+  if(r.sameSale){
+   const why=sameSaleChecks(main,r)[0]
+   if(why)add(1,'併案','杜真',today,r.name,'併案後須複查。'+why,'saleReview','複查同筆成交',r.id,'sale-check-'+r.id)
+  }else if(active(r)){
+   const p=prop(r.pid)
+   if(p?.sold)add(1,'同戶','周衡',today,r.name,'物件已成交，請核對是否同一筆交易。其他客戶另行處理，不再推此物件。','saleReview','同戶成交核對',r.id,'sale-review-'+r.id)
+  }
+ }
+}
+function saleReview(id){
+ const r=deal(id),main=saleAnchor(r),p=main&&prop(main.pid)
+ if(!main||!p?.sold)return toast('請先核對同一物件的簽約紀錄。')
+ const rows=saleRows(main).sort((a,b)=>Number(!!b.sameSale)-Number(!!a.sameSale)||Number(b.id===r.id)-Number(a.id===r.id))
+ const label=x=>E(x.name)+' · '+x.side+' · '+E(x.channel)
+ const docs=(x,s)=>btt('closing',s+'文件','outline','',x.id)
+ const otherView=o=>{
+  const why=sameSaleChecks(main,o),link=o.sameSale
+  return '<section class="box"><div class="row wrap"><h3>'+label(o)+'</h3><strong>'+(link?'已併案':'待核對')+'</strong></div>'+
+   '<p>原案件停在「'+stages[o.stage]+'」。'+(link?'於 '+link.on+' 併案，憑據 '+E(link.proof)+'。原來源保留，暫停單獨推案。':'只看物件相同無法確認是交易當事人。')+'</p>'+
+   (why.length?alertTxt((link?'請複查。':'')+E(why.join(' '))):'')+
+   '<div class="toolbar">'+(link?btt('saleUndo','更正關聯','outline','',o.id):why.length?'':btt('saleBind','核對並併案','primary','',o.id))+docs(o,'對應案')+
+   btt('caseDesk','原案總覽','outline','',o.id)+(link?'':btt('flow','另行處理','outline','',o.id))+'</div></section>'
+ }
+ const changes=leads().flatMap(x=>(x.saleChanges||[]).filter(h=>h.previous.main===main.id).map(h=>[h.on,E(x.name),E(h.previous.proof),E(h.proof),E(h.reason)]))
+ show('同戶成交核對 · '+p.title,
+ '<p>僅處理本公司同時受買賣雙方委託的同一筆成交。單邊委託或另一位看屋客戶請分別處理。這項操作不會替任何人簽約、改動收款或發送通知。</p>'+
+ '<div class="priority"><strong>記帳主案　'+label(main)+'</strong><p>'+stages[main.stage]+' · '+(main.account?'公司應收 '+num(main.account.share)+' 元，已入帳 '+num(main.account.received)+' 元。':'尚未登錄分潤明細。')+'成交與實收只歸此案。</p><div class="toolbar">'+docs(main,'主案')+btt('account','查帳款','outline','',main.id)+btt('caseDesk','主案總覽','outline','',main.id)+'</div></div>'+
+ '<h3>同物件的其他案件</h3>'+(rows.length?rows.map(otherView).join(''):'<p>沒有需要併案的其他紀錄。請勿為了併案新增虛構當事人。</p>')+
+ (changes.length?'<details><summary>更正紀錄 '+changes.length+' 筆</summary>'+table(['更正日','對應案','原憑據','更正憑據','原因'],changes)+'</details>':'')+
+ '<p class="small">先查雙方書面同意。另核對公平說明行情與契約、提供必要資訊、揭露瑕疵及協助檢查的紀錄。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0060066" target="_blank" rel="noopener noreferrer">不動產經紀業管理條例第 24-2 條</a></p>',true)
+}
+function saleEdit(id,undo=false){
+ const other=deal(id),main=saleAnchor(other)
+ if(!other||!main||!!other.sameSale!==undo)return toast('關聯已變動，請再核對。')
+ if(!undo&&sameSaleChecks(main,other).length)return saleReview(id)
+ const text=undo?'解除後原案繼續封存。成交件數、帳款及原有停聯狀態不變。要重啟須另至案件進度處理。':'保留本案的進度、來源、文件及帶看紀錄，停止對應案的獨立派工與推案。待核對文件的期限仍會提醒，已存在的待辦請逐項核對。'
+ show(undo?'更正同筆成交':'核對並併案',
+  '<h3>'+E(prop(main.pid)?.title)+'</h3><p>記帳主案　'+E(main.name)+'（'+main.side+'）<br>對應案　'+E(other.name)+'（'+other.side+'）</p><p>'+text+'</p>'+
+  '<form id="saleJoin" autocomplete="off">'+field(undo?'更正憑據代碼':'同一筆簽約的比對憑據代碼',input('proof','','text','required maxlength="40" placeholder="填內部代碼，勿填姓名或證件號碼"'))+
+  (undo?field('更正原因',input('reason','')):checkbox('terms','已核對同一筆簽約、雙方書面同意與告知紀錄。'))+
+  checkbox('checked',undo?'已核對解除對象，解除後不重啟聯絡。':'只由主案記帳，對應案不另計成交。')+
+  '<div class="toolbar"><button class="primary">'+(undo?'確認解除關聯':'確認併案並保留紀錄')+'</button><button type="button" class="outline" id="saleBack">返回核對</button></div></form>')
+ const form=$('#saleJoin')
+ $('#saleBack').onclick=()=>{if(panelMayClose('返回核對'))saleReview(id)}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!form.isConnected||main!==saleAnchor(other))return toast('案件已變動，請再確認主案。')
+  try{
+   const v=Object.fromEntries(new FormData(form))
+   if(undo)undoSameSale(other,v)
+   else bindSameSale(main,other,v)
+  }catch(err){return toast(err.message)}
+  save(undo?'更正同筆成交 · 保留封存':'同筆成交核對 · 單一記帳')
+  panelEdited=false;render();saleReview(main.id)
+  toast(undo?'已解除關聯，未恢復聯絡。':'已併案，成交與帳款沒有重算。')
+ }
 }
 
 ;
@@ -3037,7 +3242,7 @@ function campaignPanel(code){
   '<p class="small">分享的是 GitHub 上的需求卡。客戶須另外私下回傳文字或 JSON。只有在原工作區匯入、來源相符才會計入本活動。沒有自動發文或追蹤使用者。</p>'+
   '<h3>通路回報</h3><p>觸及與詢問由你依平台後台手動登記，留空代表未知。相同活動只填累計值，詢問按人去重。'+(c.reach!=null&&c.reach>0&&c.inquiries!=null?'詢問率 '+num(100*c.inquiries/c.reach,2)+'%。':'')+(c.inquiries>0?'每組詢問約 '+num(c.cost/c.inquiries)+' 元。':'')+'</p>'+
   '<form id="campCost"><div class="grid">'+field('活動累計投入（元）',number('cost',c.cost,99999999))+field('累計觸及人數',input('reach',c.reach,'number','min="0" max="999999999" step="1"'))+field('累計詢問人數',input('inquiries',c.inquiries,'number','min="0" max="999999999" step="1"'))+'</div><button class="outline">更新成效與投入</button></form>'+
-  leads().filter(r=>r.campaign===code).map(r=>'<div class="row entry">'+btt('caseDesk',E(r.name),'link','',r.id)+'<small>'+E((r.piece?r.piece+' · ':'')+replyState(r).label)+'　'+(r.lost?'封存':stages[r.stage])+'</small></div>').join(''),true)
+  leads().filter(r=>r.campaign===code).map(r=>'<div class="row entry">'+btt('caseDesk',E(r.name),'link','',r.id)+'<small>'+E((r.piece?r.piece+' · ':'')+replyState(r).label)+'　'+saleMark(r)+'</small></div>').join(''),true)
  $('#copyCampaign').onclick=()=>copyOutput($('#campaignUrl'),'已複製連結，尚未傳送')
  $('#copyCampaignDraft').onclick=()=>copyOutput($('#campaignDraft'),'已複製底稿，請先核對再使用')
  $('#campCost').onsubmit=e=>{
@@ -3054,7 +3259,7 @@ function campaignPanel(code){
 // 交易試算（萬元）和下列簽約後帳款（整數元）分開，不以出價或開價認列。
 const partnerTypes=['自辦','成屋聯賣','新案合作','代開發','轉介','其他合作']
 const moneyProof=s=>typeof s==='string'&&s.trim()&&s.length<=50&&!/[<>]/.test(s)
-function checkAccount(v){
+function checkAccount(v,archived=false){
  const n=k=>{
   const raw=String(v[k]??'').trim()
   if(!/^\d{1,11}$/.test(raw))throw Error('金額請填新台幣整數元，無支出請填 0')
@@ -3066,10 +3271,12 @@ function checkAccount(v){
  if(split>gross||received>share)throw Error('外部分潤不可高於服務費，實收不可超過公司應收')
  if(!partnerTypes.includes(v.type)||v.type==='自辦'&&split)throw Error('請確認合作方式與外部分潤')
  if(!moneyProof(v.proof)||!closingDate(v.agreed)||v.agreed>dt())throw Error('請填契約代碼與實際簽約日')
- if(!closingDate(v.due)||v.due<v.agreed)throw Error('請核對預計收款日')
+ // 舊備份曾規定結清也得填到期日。只在查驗時接受原日期，新結清不再產生下一筆日期。
+ const open=share-received,due=open||archived?v.due:''
+ if((open||due!=='')&&(!closingDate(due)||due<v.agreed))throw Error('尚有未收款或日期不正確，請核對預計收款日')
  if((received||direct)&&!moneyProof(v.receipt))throw Error('有收支須提供入帳或支出依據代碼')
  if(received&&(!closingDate(v.paidOn)||v.paidOn>dt()))throw Error('請核對最近入帳日期')
- return {type:v.type,proof:v.proof.trim(),agreed:v.agreed,total,buyer,seller,split,received,direct,due:v.due,paidOn:received?v.paidOn:'',receipt:v.receipt?.trim()||'',gross,share,open:share-received,net:received-direct}
+ return {type:v.type,proof:v.proof.trim(),agreed:v.agreed,total,buyer,seller,split,received,direct,due,paidOn:received?v.paidOn:'',receipt:v.receipt?.trim()||'',gross,share,open,net:received-direct}
 }
 function bookAccount(r,v){
  if(!r.won||!prop(r.pid)?.sold||!v.confirmed)throw Error('須先完成簽約紀錄並確認收支憑據')
@@ -3095,7 +3302,8 @@ function accountPanel(id){
   field('實際簽約日',input('agreed',a.agreed,'date','required max="'+dt()+'"'))+money('total','實際成交總價（含車位，元）')+
   money('buyer','全案買方服務費（元）')+money('seller','全案賣方服務費（元）')+
   pairAccountFields(r,a)+money('split','應扣外部分潤（元）')+money('direct','累計已付直接成本（元）')+
-  money('received','公司累計實收入帳（元）')+field('下一筆預計收款日',input('due',a.due,'date','required'))+
+  money('received','公司累計實收入帳（元）')+field('下一筆預計收款日',input('due',a.open?a.due:'','date','aria-describedby="dueHint"'))+
+  '<p class="small full" id="dueHint">有未收款才需要填下次預計收款日。收清後會自動移除提醒。</p>'+
   field('最近入帳日',input('paidOn',a.paidOn,'date','max="'+dt()+'"'))+field('入帳或支出憑據代碼',input('receipt',a.receipt,'text','maxlength="50"'))+
   '</div><div id="settleResult" role="status"></div><p class="small">全案服務費以實際契約為準。<a href="https://www.moi.gov.tw/News_toggle3.aspx?PageSize=30&amp;_CSN=1634&amp;n=8362&amp;page=2&amp;sms=9015" target="_blank" rel="noopener noreferrer">內政部報酬計收標準</a>。直接成本不重複計入分潤與活動費。勿填姓名或帳號。</p>'+
   checkbox('confirmed','已確認實際成交價、憑據與累計數，取代本案原淨貢獻')+
@@ -3103,8 +3311,21 @@ function accountPanel(id){
   (r.previousNet?'<p>舊版淨貢獻 '+num(r.previousNet)+' 元（已取代）</p>':'')+
   (r.accountLog?.length?'<details><summary>歷次調整（最近 30 筆）</summary>'+table(['異動日','原應收','原實收','原直接支出','原淨貢獻','原憑據','聯賣與調整依據'],r.accountLog.map(({day,previous:x})=>[day,num(x.share),num(x.received),num(x.direct),num(x.net),E(x.receipt||'—'),E([x.allocation?.agreement,x.adjustment].filter(Boolean).join(' · ')||'—')]))+'</details>':''),true)
  const form=$('#settle'),out=$('#settleResult'),values=()=>Object.fromEntries(new FormData(form))
+ const dateField=form.elements?.due
+ let pendingDate=dateField?.value||''
  const compute=()=>{
   pairPreview(form,r)
+  if(dateField){
+   const amounts=['buyer','seller','split','received'].map(k=>form.elements[k].value)
+   const [b,s,x,y]=amounts.map(Number)
+   const paid=amounts.every(v=>/^\d{1,11}$/.test(v))&&b+s-x===y
+   if(!dateField.disabled)pendingDate=dateField.value
+   if(paid!==dateField.disabled){
+    dateField.disabled=paid;dateField.value=paid?'':pendingDate
+   }
+   dateField.required=!paid
+   $('#dueHint').textContent=paid?'收款餘額為零。儲存後會移除下一筆收款日和提醒。':'尚有未收款時，請填寫下一筆預計收款日。'
+  }
   try{
    const v=values(),a=accountPair(r,v,checkAccount(v))
    out.innerHTML=stats([['全案報酬',num(a.gross)],['公司應收',num(a.share)],['未收款',num(a.open)],['實收減直接成本',num(a.net)]])
@@ -3125,9 +3346,9 @@ function cashDesk(){
  return '<section class="box"><div class="row wrap"><h2>公司收款與聯賣分潤</h2>'+btt('nav','營運試算','outline','','calc')+'</div><p>累計實績，單位為元。實收淨貢獻已扣案件支出、活動與其他來源費用，未扣固定支出、業主提領和稅款。</p>'+
   stats([['有明細的公司應收',num(total('share'))],['有明細的公司實收',num(total('received'))],['應收未收',num(total('open'))],['扣獲客費後淨貢獻',num(contrib)]])+
   (unknown?alertTxt('有 '+unknown+' 件沒有分潤明細。舊版淨貢獻只計入最後一欄，未將未填金額視為已收。'):'')+
-  (won.length?table(['成交案','合作','預計收款日','應收','已入帳','待收','直接成本','淨貢獻'],won.slice().sort((a,b)=>(a.account?.due||'').localeCompare(b.account?.due||'')).map(r=>{
+  (won.length?table(['成交案','合作','預計收款日','應收','已入帳','待收','直接成本','淨貢獻'],won.slice().sort((a,b)=>Number(a.account?.open===0)-Number(b.account?.open===0)||(a.account?.due||'').localeCompare(b.account?.due||'')).map(r=>{
    const a=r.account
-   return [btt('account',E(r.name),'link','',r.id),E(a?.type||'待補')+(a?.allocation?'<br><small>'+E(a.allocation.partner)+' · '+E(a.allocation.agreement)+'</small>':''),a?.open&&a.due<dt()?'<b class="danger">逾期 '+a.due+'</b>':a?.due||'—',...['share','received','open','direct'].map(k=>a?num(a[k]):'—'),num(r.net||0)]
+   return [btt('account',E(r.name),'link','',r.id),E(a?.type||'待補')+(a?.allocation?'<br><small>'+E(a.allocation.partner)+' · '+E(a.allocation.agreement)+'</small>':''),a?.open===0?'已收清':a?.open&&a.due<dt()?'<b class="danger">逾期 '+E(a.due)+'</b>':E(a?.due||'—'),...['share','received','open','direct'].map(k=>a?num(a[k]):'—'),num(r.net||0)]
   })):'<p>簽約後在案件點「結算與分潤」，帳款會出現在這裡。尚未成交的出價不計入。</p>')+'</section>'
 }
 function capacityView(o,r){
@@ -3162,6 +3383,8 @@ function quoteInsight(r){
 function nextCase(r){
  const p=prop(r.pid)
  const step=(act,label,note,who,id=r.id)=>({act,label,note,who,id})
+ if(r.sameSale)return step('saleReview','查看併案','此筆保留來源及紀錄，成交與收款都計入記帳主案。','羅盈')
+ if(!r.won&&!r.lost&&p?.sold&&saleAnchor(r))return step('saleReview','同戶成交核對','同物件已成交。請核對當事人，確認是否為同筆交易。','周衡')
  if(r.lost)return step('flow','查看封存','保留結案原因，不安排推案。','顧言')
  if(p&&liveAlerts(p).length)return step('ads','核對下架','有已失效或待查核的廣告，須逐站確認。','杜真',p.id)
  if(r.won){
@@ -3224,14 +3447,14 @@ function caseDesk(id){
  const candidate=work.candidates.slice(0,3)
  const list=work.links.map(([label,owner,text,link])=>'<div class="station"><div><strong>'+label+'</strong><small>'+owner+'</small></div><p>'+E(text)+'</p>'+jump(link,'link')+'</div>').join('')
  show('案件總覽 · '+r.name,
- '<div class="meta"><em class="good">'+(r.lost?'已封存':stages[r.stage])+'</em><span>'+r.side+' · '+E(fullZone(r.district))+'　'+E(r.timing)+'</span></div>'+
+ '<div class="meta"><em class="good">'+saleMark(r)+'</em><span>'+r.side+' · '+E(fullZone(r.district))+'　'+E(r.timing)+'</span></div>'+
  '<h3>'+E(p?.title||'尚未指定物件')+(p?'　'+num(p.price)+' 萬':'')+'</h3>'+
  '<p>'+(isBuy(r)?'房地預算上限':'期望售價')+' '+num(r.price)+' 萬'+capNote(buyer(r.bid))+' · '+r.rooms+' 房 · '+r.area+' 坪<br>重點　'+E(r.must)+'　／　可調整　'+E(r.flex)+'</p>'+
  '<div class="nextBox"><div><small>下一步　'+step.who+' · '+r.due+'</small><strong>'+E(step.note)+'</strong></div>'+jump(step,'primary')+'</div>'+
  (issues.length?'<p class="riskLine">暫停安排帶看　'+E(issues.join('。'))+'</p>':'')+
  (p&&!r.lost&&!r.won?'<div class="quoteLine"><strong>'+(isBuy(r)?'買方資金':'屋主淨收')+'</strong><p class="'+(quote.negative||quote.stale?'danger':'')+'">'+E(quote.note)+'</p>'+btt('offerSheet','出價比較','link','',id)+'</div>':'')+
  '<div class="quoteLine"><strong>首回覆</strong><p>'+E(replySource(r))+'　'+E(replyState(r).label)+'</p>'+btt('replyCase','首回覆紀錄','link','',id)+'</div>'+
- '<div class="toolbar">'+btt('flow','案件進度','outline','',id)+(isBuy(r)&&p&&valid(p)&&contact(r)&&active(r)?criterionControl(buyer(r.bid),p,true):'')+btt('visits','帶看紀錄','outline','',id)+(p?btt('checkBook','查證簿','outline','',p.id):'')+(!r.lost?btt('partnerCase','新增合作','outline','',id):'')+(p&&active(r)&&!land(p)?btt('pairStart','聯賣分工','outline','',id):'')+(r.won?btt('account','結算與分潤','outline','',id):'')+btt('caseJobs','待覆核 '+jobs.length+' 項','outline','',id)+(!r.lost?btt('dispatch','分派本案工作','primary','',id):'')+'</div>'+
+ '<div class="toolbar">'+saleButton(r)+(r.sameSale?'':btt('flow','案件進度','outline','',id))+(isBuy(r)&&p&&valid(p)&&contact(r)&&active(r)?criterionControl(buyer(r.bid),p,true):'')+btt('visits','帶看紀錄','outline','',id)+(p?btt('checkBook','查證簿','outline','',p.id):'')+(!r.lost?btt('partnerCase','新增合作','outline','',id):'')+(p&&active(r)&&!land(p)?btt('pairStart','聯賣分工','outline','',id):'')+(r.won?btt('account','結算與分潤','outline','',id):'')+btt('caseJobs','待覆核 '+jobs.length+' 項','outline','',id)+(!r.lost?btt('dispatch','分派本案工作','primary','',id):'')+'</div>'+
  '<h3>六項分工</h3>'+list+
  (candidate.length?'<h3>合適物件與剩餘預算</h3>'+table(['物件','房地萬','坪數','房數','房地餘額萬',...(buyer(r.bid)?.parkingCap?['含車位餘額']:[]),'產權','必要條件'],candidate.map(x=>[btt('open',E(x.title),'link','',x.id),num(x.price),x.area,x.rooms,num(r.price-x.price),...(buyer(r.bid)?.parkingCap?[E(spaceBalance(x,buyer(r.bid)))]:[]),rightsIssue(x)?'待查':'已記錄',criterionControl(buyer(r.bid),x)]))+'<p class="small">按不含車位的房地開價列前三件，附加車位預算會另列。未計其他費用。僅供內部比對。</p>':'')+
  (store.partners||[]).filter(w=>w.rid===id).map(w=>'<div class="row entry wrap"><strong>合作 · '+E(w.name)+'</strong><span>'+E(partnerRisk(w)||pairStatus(w)||partnerSteps[w.step])+(w.pair?'<br>'+E(pairNames(w.pair)):'')+'</span>'+btt('partnerOpen','查看合作','link','',w.id)+'</div>').join('')+
@@ -3248,7 +3471,7 @@ function briefPrint(id){
 function casePrompt(id){
  const r=deal(id),p=prop(r.pid),q=quoteInsight(r)
  const title='只用下列摘要，以台灣成屋仲介負責人的角度，列三個有次序的內部工作。分別附上缺少的證據、由誰查證、何時應暫停。請勿代查個資、假設授權、對外聯絡、判定產權或代為承諾。'
- const facts=['角色 '+r.side+'，'+(r.lost?'封存':stages[r.stage]),'聯絡狀態 '+(contact(r)&&active(r)?'仍須查核當次目的':'不得主動聯絡'),
+ const facts=['角色 '+r.side+'，'+saleMark(r),'聯絡狀態 '+(contact(r)&&active(r)?'仍須查核當次目的':'不得主動聯絡'),
  '委託 '+(p?status(p):'尚無標的'),'權利 '+(p&&!rightsIssue(p)?'已留內部查核紀錄':'待補'),
  '下一階段未完成 '+closingMissing(r,Math.min(6,r.stage+1)).length+' 項',
  '資金試算 '+(q.stale?'條件已改':q.negative?'有方案金額不足':'仍需確認'),'帶看紀錄 '+(r.visits||[]).length+' 筆',
@@ -3284,8 +3507,9 @@ function dailyWork(){
   if(valid(p)&&p.space)add(p.space.until<day?1:2,'車位','許合',p.space.until,p.title,'重新核對隨售車位的權利、數量及總價。','space','核對車位',p.id,'space-'+p.id)
   if(!p.sold&&p.rights?.until)add(2,'產權','郭界',p.rights.until,p.title,'重新查閱權利文件與限制登記。','rights','查核',p.id,'rights-'+p.id)
  }
+ saleWork(add,day)
  for(const r of leads()){
-  if(r.lost)continue
+  if(r.lost&&!r.sameSale)continue
   if(r.won){
    if(!r.account)add(3,'帳款','羅盈',r.due,r.name,'尚缺分潤與收款明細。','account','核對帳款',r.id,'cash-'+r.id)
    else if(r.account.open>0)add(2,'帳款','羅盈',r.account.due,r.name,'未收 '+num(r.account.open)+' 元，核對實際入帳。','account','核對帳款',r.id,'cash-'+r.id)
@@ -3326,7 +3550,7 @@ function dailyWork(){
   const r=t.rid?deal(t.rid):t.bid?leads().find(x=>x.bid===t.bid):null
   const hold=r?(!contact(r)||r.lost||r.won&&t.bid&&!t.rid):t.bid&&!buyer(t.bid)?.allow
   const p=prop(t.pid)
-  const label=hold?'暫停聯絡，僅供內部核對。':p&&!valid(p)?'無有效委託，暫停推案。':p&&rightsIssue(p)?'尚有查核事項，暫停安排帶看。':''
+  const label=hold?'暫停聯絡，僅供內部核對。':p?.sold?'物件已成交，停止推案。':p&&!valid(p)?'無有效委託，暫停推案。':p&&rightsIssue(p)?'尚有查核事項，暫停安排帶看。':''
   const title=r?.name||p?.title||campaignBy(t.campaign)?.topic||'內部待辦'
   const isCampaign=t.campaign&&campaignBy(t.campaign)
   add(hold?4:3,'待辦',t.owner||'本人',t.date,title,label+t.name,t.weekly?'weekly':isCampaign?(t.media?'material':'campaignOpen'):r?'caseDesk':'editT',t.weekly?'屋主週報':isCampaign?(t.media?'看稿件':'看活動'):r?'案件總覽':'查看',t.weekly?t.weekly:isCampaign?(t.media?t.campaign+'.'+t.media:t.campaign):r?.id||t.id,'task-'+t.id)
@@ -5246,7 +5470,7 @@ function homeFind(raw){
  const list=actions.map(([name,,act,id])=>({category:'功能',name,act,id}))
  if(!key)return list.slice(0,4)
  const items=[],fits=(...a)=>a.some(s=>homeNorm(s).includes(key))
- for(const r of leads())if(fits(r.name,fullZone(r.district)+' '+r.side))items.push({category:'案件',name:r.name,note:[fullZone(r.district),r.lost?'已封存':stages[r.stage],contact(r)?'':'暫停聯絡'].filter(Boolean).join(' · '),act:'caseDesk',id:r.id})
+ for(const r of leads())if(fits(r.name,fullZone(r.district)+' '+r.side))items.push({category:'案件',name:r.name,note:[fullZone(r.district),saleMark(r),contact(r)?'':'暫停聯絡'].filter(Boolean).join(' · '),act:'caseDesk',id:r.id})
  for(const p of store.props)if(fits(p.title,p.street,fullZone(p.district)+' '+p.kind))items.push({category:'物件',name:p.title,note:fullZone(p.district)+' · '+status(p),act:'open',id:p.id})
  for(const w of store.partners||[])if(fits(w.name,w.partner,w.agreement))items.push({category:'合作',name:w.name,note:partnerRisk(w)||pairStatus(w)||partnerSteps[w.step],act:'partnerOpen',id:w.id})
  for(const c of store.campaigns||[])if(fits(c.topic,c.code,...(c.materials||[]).map(v=>v.piece||'')))items.push({category:'活動',name:c.topic,note:c.channel+' · '+c.code,act:'campaignOpen',id:c.code})
@@ -6353,7 +6577,7 @@ function validateBusinessExtras(s,sets){
   if(r.account){
    ok(r.won&&s.props.some(p=>p.id===r.pid&&p.sold)&&r.account.net===r.net)
    for(const x of [r.account,...seq(r.accountLog,30).map(x=>x.previous)]){
-    const verified=checkAccount(x)
+    const verified=checkAccount(x,true)
     ok(validateAllocation(r,x,jobs))
     for(const k of Object.keys(verified))ok(x[k]===verified[k])
    }
@@ -6364,6 +6588,7 @@ function validateBusinessExtras(s,sets){
   if(t.campaign)ok(codes.has(t.campaign))
   if(t.media!==undefined)ok(id(t.media)&&camps.find(c=>c.code===t.campaign)?.materials?.some(v=>v.id===t.media))
  }
+ if(s.pipeline.some(r=>r.sameSale!==undefined||r.saleChanges!==undefined))checkSaleLinks(s)
  const watches=seq(s.watches,12)
  ids(watches)
  for(const w of watches){

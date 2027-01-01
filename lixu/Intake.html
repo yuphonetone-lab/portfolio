@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0hYCJalTtO2PICbqN+vjx3dC0wylkehDKhycTQFFPQ4='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A0njuuoHG4I7a5tvnhXQHgTGBMAJ+EyxznpbYegexLE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'; base-uri 'none'">
@@ -181,12 +181,17 @@ function update(){
 }
 $('buy').onclick=()=>choose('買方');$('sell').onclick=()=>choose('屋主')
 const editedCards=new Set()
+let cardLeaving=false
+if(typeof window!=='undefined')window.addEventListener?.('beforeunload',e=>{
+ if(editedCards.size&&!cardLeaving){e.preventDefault();e.returnValue=true}
+})
 for(const link of [$('goHome'),$('brandHome')])link.onclick=e=>{
  if(!editedCards.size||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return
  if(!window.confirm([...editedCards].join('、')+'需求卡還沒複製或下載。回首頁會清除這些填寫內容，確定離開嗎？'))e.preventDefault()
+ else{cardLeaving=true;window.setTimeout?.(()=>{cardLeaving=false},1000)}
 }
 $('clear').onclick=()=>{editedCards.delete(side);draft[side]=base();choose(side);form.elements.price.focus()}
-form.oninput=form.onchange=()=>{editedCards.add(side);update()}
+form.oninput=form.onchange=()=>{cardLeaving=false;editedCards.add(side);update()}
 form.onsubmit=e=>{e.preventDefault();update();if(!payload(side,draft[side]))return;$('summary').focus({preventScroll:true});$('summary').scrollIntoView({block:'start'})}
 $('copy').onclick=async()=>{
  update();const p=payload(side,draft[side]);if(!p)return
